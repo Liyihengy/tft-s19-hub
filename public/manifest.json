@@ -1,0 +1,18 @@
+{
+  "name": "云顶 S19 冲分终端 · 超凡大师基准",
+  "short_name": "S19冲分终端",
+  "description": "云顶之弈 S19 钻石+至超凡大师上分选阵、海克斯适配与双通道云端热更新工具",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#080c14",
+  "theme_color": "#080c14",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

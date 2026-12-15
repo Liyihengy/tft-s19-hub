@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    { "source": "/api/meta", "destination": "/api/meta" },
+    { "source": "/manifest.json", "destination": "/manifest.json" },
+    { "source": "/icon.svg", "destination": "/icon.svg" },
+    { "source": "/(.*)", "destination": "/api/render" }
+  ]
+}
