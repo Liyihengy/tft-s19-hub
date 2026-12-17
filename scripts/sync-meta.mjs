@@ -1,53 +1,33 @@
 /**
- * S19 冲分终端全自动同步引擎 (v2.7.1 - 修复广告脚本导致 networkidle 超时)
- * 规则：
- * 1. 主数据源：TFTAcademy (https://tftacademy.com/tierlist/comps) —— 仅抓取 S、A 及 X 级里的 A 级
- * 2. 交叉校验源：TFTable (https://tftable.cc) —— 抓取钻石+ 均名、吃鸡/前四占比、实测构筑、变体、纹章与避坑
- * 3. 自动按核心弈子重合度配对，计算两站差异点 (tftableDiff)
- * 4. 熔断保护：抓不到有效阵容绝不覆盖旧的 data/meta_live.json
+ * S19 冲分终端全自动同步引擎 (v2.7.2 - 修复 DA_xxx19 翻译、干扰头像过滤、TFTable 精准配对与自动汉化)
  */
 
 import fs from 'node:fs';
 import path from 'node:path';
 import { chromium } from 'playwright';
-import { normKey, translateUnit, translateItem } from './set19-zh-dict.mjs';
+import {
+  KNOWN_UNIT_KEYS,
+  normKey,
+  translateUnit,
+  translateItem,
+  findKnownProfile,
+} from './set19-zh-dict.mjs';
 
 const ROOT = process.cwd();
 const DATA_FILE = path.join(ROOT, 'data', 'meta_live.json');
 const UA =
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 
-// 屏蔽持续轮询的广告与统计域名，防止页面长时间挂起
 const BLOCKED_HOSTS = [
-  'googlesyndication',
-  'doubleclick',
-  'google-analytics',
-  'googletagmanager',
-  'amazon-adsystem',
-  'adnxs',
-  'rubiconproject',
-  'pubmatic',
-  'openx',
-  'criteo',
-  'prebid',
-  'apstag',
-  'hadron',
-  'ads-2118',
-  'taboola',
-  'outbrain',
-  'clarity.ms',
-  'hotjar',
-  'facebook.net',
-  'tiktok.com',
-  'scorecardresearch',
-  'quantserve',
-  'btloader',
-  'nitropay',
-  'playwire',
+  'googlesyndication', 'doubleclick', 'google-analytics', 'googletagmanager',
+  'amazon-adsystem', 'adnxs', 'rubiconproject', 'pubmatic', 'openx', 'criteo',
+  'prebid', 'apstag', 'hadron', 'ads-2118', 'taboola', 'outbrain', 'clarity.ms',
+  'hotjar', 'facebook.net', 'tiktok.com', 'scorecardresearch', 'quantserve',
+  'btloader', 'nitropay', 'playwire',
 ];
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const randDelay = (min = 900, max = 1800) => sleep(min + Math.floor(Math.random() * (max - min)));
+const randDelay = (min = 800, max = 1600) => sleep(min + Math.floor(Math.random() * (max - min)));
 
 async function createFastContext(browser) {
   const context = await browser.newContext({
@@ -57,9 +37,7 @@ async function createFastContext(browser) {
   });
   await context.route('**/*', (route) => {
     const url = route.request().url().toLowerCase();
-    if (BLOCKED_HOSTS.some((h) => url.includes(h))) {
-      return route.abort();
-    }
+    if (BLOCKED_HOSTS.some((h) => url.includes(h))) return route.abort();
     return route.continue();
   });
   return context;
@@ -70,14 +48,31 @@ async function safeGoto(page, url, waitSelector = null, timeout = 40000) {
   if (waitSelector) {
     await page.waitForSelector(waitSelector, { timeout: 15000 }).catch(() => {});
   }
-  await sleep(2200);
+  await sleep(2000);
+}
+
+// 遇到全新阵容时，将英文攻略短句自动译为中文（免密钥，失败安全回退原文）
+async function translateEnToZh(text = '') {
+  const clean = String(text || '').trim();
+  if (!clean || /[\u4e00-\u9fa5]{4,}/.test(clean)) return clean;
+  try {
+    const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=zh-CN&dt=t&q=${encodeURIComponent(clean.slice(0, 480))}`;
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 5000);
+    const resp = await fetch(url, { signal: ctrl.signal });
+    clearTimeout(timer);
+    if (!resp.ok) return clean;
+    const data = await resp.json();
+    const out = Array.isArray(data?.[0]) ? data[0].map((seg) => seg?.[0] || '').join('') : '';
+    return out.trim() || clean;
+  } catch (_) {
+    return clean;
+  }
 }
 
 function readExistingData() {
   try {
-    if (fs.existsSync(DATA_FILE)) {
-      return JSON.parse(fs.readFileSync(DATA_FILE, 'utf-8'));
-    }
+    if (fs.existsSync(DATA_FILE)) return JSON.parse(fs.readFileSync(DATA_FILE, 'utf-8'));
   } catch (e) {
     console.warn('[WARN] 无法读取旧版 data/meta_live.json:', e.message);
   }
@@ -106,7 +101,7 @@ async function scrapeTFTAcademy(browser) {
   const context = await createFastContext(browser);
   const page = await context.newPage();
 
-  const liveDict = { champions: {}, items: {}, augments: {}, traits: {} };
+  const liveDict = { champions: {}, items: {} };
   page.on('response', async (resp) => {
     try {
       const url = resp.url();
@@ -133,7 +128,6 @@ async function scrapeTFTAcademy(browser) {
   await sleep(1500);
 
   const listResult = await page.evaluate(() => {
-    const title = document.title || '';
     const bodyText = document.body.innerText || '';
     const patchMatch = bodyText.match(/Patch\s+([0-9]+\.[0-9]+[a-z]?)/i);
     const patch = patchMatch ? patchMatch[1] : '19.2';
@@ -171,7 +165,7 @@ async function scrapeTFTAcademy(browser) {
 
       if (tier === 'S' || tier === 'A') {
         seen.add(href);
-        collected.push({ href, tier, subTier: tier, cardText: (a.innerText || '').trim() });
+        collected.push({ href, tier, subTier: tier });
       } else if (tier === 'X') {
         const cardText = (a.innerText || '').trim();
         const badgeTexts = Array.from(a.querySelectorAll('span, div, p'))
@@ -180,20 +174,16 @@ async function scrapeTFTAcademy(browser) {
         const isSubA = badgeTexts.some((t) => /^A(\s*Tier)?$/i.test(t)) || /^A\b/i.test(cardText);
         if (isSubA) {
           seen.add(href);
-          collected.push({ href, tier: 'X', subTier: 'A', cardText });
+          collected.push({ href, tier: 'X', subTier: 'A' });
         }
       }
     }
-
-    return { title, patch, collected, totalLinksFound: anchors.length, snippet: bodyText.slice(0, 260) };
+    return { patch, collected, totalLinksFound: anchors.length };
   });
 
   console.log(
-    `[TFTAcademy] 页面标题: "${listResult.title}" | 版本: ${listResult.patch} | 总链接: ${listResult.totalLinksFound} | 筛选 S/A/X-A: ${listResult.collected.length} 套`
+    `[TFTAcademy] 版本 ${listResult.patch} | 总链接 ${listResult.totalLinksFound} | 筛选 S/A/X-A 共 ${listResult.collected.length} 套`
   );
-  if (listResult.collected.length === 0) {
-    console.log('[TFTAcademy DEBUG] 页面前260字:', listResult.snippet.replace(/\s+/g, ' '));
-  }
 
   const academyComps = [];
   for (const item of listResult.collected) {
@@ -204,17 +194,28 @@ async function scrapeTFTAcademy(browser) {
 
       try {
         const showNamesBtn = page.locator('text=/Show names/i').first();
-        if (await showNamesBtn.isVisible({ timeout: 2500 })) {
+        if (await showNamesBtn.isVisible({ timeout: 2000 })) {
           await showNamesBtn.click();
-          await sleep(600);
+          await sleep(500);
         }
       } catch (_) {}
 
-      const detail = await page.evaluate(() => {
-        const titleEl = document.querySelector('h1, h2');
-        const pageTitle = (document.title || '').replace(/TFT Comp Guide.*$/i, '').trim();
-        const hTitle = titleEl ? titleEl.innerText.trim() : '';
-        const name = hTitle && hTitle.length > 2 && hTitle.length < 60 ? hTitle : pageTitle;
+      const detail = await page.evaluate((knownKeys) => {
+        const knownSet = new Set(knownKeys);
+        const norm = (raw = '') =>
+          String(raw)
+            .replace(/^(?:(?:TFT\d*|DA|Item|Artifact|Set\d*)[_\s-]+)+/gi, '')
+            .replace(/^DA(?=[A-Z])/g, '')
+            .replace(/\d+$/g, '')
+            .toLowerCase()
+            .replace(/[^a-z]/g, '');
+
+        const h1 = document.querySelector('h1');
+        const h2 = document.querySelector('h2');
+        const pageTitle = (document.title || '').replace(/TFT Comp Guide.*$/i, '').replace(/\|.*$/, '').trim();
+        const rawH = (h1 ? h1.innerText : h2 ? h2.innerText : '').replace(/^COMPS\s+/i, '').replace(/\s+/g, ' ').trim();
+        const name = rawH && rawH.length > 2 && rawH.length < 60 ? rawH : pageTitle;
+        const h1Bottom = h1 ? h1.getBoundingClientRect().bottom : 80;
 
         const fullText = document.body.innerText || '';
         const styleMatch = fullText.match(/(Fast\s*[89]|1-Cost Reroll|2-Cost Reroll|3-Cost Reroll|Slow Roll|Level\s*\d)/i);
@@ -229,65 +230,67 @@ async function scrapeTFTAcademy(browser) {
           return m ? m[1].replace(/\s+/g, ' ').trim() : '';
         };
 
-        const unitImgs = Array.from(document.querySelectorAll('img')).map((img) => ({
-          alt: (img.getAttribute('alt') || '').trim(),
-          src: (img.getAttribute('src') || '').trim(),
-          width: img.getBoundingClientRect().width,
-          rect: {
-            x: Math.round(img.getBoundingClientRect().x),
-            y: Math.round(img.getBoundingClientRect().y),
-          },
-        }));
+        // 排除顶部导航/侧边栏/跳往其他阵容的卡片图标，只提取正文主棋盘区域内的英雄头像
+        const allImgs = Array.from(document.querySelectorAll('img')).filter((img) => {
+          if (img.closest('header, nav, footer, aside, a[href*="/tierlist/comps/"]')) return false;
+          const r = img.getBoundingClientRect();
+          return r.width >= 20 && r.y >= Math.max(0, h1Bottom - 30);
+        });
 
+        const unitImgs = [];
+        const itemImgs = [];
+        for (const img of allImgs) {
+          const alt = (img.getAttribute('alt') || '').trim();
+          const src = (img.getAttribute('src') || '').trim();
+          const r = img.getBoundingClientRect();
+          const srcLower = src.toLowerCase();
+
+          let rawName = alt;
+          if (!rawName) {
+            const m = src.match(/([a-z0-9_-]+)\.(?:webp|png|jpg|avif)/i);
+            if (m) rawName = m[1];
+          }
+          const k = norm(rawName);
+          if (knownSet.has(k) && r.width >= 28) {
+            unitImgs.push({ key: k, rawName, x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width) });
+          } else if (srcLower.includes('item') || (alt && /^DA_|Item/i.test(alt))) {
+            if (r.width <= 38) {
+              itemImgs.push({ rawItem: rawName, x: Math.round(r.x), y: Math.round(r.y) });
+            }
+          }
+        }
+
+        // 优先取主棋盘区（y 坐标集中在一块、数量在 5~10 个之间的英雄群），避免抓到页尾备选阵
         const unitsFound = [];
         const unitSet = new Set();
+        const baseY = unitImgs.length ? unitImgs[0].y : 0;
+        for (const u of unitImgs) {
+          if (unitsFound.length >= 9) break;
+          if (unitsFound.length >= 6 && Math.abs(u.y - baseY) > 480) break;
+          if (!unitSet.has(u.key)) {
+            unitSet.add(u.key);
+            unitsFound.push(u);
+          }
+        }
+
         const itemFoundByUnit = {};
-
-        for (const img of unitImgs) {
-          const srcLower = img.src.toLowerCase();
-          if (srcLower.includes('champion') || srcLower.includes('units') || srcLower.includes('tft19_')) {
-            let rawName = img.alt;
-            if (!rawName) {
-              const m = img.src.match(/tft19_([a-z0-9]+)/i) || img.src.match(/([a-z0-9_-]+)\.(?:webp|png|jpg)/i);
-              if (m) rawName = m[1];
+        for (const it of itemImgs) {
+          let nearest = null;
+          let bestDist = 95;
+          for (const u of unitsFound) {
+            const d = Math.hypot(it.x - u.x, it.y - u.y);
+            if (d < bestDist) {
+              bestDist = d;
+              nearest = u.key;
             }
-            const clean = rawName.replace(/^TFT\d*_/i, '').replace(/[_-]+/g, ' ').trim();
-            if (clean && !unitSet.has(clean.toLowerCase()) && img.width >= 28 && unitsFound.length < 10) {
-              unitSet.add(clean.toLowerCase());
-              unitsFound.push({ rawName: clean, x: img.rect.x, y: img.rect.y });
+          }
+          if (nearest) {
+            if (!itemFoundByUnit[nearest]) itemFoundByUnit[nearest] = [];
+            if (!itemFoundByUnit[nearest].includes(it.rawItem) && itemFoundByUnit[nearest].length < 3) {
+              itemFoundByUnit[nearest].push(it.rawItem);
             }
           }
         }
-
-        for (const img of unitImgs) {
-          const srcLower = img.src.toLowerCase();
-          if (srcLower.includes('item') || (img.alt && img.alt.startsWith('DA_'))) {
-            let rawItem = img.alt.replace(/^DA_/i, '').trim();
-            if (!rawItem) {
-              const m = img.src.match(/([a-z0-9_-]+)\.(?:webp|png|jpg)/i);
-              if (m) rawItem = m[1];
-            }
-            if (!rawItem || img.width > 36) continue;
-            let nearest = null;
-            let bestDist = 90;
-            for (const u of unitsFound) {
-              const d = Math.hypot(img.rect.x - u.x, img.rect.y - u.y);
-              if (d < bestDist) {
-                bestDist = d;
-                nearest = u.rawName;
-              }
-            }
-            if (nearest) {
-              if (!itemFoundByUnit[nearest]) itemFoundByUnit[nearest] = [];
-              if (!itemFoundByUnit[nearest].includes(rawItem) && itemFoundByUnit[nearest].length < 3) {
-                itemFoundByUnit[nearest].push(rawItem);
-              }
-            }
-          }
-        }
-
-        const augMatches = fullText.match(/DA_[A-Za-z0-9_]+/g) || [];
-        const augments = [...new Set(augMatches.filter((x) => !x.includes('Component') && !x.includes('Stoneplate')))].slice(0, 6);
 
         return {
           name,
@@ -299,35 +302,12 @@ async function scrapeTFTAcademy(browser) {
           stage4En: extractSection('Stage 4'),
           unitsFound,
           itemFoundByUnit,
-          augments,
         };
-      });
+      }, KNOWN_UNIT_KEYS);
 
-      if (detail.unitsFound.length < 4) {
-        console.log('    [Hover 兜底] 正在模拟鼠标悬停读取英雄 Tooltip...');
-        const hexCandidates = page.locator('[class*="hex"], [class*="champion"], [class*="unit"]');
-        const count = Math.min(await hexCandidates.count(), 18);
-        const hovered = new Set();
-        for (let i = 0; i < count; i++) {
-          try {
-            await hexCandidates.nth(i).hover({ timeout: 800 });
-            await sleep(180);
-            const tip = await page.evaluate(() => {
-              const pop = document.querySelector('[role="tooltip"], [class*="tooltip"], [class*="popover"]');
-              return pop ? (pop.innerText || '').split('\n')[0].trim() : '';
-            });
-            if (tip && tip.length < 24 && !hovered.has(tip.toLowerCase())) {
-              hovered.add(tip.toLowerCase());
-              detail.unitsFound.push({ rawName: tip, x: i * 50, y: 100 });
-            }
-          } catch (_) {}
-        }
-      }
-
-      const translatedUnits = detail.unitsFound.slice(0, 9).map((u, idx) => {
-        const k = normKey(u.rawName);
-        const liveCost = liveDict.champions[k]?.cost || null;
-        const tu = translateUnit(u.rawName, liveCost);
+      const translatedUnits = detail.unitsFound.map((u, idx) => {
+        const liveCost = liveDict.champions[u.key]?.cost || null;
+        const tu = translateUnit(u.key, liveCost);
         return {
           key: tu.key,
           name: tu.name,
@@ -336,8 +316,8 @@ async function scrapeTFTAcademy(browser) {
         };
       });
 
-      const translatedItems = Object.entries(detail.itemFoundByUnit).map(([uRaw, itemsRaw]) => ({
-        unit: translateUnit(uRaw).name,
+      const translatedItems = Object.entries(detail.itemFoundByUnit).map(([uKey, itemsRaw]) => ({
+        unit: translateUnit(uKey).name,
         items: itemsRaw.map((it) => translateItem(liveDict.items[normKey(it)] || it)),
       }));
 
@@ -354,12 +334,11 @@ async function scrapeTFTAcademy(browser) {
         stage2En: detail.stage2En,
         stage3En: detail.stage3En,
         stage4En: detail.stage4En,
-        augmentsEn: detail.augments,
       });
     } catch (err) {
       console.warn(`  [WARN] 抓取 ${fullUrl} 失败:`, err.message);
     }
-    await randDelay(800, 1600);
+    await randDelay(700, 1400);
   }
 
   await context.close();
@@ -367,7 +346,7 @@ async function scrapeTFTAcademy(browser) {
 }
 
 /**
- * 第二步：抓取 TFTable 钻石+ 数据与构筑
+ * 第二步：抓取 TFTable 钻石+ 全量数据与单阵构筑
  */
 async function scrapeTFTable(browser) {
   console.log('[2/3] 正在抓取 TFTable 钻石+ 全量数据与单阵构筑...');
@@ -376,8 +355,8 @@ async function scrapeTFTable(browser) {
 
   await safeGoto(page, 'https://tftable.cc/daily-stats', 'table tbody tr', 40000);
   const dailyStats = await page.evaluate(() => {
-    const rows = Array.from(document.querySelectorAll('table tbody tr'));
     const map = {};
+    const rows = Array.from(document.querySelectorAll('table tbody tr'));
     for (const tr of rows) {
       const cells = Array.from(tr.querySelectorAll('td')).map((td) => (td.innerText || '').trim());
       if (cells.length < 3) continue;
@@ -442,13 +421,12 @@ async function scrapeTFTable(browser) {
     return out;
   });
 
-  console.log(`[TFTable] 获取到 ${compLinks.length} 套实测阵容入口（样本量 ${metaShares.sample}）`);
+  console.log(
+    `[TFTable] dailyStats ${Object.keys(dailyStats).length} 条 | comps入口 ${compLinks.length} 套 | 样本 ${metaShares.sample}`
+  );
 
   const priorityLinks = compLinks
-    .map((c) => {
-      const st = dailyStats[c.name.toLowerCase()];
-      return { ...c, stats: st || null };
-    })
+    .map((c) => ({ ...c, stats: dailyStats[c.name.toLowerCase()] || null }))
     .filter((c) => !c.stats || c.stats.playRateNum >= 0.6 || c.stats.avp <= 4.35)
     .slice(0, 18);
 
@@ -456,30 +434,43 @@ async function scrapeTFTable(browser) {
   for (const c of priorityLinks) {
     const url = `https://tftable.cc${c.href}`;
     try {
-      await safeGoto(page, url, 'img[alt]', 30000);
+      await safeGoto(page, url, 'img', 30000);
 
-      const detail = await page.evaluate(() => {
+      const detail = await page.evaluate((knownKeys) => {
+        const knownSet = new Set(knownKeys);
+        const norm = (raw = '') =>
+          String(raw)
+            .replace(/^(?:(?:TFT\d*|DA|Item|Artifact|Set\d*)[_\s-]+)+/gi, '')
+            .replace(/^DA(?=[A-Z])/g, '')
+            .replace(/\d+$/g, '')
+            .toLowerCase()
+            .replace(/[^a-z]/g, '');
+
         const text = document.body.innerText || '';
         const avpM = text.match(/AVP:\s*([0-9]+\.[0-9]+)/i);
         const winM = text.match(/Win Rate:\s*([0-9.]+%)/i);
 
-        const unitNames = [];
+        const unitKeys = [];
         const unitSet = new Set();
-        const imgs = Array.from(document.querySelectorAll('img[alt]'));
+        const imgs = Array.from(document.querySelectorAll('img'));
         for (const img of imgs) {
           const alt = (img.getAttribute('alt') || '').trim();
-          const src = (img.getAttribute('src') || '').toLowerCase();
-          if (alt && (src.includes('champion') || src.includes('unit')) && !unitSet.has(alt.toLowerCase()) && unitNames.length < 10) {
-            unitSet.add(alt.toLowerCase());
-            unitNames.push(alt);
+          const src = (img.getAttribute('src') || '').trim();
+          let cand = alt;
+          if (!cand) {
+            const m = src.match(/([a-z0-9_-]+)\.(?:webp|png|jpg|avif)/i);
+            if (m) cand = m[1];
+          }
+          const k = norm(cand);
+          if (knownSet.has(k) && !unitSet.has(k) && unitKeys.length < 10) {
+            unitSet.add(k);
+            unitKeys.push(k);
           }
         }
 
         let topVariant = null;
         const varMatch = text.match(/VAR\.\s*1[\s\S]{0,180}?(\d+)%\s*AVP\s*([0-9]+\.[0-9]+)/i);
-        if (varMatch) {
-          topVariant = { playRate: `${varMatch[1]}%`, avp: parseFloat(varMatch[2]) };
-        }
+        if (varMatch) topVariant = { playRate: `${varMatch[1]}%`, avp: parseFloat(varMatch[2]) };
 
         const emblems = [];
         const embRegex = /([A-Za-z0-9/ ]+Emblem)[\s\S]{0,80}?AVP\s*([0-9]+\.[0-9]+)/g;
@@ -498,12 +489,12 @@ async function scrapeTFTable(browser) {
         return {
           avpDetail: avpM ? parseFloat(avpM[1]) : null,
           winRateDetail: winM ? winM[1] : null,
-          unitsEn: unitNames,
+          unitKeys,
           topVariant,
           emblems,
           pitfalls,
         };
-      });
+      }, KNOWN_UNIT_KEYS);
 
       const keyLower = c.name.toLowerCase();
       const st = c.stats || {};
@@ -517,8 +508,7 @@ async function scrapeTFTable(browser) {
         winShare: metaShares.winShare[keyLower] || '-',
         top4Share: metaShares.top4Share[keyLower] || '-',
         winRateDetail: detail.winRateDetail || '-',
-        unitsEn: detail.unitsEn,
-        unitKeys: detail.unitsEn.map((u) => normKey(u)),
+        unitKeys: detail.unitKeys,
         topVariant: detail.topVariant,
         emblems: detail.emblems,
         pitfalls: detail.pitfalls,
@@ -526,65 +516,87 @@ async function scrapeTFTable(browser) {
     } catch (err) {
       console.warn(`  [WARN] TFTable 抓取 ${url} 失败:`, err.message);
     }
-    await randDelay(500, 1000);
+    await randDelay(450, 900);
   }
 
   await context.close();
-  return { sample: metaShares.sample, comps: tftableComps, dailyStats };
+  return { sample: metaShares.sample, comps: tftableComps, dailyStats, metaShares };
 }
 
 /**
- * 第三步：按核心弈子重合度配对并计算差异
+ * 第三步：配对 TFTAcademy 与 TFTable，结合中文底库与自动汉化生成最终数据
  */
-function matchAndDiff(academyData, tftableData, existingData) {
-  console.log('[3/3] 正在按核心弈子重合度交叉对比 TFTAcademy 与 TFTable...');
-  const oldComps = existingData.comps || [];
+async function matchAndDiff(academyData, tftableData) {
+  console.log('[3/3] 正在配对 TFTAcademy 与 TFTable 并生成中文差异对比...');
   const matchedTFTableSlugs = new Set();
+  const finalComps = [];
 
-  const findOldComp = (acUnits, acName) => {
-    let best = null;
-    let bestScore = 0;
-    for (const oc of oldComps) {
-      let score = 0;
-      for (const u of oc.units || []) {
-        if (acUnits.some((au) => au.name === u.name)) score += 1;
-      }
-      if (oc.englishName && acName && oc.englishName.toLowerCase().includes(acName.toLowerCase().slice(0, 5))) {
-        score += 2;
-      }
-      if (score > bestScore && score >= 3) {
-        bestScore = score;
-        best = oc;
-      }
-    }
-    return best;
-  };
-
-  const finalComps = academyData.comps.map((ac) => {
+  for (const ac of academyData.comps) {
     const acKeys = ac.units.map((u) => u.key);
+    const profile = findKnownProfile(ac.slug, ac.englishName, acKeys);
+
+    // 1) 优先用中文底库的关键词 + 核心弈子重合度配对 TFTable
     let bestTF = null;
     let bestScore = 0;
 
     for (const tf of tftableData.comps) {
-      if (!tf.unitKeys.length) continue;
-      const overlap = acKeys.filter((k) => tf.unitKeys.includes(k));
-      const baseRatio = overlap.length / Math.max(1, Math.min(acKeys.length, tf.unitKeys.length));
-      const carryBonus = acKeys[0] && tf.unitKeys.includes(acKeys[0]) ? 0.25 : 0;
-      const nameBonus = ac.englishName.toLowerCase().includes(tf.name.toLowerCase().split(' ')[0]) ? 0.2 : 0;
-      const total = baseRatio + carryBonus + nameBonus;
-      if (total > bestScore && total >= 0.45) {
-        bestScore = total;
+      let score = 0;
+      const tfNameLow = `${tf.name} ${tf.slug}`.toLowerCase();
+      if (profile && profile.tftableKeywords.some((kw) => tfNameLow.includes(kw))) {
+        score += 1.2;
+      }
+      if (tf.unitKeys.length && acKeys.length) {
+        const overlap = acKeys.filter((k) => tf.unitKeys.includes(k)).length;
+        score += overlap / Math.max(1, Math.min(acKeys.length, tf.unitKeys.length));
+      }
+      const acWords = `${ac.slug} ${ac.englishName}`.toLowerCase().split(/[^a-z]+/).filter((w) => w.length >= 4);
+      if (acWords.some((w) => tfNameLow.includes(w) && !['comps', 'reroll', 'fast', 'tier'].includes(w))) {
+        score += 0.45;
+      }
+      if (score > bestScore && score >= 0.45) {
+        bestScore = score;
         bestTF = tf;
       }
     }
 
+    // 兜底：若详情页列表未抓到，直接从 dailyStats 按关键词补齐均名/选取率/胜率占比
+    if (!bestTF && profile) {
+      const dsHit = Object.values(tftableData.dailyStats || {}).find((d) =>
+        profile.tftableKeywords.some((kw) => d.name.toLowerCase().includes(kw))
+      );
+      if (dsHit) {
+        const kl = dsHit.name.toLowerCase();
+        bestTF = {
+          slug: kl.replace(/\s+/g, '_'),
+          name: dsHit.name,
+          avp: dsHit.avp,
+          playRate: dsHit.playRate,
+          playRateNum: dsHit.playRateNum,
+          patchDelta: dsHit.patchDelta,
+          winShare: tftableData.metaShares?.winShare?.[kl] || '-',
+          top4Share: tftableData.metaShares?.top4Share?.[kl] || '-',
+          winRateDetail: '-',
+          unitKeys: [],
+          topVariant: null,
+          emblems: [],
+          pitfalls: [],
+        };
+      }
+    }
+
     if (bestTF) matchedTFTableSlugs.add(bestTF.slug);
-    const oldComp = findOldComp(ac.units, ac.englishName);
+
+    // 合并最终弈子与装备：若本次抓到 >= 5 名干净弈子则用实时抓到的，否则用中文底库兜底
+    const mergedUnits =
+      ac.units.length >= 5
+        ? ac.units.map(({ name, cost, role }) => ({ name, cost, role }))
+        : profile?.fallbackUnits || ac.units.map(({ name, cost, role }) => ({ name, cost, role }));
+    const mergedItems = ac.items.length >= 2 ? ac.items : profile?.fallbackItems || ac.items;
 
     let tftableDiff = null;
     if (bestTF) {
-      const tfUnitsZh = bestTF.unitsEn.map((u) => translateUnit(u).name);
-      const acUnitsZh = ac.units.map((u) => u.name);
+      const tfUnitsZh = (bestTF.unitKeys || []).map((k) => translateUnit(k).name);
+      const acUnitsZh = mergedUnits.map((u) => u.name);
       const onlyInTFTable = tfUnitsZh.filter((u) => !acUnitsZh.includes(u)).slice(0, 4);
       const onlyInAcademy = acUnitsZh.filter((u) => !tfUnitsZh.includes(u)).slice(0, 4);
 
@@ -601,7 +613,6 @@ function matchAndDiff(academyData, tftableData, existingData) {
         const m = p.match(/^(.+)\((-[0-9.]+)\)$/);
         return m ? `禁带${translateItem(m[1])}(${m[2]})` : p;
       });
-
       const emblemZh = (bestTF.emblems || [])
         .slice(0, 3)
         .map((e) => `${translateItem(e.name)}(${e.avp.toFixed(2)})`);
@@ -632,12 +643,27 @@ function matchAndDiff(academyData, tftableData, existingData) {
       'fast 9': '速9/10上限',
     };
     const playstyleZh =
-      styleZhMap[(ac.playstyleEn || '').toLowerCase()] || oldComp?.playstyle || ac.playstyleEn || '4费速8运营';
-
+      profile?.playstyle || styleZhMap[(ac.playstyleEn || '').toLowerCase()] || '4费速8运营';
     const diffZh = ac.difficultyEn === 'EASY' ? '简单' : ac.difficultyEn === 'HARD' ? '困难' : '中等';
-    const displayName = oldComp?.name || `${ac.units.slice(0, 2).map((u) => u.name).join('')}体系`;
-    const mergedUnits = ac.units.length >= 4 ? ac.units.map(({ name, cost, role }) => ({ name, cost, role })) : oldComp?.units || [];
-    const mergedItems = ac.items.length >= 2 ? ac.items : oldComp?.items || [];
+
+    // 对全新阵容自动汉化英文提示与运营阶段
+    let triggerSignals = profile?.triggerSignals || '';
+    let itemPitfalls = profile?.itemPitfalls || '';
+    let gameplan = profile?.gameplan || null;
+
+    if (!profile) {
+      const zhTip = await translateEnToZh(ac.tipsEn);
+      triggerSignals = zhTip || '按前期装备与来牌顺势定阵';
+      itemPitfalls = zhTip ? `【阵容理解】${zhTip}` : '';
+      const stages = [];
+      if (ac.stage2En) stages.push({ stage: '2阶段', text: await translateEnToZh(ac.stage2En) });
+      if (ac.stage3En) stages.push({ stage: '3阶段', text: await translateEnToZh(ac.stage3En) });
+      if (ac.stage4En) stages.push({ stage: '4阶段', text: await translateEnToZh(ac.stage4En) });
+      gameplan = stages;
+    }
+
+    const displayName =
+      profile?.name || `${mergedUnits.slice(0, 2).map((u) => u.name).join('')}体系`;
 
     const contestLevel = bestTF
       ? bestTF.playRateNum >= 9
@@ -647,40 +673,41 @@ function matchAndDiff(academyData, tftableData, existingData) {
         : bestTF.playRateNum >= 2.5
         ? `中低 (${bestTF.playRate})`
         : `极低 (${bestTF.playRate})`
-      : oldComp?.contestLevel || '中';
+      : '中';
 
-    return {
-      id: oldComp?.id || ac.slug.replace(/[^a-z0-9]+/gi, '_').toLowerCase(),
+    const winDisplay =
+      bestTF && bestTF.winRateDetail !== '-'
+        ? bestTF.winRateDetail
+        : bestTF && bestTF.winShare !== '-'
+        ? `占比 ${bestTF.winShare}`
+        : '-';
+
+    finalComps.push({
+      id: profile?.id || ac.slug.replace(/[^a-z0-9]+/gi, '_').toLowerCase(),
       name: displayName,
       englishName: ac.englishName,
       tier: ac.tier,
       playstyle: playstyleZh,
       difficulty: diffZh,
-      roleTag: tftableDiff ? tftableDiff.verdict : oldComp?.roleTag || `TFTAcademy ${ac.tier}级`,
-      avpMaster: bestTF ? bestTF.avp : oldComp?.avpMaster || 4.3,
-      top4Rate: bestTF && bestTF.top4Share !== '-' ? `占比 ${bestTF.top4Share}` : oldComp?.top4Rate || '-',
-      winRate: bestTF && bestTF.winRateDetail !== '-' ? bestTF.winRateDetail : oldComp?.winRate || '-',
+      roleTag: tftableDiff ? tftableDiff.verdict : `TFTAcademy ${ac.tier}级`,
+      avpMaster: bestTF ? bestTF.avp : 4.3,
+      top4Rate: bestTF && bestTF.top4Share !== '-' ? `占比 ${bestTF.top4Share}` : '-',
+      winRate: winDisplay,
       contestLevel,
-      matchupGood: oldComp?.matchupGood || ['按站位针对常规阵容'],
-      matchupBad: oldComp?.matchupBad || ['大成九五上限'],
-      triggerSignals: oldComp?.triggerSignals || ac.tipsEn || '按前期装备与来牌顺势定阵',
+      matchupGood: profile?.matchupGood || ['按站位针对常规阵容'],
+      matchupBad: profile?.matchupBad || ['大成九五上限'],
+      triggerSignals,
       units: mergedUnits,
       items: mergedItems,
-      itemPitfalls: oldComp?.itemPitfalls || (ac.tipsEn ? `【阵容理解】${ac.tipsEn}` : ''),
-      augmentPriority: oldComp?.augmentPriority || '装备 > 经济 > 战力',
-      recommendedAugments: oldComp?.recommendedAugments || ac.augmentsEn || [],
-      unlockSteps: oldComp?.unlockSteps || [],
-      gameplan:
-        oldComp?.gameplan ||
-        [
-          ac.stage2En ? { stage: '2阶段', text: ac.stage2En } : null,
-          ac.stage3En ? { stage: '3阶段', text: ac.stage3En } : null,
-          ac.stage4En ? { stage: '4阶段', text: ac.stage4En } : null,
-        ].filter(Boolean),
-      positioning: oldComp?.positioning || [],
+      itemPitfalls,
+      augmentPriority: profile?.augmentPriority || '装备 > 经济 > 战力',
+      recommendedAugments: profile?.recommendedAugments || [],
+      unlockSteps: profile?.unlockSteps || [],
+      gameplan: gameplan || [],
+      positioning: profile?.positioning || [],
       tftableDiff,
-    };
-  });
+    });
+  }
 
   const darkHorses = tftableData.comps
     .filter((tf) => !matchedTFTableSlugs.has(tf.slug) && tf.avp <= 4.15 && tf.playRateNum >= 1.5)
@@ -689,7 +716,7 @@ function matchAndDiff(academyData, tftableData, existingData) {
       avp: tf.avp,
       playRate: tf.playRate,
       patchDelta: tf.patchDelta,
-      note: `TFTable 钻石+ 均名 ${tf.avp.toFixed(2)} (${tf.patchDelta}) · 选取率 ${tf.playRate}，TFTAcademy 未列 S/A 但高分段偷分极强`,
+      note: `TFTable 钻石+ 均名 ${tf.avp.toFixed(2)} (${tf.patchDelta}) · 选取率 ${tf.playRate}，高分段低内卷黑马`,
     }));
 
   return { finalComps, darkHorses };
@@ -705,12 +732,12 @@ async function main() {
   try {
     const academyData = await scrapeTFTAcademy(browser);
     const tftableData = await scrapeTFTable(browser);
-    const { finalComps, darkHorses } = matchAndDiff(academyData, tftableData, existingData);
+    const { finalComps, darkHorses } = await matchAndDiff(academyData, tftableData);
 
     const validUnitCount = finalComps.filter((c) => (c.units || []).length >= 4).length;
     if (finalComps.length < 5 || validUnitCount < Math.ceil(finalComps.length * 0.7)) {
       console.error(
-        `[熔断中止] 本次抓取异常：共 ${finalComps.length} 套，其中有效弈子阵容仅 ${validUnitCount} 套。已保留旧版 data/meta_live.json 未做覆盖！`
+        `[熔断中止] 抓取异常：共 ${finalComps.length} 套，有效弈子仅 ${validUnitCount} 套，已保留旧数据。`
       );
       process.exitCode = 1;
       return;
@@ -723,9 +750,12 @@ async function main() {
       return (Number(a.avpMaster) || 4.5) - (Number(b.avpMaster) || 4.5);
     });
 
-    const sNames = finalComps.filter((c) => c.tier === 'S').map((c) => `${c.name}(${Number(c.avpMaster).toFixed(2)})`);
+    const matchedCount = finalComps.filter((c) => c.tftableDiff).length;
+    const sNames = finalComps
+      .filter((c) => c.tier === 'S')
+      .map((c) => `${c.name}(${Number(c.avpMaster).toFixed(2)})`);
     const darkNote = darkHorses.length
-      ? `；TFTable 钻+ 冷门黑马：${darkHorses.map((d) => `${d.name}(${d.avp.toFixed(2)})`).join('、')}`
+      ? `；TFTable 钻+ 黑马：${darkHorses.map((d) => `${d.name}(${d.avp.toFixed(2)})`).join('、')}`
       : '';
 
     const nowCn = formatBeijingTime();
@@ -738,7 +768,7 @@ async function main() {
         updatedAt: nowCn,
         rankBenchmark: `TFTAcademy S/A/X-A × TFTable 钻石+ (${tftableData.sample})`,
         sources: `TFTAcademy ${academyData.patch} (S/A/X-A 主构建) + TFTable 钻石+ (${tftableData.sample} 差异校验)`,
-        summary: `全自动校准完成（${nowCn}）：S级核心 ${sNames.join('、') || '见列表'}；共收录 ${finalComps.length} 套 S/A/X-A 阵容并附带 TFTable 构筑差异对比${darkNote}。`,
+        summary: `全自动校准完成（${nowCn}）：S级核心 ${sNames.join('、') || '见列表'}；共收录 ${finalComps.length} 套 S/A/X-A（成功配对 TFTable ${matchedCount} 套）${darkNote}。`,
         tftableDarkHorses: darkHorses,
         appVersion: 'v2.7',
       },
@@ -748,7 +778,9 @@ async function main() {
 
     fs.mkdirSync(path.dirname(DATA_FILE), { recursive: true });
     fs.writeFileSync(DATA_FILE, JSON.stringify(output, null, 2), 'utf-8');
-    console.log(`[成功] 已更新 ${DATA_FILE}：共 ${finalComps.length} 套 S/A/X-A 阵容，识别黑马 ${darkHorses.length} 套。`);
+    console.log(
+      `[成功] 已更新 ${DATA_FILE}：共 ${finalComps.length} 套（TFTable 配对 ${matchedCount} 套，黑马 ${darkHorses.length} 套）。`
+    );
   } finally {
     await browser.close();
   }
