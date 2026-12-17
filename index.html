@@ -31,7 +31,7 @@
       background: var(--bg);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
-      padding-bottom: 48px;
+      padding-bottom: 92px;
     }
 
     /* 顶部粘性导航（避开底部 Netlify 浮标） */
@@ -452,6 +452,59 @@
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
       display: none;
     }
+
+    /* Flex 替换角标与标签 */
+    .flex-row-gap { gap: 14px; padding-top: 6px; padding-left: 6px; }
+    .unit-box.flex-box { width: auto; min-width: 76px; max-width: 120px; }
+    .replace-corner {
+      position: absolute;
+      top: -8px;
+      left: -10px;
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      border: 2px solid var(--c3);
+      background: #0d111a;
+      overflow: hidden;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+      z-index: 3;
+    }
+    .replace-corner[data-cost="1"] { border-color: var(--c1); }
+    .replace-corner[data-cost="2"] { border-color: var(--c2); }
+    .replace-corner[data-cost="3"] { border-color: var(--c3); }
+    .replace-corner[data-cost="4"] { border-color: var(--c4); }
+    .replace-corner[data-cost="5"] { border-color: var(--c5); }
+    .replace-corner[data-cost="7"] { border-color: var(--c7); }
+    .replace-corner img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .replace-chip {
+      margin-top: 2px;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background: rgba(245, 196, 81, 0.12);
+      border: 1px solid rgba(245, 196, 81, 0.28);
+      color: #f3d27a;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 6px;
+      max-width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .replace-chip.add-only {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.12);
+      color: var(--muted);
+    }
+    .replace-chip img {
+      width: 13px;
+      height: 13px;
+      border-radius: 3px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
   </style>
 </head>
 <body>
@@ -461,7 +514,7 @@
         <div class="brand-row">
           <span class="brand-title">云顶 S19 冲分终端</span>
           <span class="pill" id="patchBadge">19.2</span>
-          <span class="pill pill-v" id="verBadge">v3.0</span>
+          <span class="pill pill-v" id="verBadge">v3.2</span>
         </div>
         <div class="sync-meta">
           <span class="dot"></span>
@@ -530,6 +583,46 @@
       `;
     }
 
+    function renderFlexCard(u) {
+      const items = Array.isArray(u.items) ? u.items : [];
+      const itemIcons = items.map((it) => {
+        const name = typeof it === 'string' ? it : it.name;
+        const icon = typeof it === 'string' ? '' : it.icon;
+        return icon
+          ? `<img class="item-mini" referrerpolicy="no-referrer" src="${esc(icon)}" title="${esc(name)}" alt="${esc(name)}" onerror="this.style.display='none'" />`
+          : '';
+      }).join('');
+      const avatar = u.icon
+        ? `<img class="unit-avatar" referrerpolicy="no-referrer" src="${esc(u.icon)}" alt="${esc(u.name)}" onerror="this.outerHTML='<div class=unit-fallback>${esc(u.name)}</div>'" />`
+        : `<div class="unit-fallback">${esc(u.name)}</div>`;
+      const replaces = Array.isArray(u.replaces) ? u.replaces : [];
+      const firstRep = replaces[0];
+      const cornerHtml = firstRep?.icon
+        ? `<div class="replace-corner" data-cost="${firstRep.cost || 3}" title="替换 ${esc(firstRep.name)}"><img referrerpolicy="no-referrer" src="${esc(firstRep.icon)}" alt="${esc(firstRep.name)}" onerror="this.parentElement.style.display='none'" /></div>`
+        : '';
+      const chipsHtml = replaces.length
+        ? replaces.map((r) => `
+            <div class="replace-chip" title="替换 ${esc(r.name)}">
+              <span>替</span>
+              ${r.icon ? `<img referrerpolicy="no-referrer" src="${esc(r.icon)}" alt="${esc(r.name)}" onerror="this.style.display='none'" />` : ''}
+              <span>${esc(r.name)}</span>
+            </div>
+          `).join('')
+        : `<div class="replace-chip add-only">补位/上限</div>`;
+
+      return `
+        <div class="unit-box flex-box">
+          <div class="unit-avatar-wrap" data-cost="${u.cost || 3}">
+            ${cornerHtml}
+            ${avatar}
+            ${itemIcons ? `<div class="item-strip">${itemIcons}</div>` : ''}
+          </div>
+          <div class="unit-name">${esc(u.name)}</div>
+          ${chipsHtml}
+        </div>
+      `;
+    }
+
     function renderBoard(positioning = []) {
       if (!positioning.length) return '<div class="empty-tip">暂无棋盘站位数据</div>';
       const map = new Map();
@@ -537,7 +630,6 @@
 
       let rowsHtml = '';
       for (let r = 1; r <= 4; r++) {
-        // 云顶棋盘偶数行（第2、4行）向右错半格
         const cls = r % 2 === 0 ? 'board-row shift' : 'board-row no-shift';
         let cells = '';
         for (let c = 1; c <= 7; c++) {
@@ -709,9 +801,9 @@
           <section class="card">
             <div class="card-hd">
               <div class="card-title">🔁 Flex 灵活替换卡 (Flex Units)</div>
-              <div class="card-sub">拉上限 / 来牌顺手补位</div>
+              <div class="card-sub">左上角小头像为被替换卡</div>
             </div>
-            ${flexUnits.length ? `<div class="unit-row">${flexUnits.map(renderUnitCard).join('')}</div>` : '<div class="empty-tip">该阵容暂无额外 Flex 替换卡</div>'}
+            ${flexUnits.length ? `<div class="unit-row flex-row-gap">${flexUnits.map(renderFlexCard).join('')}</div>` : '<div class="empty-tip">该阵容暂无额外 Flex 替换卡</div>'}
           </section>
 
           <section class="card">
@@ -771,7 +863,7 @@
         if (!r.ok) throw new Error('HTTP ' + r.status);
         DATA = await r.json();
         document.getElementById('patchBadge').textContent = DATA.meta?.patch || '19.2';
-        document.getElementById('verBadge').textContent = DATA.meta?.appVersion || 'v3.0';
+        document.getElementById('verBadge').textContent = DATA.meta?.appVersion || 'v3.2';
         document.getElementById('syncTime').textContent = `${DATA.meta?.updatedAt || ''} · TFTAcademy 直采 (${(DATA.comps || []).length} 套)`;
         renderStrip();
         if (isManual) showToast('已刷新至最新数据');
