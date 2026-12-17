@@ -2,34 +2,32 @@ import { chromium } from 'playwright';
 
 const browser = await chromium.launch({ headless: true });
 const page = await browser.newPage();
-page.on('response', (r) => {
-  const u = r.url();
-  if (/tftacademy|supabase|sanity|strapi|cms/i.test(u) && !/\.(png|webp|jpg|svg|woff2?|css|js)(\?|$)/i.test(u)) {
-    console.log('[REQ]', r.status(), r.headers()['content-type'] || '', u.slice(0, 140));
-  }
-});
 await page.goto('https://tftacademy.com/tierlist/comps/set-19-jaxdd', { waitUntil: 'domcontentloaded', timeout: 45000 });
-await page.waitForTimeout(4000);
-const info = await page.evaluate(() => {
-  const scripts = [...document.querySelectorAll('script')].map((s) => s.textContent || '');
-  const sHit = scripts.find((t) => /jaxdd|seraphine|zeri/i.test(t) && t.length > 200) || '';
-  const idx = sHit ? Math.max(0, sHit.search(/jaxdd|seraphine|zeri/i) - 200) : 0;
-  const grab = (txt, max = 900) => {
-    const el = [...document.querySelectorAll('h1,h2,h3,h4,div,span,p')].find((e) => (e.innerText || '').trim().toLowerCase() === txt && e.children.length <= 2);
-    if (!el) return 'NOT_FOUND';
-    let box = el.parentElement;
-    if (box && !box.querySelector('img,svg') && box.parentElement) box = box.parentElement;
-    return (box?.outerHTML || '').replace(/\s+/g, ' ').slice(0, max);
+await page.waitForTimeout(3000);
+
+const out = await page.evaluate(async () => {
+  const getNodes = async (u) => {
+    const r = await fetch(u);
+    if (!r.ok) return { status: r.status };
+    const j = await r.json().catch(() => null);
+    if (!j?.nodes) return { status: r.status, raw: JSON.stringify(j).slice(0, 600) };
+    return {
+      status: r.status,
+      nodes: j.nodes.map((n, i) => ({ i, type: n?.type, len: JSON.stringify(n?.data || '').length, head: JSON.stringify(n?.data || '').slice(0, 1800) })),
+    };
   };
-  const btns = [...document.querySelectorAll('button')].map((b) => (b.getAttribute('aria-label') || b.getAttribute('title') || b.innerText || '').trim()).filter(Boolean).slice(0, 15);
+  const getHead = async (u, n = 500) => {
+    const r = await fetch(u);
+    return { status: r.status, head: (await r.text()).slice(0, n) };
+  };
+  const augEl = [...document.querySelectorAll('div,h2,h3,h4,span,p')].find((e) => !e.closest('nav,header') && (e.innerText || '').trim().toLowerCase() === 'augments' && e.children.length <= 2);
   return {
-    scriptHitLen: sHit.length,
-    scriptSample: sHit.slice(idx, idx + 1200).replace(/\s+/g, ' '),
-    augmentsHTML: grab('augments', 900),
-    flexHTML: grab('flex units', 900),
-    posHTML: grab('positioning example', 1200),
-    btns,
+    listData: await getNodes('/tierlist/comps/__data.json'),
+    detailData: await getNodes('/tierlist/comps/set-19-jaxdd/__data.json'),
+    augAsset: await getHead('/api/assets/augments?set=19', 500),
+    champAsset: await getHead('/api/assets/champions?set=19', 500),
+    augHTML: (augEl?.parentElement?.outerHTML || 'NOT_FOUND').replace(/\s+/g, ' ').slice(0, 1200),
   };
 });
-console.log(JSON.stringify(info, null, 2));
+console.log(JSON.stringify(out, null, 2));
 await browser.close();
