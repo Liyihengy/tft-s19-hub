@@ -1,2096 +1,970 @@
 {
-  "source": "github_actions_baseline_19.2",
-  "syncedAt": "2026-12-17T14:00:00+08:00",
+  "source": "github_actions_auto",
+  "syncedAt": "2026-12-17T06:44:48.539Z",
   "meta": {
     "patch": "19.2",
-    "updatedAt": "2026-12-17 14:00",
+    "updatedAt": "2026-12-17 14:44",
     "rankBenchmark": "TFTAcademy S/A/X-A × TFTable 钻石+ (242k)",
-    "sources": "TFTAcademy 19.2 (S/A/X-A 主构建) + TFTable 19.2 钻石+ (24.2万场差异校验)",
-    "summary": "19.2 全量校准（仅保留 TFTAcademy S/A/X-A 共 10 套）：S 级双核为非主流奇亚娜(钻+均名3.90/-0.27)与6护卫贾克斯(4.09/吃鸡占比11.34%)；A 级新增五杀铁男与牛头阿萝拉；X 级仅留天花板7费联名琴女(3.26)。",
+    "sources": "TFTAcademy 19.2 (S/A/X-A 主构建) + TFTable 钻石+ (242k 差异校验)",
+    "summary": "全自动校准完成（2026-12-17 14:44）：S级核心 DA Jax19DA Kennen19体系(4.30)；共收录 9 套 S/A/X-A 阵容并附带 TFTable 构筑差异对比。",
     "warning": "4编舞阿狸虽吃鸡/前四占比双第1，但选取率飙至11.34%全服最卷，TFTable 均名被拉至4.42（高分段47%玩家转走爵士阿狸变体均名4.17）；7费琴女严禁带法爆(-0.18负收益)。",
     "earlySlamRule": "2-1优先合通用前排肉装(石像鬼/振奋/狂徒/冕卫)或无尽/正义/轻语保血；2-4选秀前按Tab看贾克斯与奇亚娜同行数，2-5看输出散件锁死最终阵容。",
     "appVersion": "v2.7",
     "earlyTraits": "前排稳血>2护卫:凯南/莉莉娅/内瑟斯|2主宰:奥拉夫/塔里克|2主唱:可酷伯/俄洛伊 ; 前期压制>2裁决战士:凯隐+卡蜜尔 ; 白嫖收益>1心之钢:凯隐/瑟提|3离子火花:伊莉丝+尤娜拉+安妮|2高能流行:吉格斯+可酷伯",
-    "tftableDarkHorses": [
-      {
-        "name": "古风霞悟空 (Gu Feng)",
-        "avp": 4.07,
-        "playRate": "2.82%",
-        "patchDelta": "-0.21",
-        "note": "TFTAcademy 19.2 仅排 B 级未入主表，但 TFTable 钻石+ 均名飙至 4.07(-0.21) 且选取率仅 2.82%，属于高分段低内卷冷门偷分黑马。"
-      }
-    ]
+    "tftableDarkHorses": []
   },
   "comps": [
     {
-      "id": "qiyana_reroll",
-      "name": "非主流奇亚娜赌狗",
-      "englishName": "Renegade Qiyana Reroll",
-      "tier": "S",
-      "playstyle": "2费赌狗(6级)",
-      "difficulty": "中等",
-      "roleTag": "19.2常规阵均名第1(-0.27) · 两站共识真王",
-      "avpMaster": 3.9,
-      "top4Rate": "前四占比 5.50%",
-      "winRate": "16.30%",
-      "contestLevel": "中低 (4.14%)",
-      "matchupGood": [
-        "古典爵士烬",
-        "传统主宰男枪",
-        "脆皮后排阵"
-      ],
-      "matchupBad": [
-        "5迅击爵士天使",
-        "大成6护卫贾克斯"
-      ],
-      "triggerSignals": "拳套+大剑+眼泪/反曲弓，1-2阶段早来奇亚娜/凯南或有真伤/K/DA/非主流转职",
-      "units": [
-        {
-          "name": "奇亚娜",
-          "cost": 2,
-          "role": "主C"
-        },
-        {
-          "name": "伊芙琳",
-          "cost": 2,
-          "role": "法系副C"
-        },
-        {
-          "name": "酒桶",
-          "cost": 2,
-          "role": "主坦"
-        },
-        {
-          "name": "艾克",
-          "cost": 3,
-          "role": "副坦"
-        },
-        {
-          "name": "男枪",
-          "cost": 4,
-          "role": "非主流"
-        },
-        {
-          "name": "阿萝拉",
-          "cost": 4,
-          "role": "非主流"
-        },
-        {
-          "name": "奎桑提",
-          "cost": 3,
-          "role": "护卫"
-        },
-        {
-          "name": "凯南",
-          "cost": 1,
-          "role": "护卫"
-        }
-      ],
-      "items": [
-        {
-          "unit": "奇亚娜",
-          "items": [
-            "夜刃",
-            "正义",
-            "正义"
-          ]
-        },
-        {
-          "unit": "伊芙琳",
-          "items": [
-            "纳什",
-            "帽子",
-            "正义"
-          ]
-        },
-        {
-          "unit": "酒桶",
-          "items": [
-            "薄暮法袍",
-            "日炎",
-            "离子火花"
-          ]
-        },
-        {
-          "unit": "艾克",
-          "items": [
-            "薄暮法袍",
-            "日炎",
-            "冕卫"
-          ]
-        }
-      ],
-      "itemPitfalls": "【装备避坑】奇亚娜必带夜刃防入场暴毙(夜刃+双正义或无尽)，核心前排已修正为酒桶+艾克双挂功能肉装(薄暮/日炎/离子)；神器优先：收集者/秘银黎明给奇亚娜，黎明核心给伊芙琳；【阵容理解】19.2 均名暴涨 -0.27 登顶常规阵第1；真伤转(3.24)/K/DA转(3.59)/非主流转(3.94)均直接锁定吃鸡。",
-      "augmentPriority": "装备 > 战力 > 经济",
-      "recommendedAugments": [
-        "DD街区",
-        "英勇福袋",
-        "棱彩门票",
-        "集中火力",
-        "真伤之徽",
-        "K/DA之徽"
-      ],
-      "unlockSteps": [
-        {
-          "stage": "1-2阶段",
-          "text": "上3个K/DA或非主流英雄解锁伊芙琳"
-        },
-        {
-          "stage": "4阶段",
-          "text": "攒满真伤层数可补真伤阿卡丽拉上限"
-        }
-      ],
-      "gameplan": [
-        {
-          "stage": "2阶段",
-          "text": "不升人口保连胜或精致连败，早开3K/DA或非主流解锁伊芙琳，先合正义/夜刃/薄暮"
-        },
-        {
-          "stage": "3阶段",
-          "text": "3-2升6级小搜两星奇亚娜+伊芙琳+酒桶稳血，卡50利息慢D追三星奇亚娜+伊芙琳+酒桶"
-        },
-        {
-          "stage": "4阶段",
-          "text": "核心三星后拉7/8补阿萝拉+男枪开4非主流，后期有转可补阿卡丽提上限"
-        }
-      ],
-      "positioning": [
-        {
-          "row": 1,
-          "col": 2,
-          "name": "奎桑提",
-          "tag": "",
-          "cost": 3
-        },
-        {
-          "row": 1,
-          "col": 3,
-          "name": "酒桶",
-          "tag": "主坦",
-          "cost": 2
-        },
-        {
-          "row": 1,
-          "col": 4,
-          "name": "艾克",
-          "tag": "",
-          "cost": 3
-        },
-        {
-          "row": 1,
-          "col": 5,
-          "name": "奇亚娜",
-          "tag": "主C",
-          "cost": 2
-        },
-        {
-          "row": 1,
-          "col": 6,
-          "name": "男枪",
-          "tag": "",
-          "cost": 4
-        },
-        {
-          "row": 2,
-          "col": 4,
-          "name": "凯南",
-          "tag": "",
-          "cost": 1
-        },
-        {
-          "row": 4,
-          "col": 6,
-          "name": "阿萝拉",
-          "tag": "",
-          "cost": 4
-        },
-        {
-          "row": 4,
-          "col": 7,
-          "name": "伊芙琳",
-          "tag": "副C",
-          "cost": 2
-        }
-      ],
-      "tftableDiff": {
-        "matchedName": "Qiyana Reroll",
-        "avp": 3.9,
-        "playRate": "4.14%",
-        "winShare": "5.84%",
-        "top4Share": "5.50%",
-        "patchDelta": "-0.27",
-        "verdict": "两站共识 19.2 真王！TFTable 钻石+ 均名 3.90 (-0.27) 高居常规阵第 1",
-        "onlyInTFTable": [
-          "酒桶(核心主坦，已补齐)"
-        ],
-        "onlyInAcademy": [],
-        "topVariant": "8级标准 4非主流3真伤2护卫2主宰；有真伤转(3.24)或K/DA转(3.59)直接锁鸡",
-        "pitfallItems": [
-          "奇亚娜不可缺夜刃(缺夜刃均名掉0.55)与正义(掉0.54)"
-        ],
-        "topEmblems": [
-          "真伤转(3.24)",
-          "K/DA转(3.59)",
-          "非主流转(3.94)"
-        ]
-      }
-    },
-    {
-      "id": "bodyguard_jax",
-      "name": "6护卫电子舞曲贾克斯",
-      "englishName": "Bodyguard Jax EDM",
+      "id": "set_19_jaxdd",
+      "name": "DA Jax19DA Kennen19体系",
+      "englishName": "COMPS\n\nJAXDD",
       "tier": "S",
       "playstyle": "2费赌狗(6级)",
       "difficulty": "简单",
-      "roleTag": "19.2 S级双核之一 · 吃鸡占比全服第2(11.34%)",
-      "avpMaster": 4.09,
-      "top4Rate": "前四占比 7.75%",
-      "winRate": "20.10%",
-      "contestLevel": "中高 (6.40%)",
+      "roleTag": "TFTAcademy S级",
+      "avpMaster": 4.3,
+      "top4Rate": "-",
+      "winRate": "-",
+      "contestLevel": "中",
       "matchupGood": [
-        "牛头阿萝拉",
-        "杀手赌狗",
-        "奇才蚂蚱"
+        "按站位针对常规阵容"
       ],
       "matchupBad": [
-        "4主宰艾希",
-        "古风霞",
-        "同行互卡"
+        "大成九五上限"
       ],
-      "triggerSignals": "2-4前观察大厅少于1家同行，且开局有便携锻炉/DD街区或大剑反曲弓眼泪",
+      "triggerSignals": "Play when you have good items for Jax or good econ augment. Also good with Star Attraction Vi guarantee on 4-6 for 2 EDM spike. Swiftstriker is not important. You only need one of Kennen or Lillia 3star for Superstar Seraphine.",
       "units": [
         {
-          "name": "贾克斯",
-          "cost": 2,
+          "name": "DA Jax19",
+          "cost": 3,
           "role": "主C"
         },
         {
-          "name": "萨勒芬妮",
-          "cost": 2,
-          "role": "副C"
-        },
-        {
-          "name": "内瑟斯",
-          "cost": 2,
-          "role": "主坦"
-        },
-        {
-          "name": "蔚",
-          "cost": 5,
-          "role": "电子舞曲"
-        },
-        {
-          "name": "蕾欧娜",
-          "cost": 4,
-          "role": "护卫"
-        },
-        {
-          "name": "奎桑提",
+          "name": "DA Kennen19",
           "cost": 3,
-          "role": "护卫"
+          "role": "副C/主坦"
         },
         {
-          "name": "莉莉娅",
-          "cost": 1,
-          "role": "护卫"
+          "name": "DA Lillia19",
+          "cost": 3,
+          "role": ""
         },
         {
-          "name": "凯南",
-          "cost": 1,
-          "role": "护卫"
+          "name": "DA Nasus19",
+          "cost": 3,
+          "role": ""
+        },
+        {
+          "name": "DA Seraphine19 Indie",
+          "cost": 3,
+          "role": ""
+        },
+        {
+          "name": "DA KSante19",
+          "cost": 3,
+          "role": ""
+        },
+        {
+          "name": "DA Leona19",
+          "cost": 3,
+          "role": ""
+        },
+        {
+          "name": "DA Vi19",
+          "cost": 3,
+          "role": ""
+        },
+        {
+          "name": "DA Yunara19",
+          "cost": 3,
+          "role": ""
         }
       ],
       "items": [
         {
-          "unit": "贾克斯",
+          "unit": "DA Jax19",
           "items": [
-            "饮血",
-            "青龙刀",
+            "DA_Bodyguard19_Emblem"
+          ]
+        },
+        {
+          "unit": "DA Lillia19",
+          "items": [
             "泰坦"
           ]
         },
         {
-          "unit": "萨勒芬妮",
+          "unit": "DA Nasus19",
           "items": [
-            "鬼书",
+            "饮血",
             "青龙刀",
+            "狂徒"
+          ]
+        },
+        {
+          "unit": "DA Seraphine19 Indie",
+          "items": [
+            "冕卫",
+            "鬼书",
             "虚空杖"
           ]
         },
         {
-          "unit": "内瑟斯",
+          "unit": "DA KSante19",
           "items": [
-            "冕卫",
-            "振奋",
-            "狂徒"
-          ]
-        }
-      ],
-      "itemPitfalls": "【装备避坑】神器优先：枯萎珠宝给萨勒芬妮(全版本第一OP，配鬼书+虚空杖)>巫妖之祸/黎明核心给贾克斯；【阵容理解】19.2 选取率较上版本下降 1.66% 内卷缓解，吃鸡占比依然稳居全服第2；1费莉莉娅/凯南难三果断放弃，双2费三星后直接拉人口开6护卫找蔚。",
-      "augmentPriority": "装备 > 经济 > 战力",
-      "recommendedAugments": [
-        "便携锻炉",
-        "活体锻炉",
-        "英勇福袋",
-        "DD街区",
-        "棱彩门票",
-        "护卫之徽"
-      ],
-      "unlockSteps": [
-        {
-          "stage": "2-4前",
-          "text": "选秀前手动刷新商店4次(花8金)解锁萨勒芬妮"
-        }
-      ],
-      "gameplan": [
-        {
-          "stage": "2阶段",
-          "text": "不升人口，2-4前刷4次解锁萨勒芬妮，优先合饮血/鬼书/肉装"
-        },
-        {
-          "stage": "3阶段",
-          "text": "3-2升6搜两星稳血，卡50慢D追三星贾克斯+萨勒芬妮+内瑟斯"
-        },
-        {
-          "stage": "4阶段",
-          "text": "核心三星后拉人口开6护卫找蔚开2电子舞曲，9级补泽丽"
-        }
-      ],
-      "positioning": [
-        {
-          "row": 1,
-          "col": 1,
-          "name": "贾克斯",
-          "tag": "主C",
-          "cost": 2
-        },
-        {
-          "row": 1,
-          "col": 2,
-          "name": "内瑟斯",
-          "tag": "主坦",
-          "cost": 2
-        },
-        {
-          "row": 1,
-          "col": 3,
-          "name": "奎桑提",
-          "tag": "",
-          "cost": 3
-        },
-        {
-          "row": 1,
-          "col": 4,
-          "name": "蔚",
-          "tag": "",
-          "cost": 5
-        },
-        {
-          "row": 1,
-          "col": 5,
-          "name": "莉莉娅",
-          "tag": "",
-          "cost": 1
-        },
-        {
-          "row": 1,
-          "col": 6,
-          "name": "凯南",
-          "tag": "",
-          "cost": 1
-        },
-        {
-          "row": 1,
-          "col": 7,
-          "name": "蕾欧娜",
-          "tag": "",
-          "cost": 4
-        },
-        {
-          "row": 4,
-          "col": 1,
-          "name": "萨勒芬妮",
-          "tag": "副C",
-          "cost": 2
-        }
-      ],
-      "tftableDiff": {
-        "matchedName": "Jax",
-        "avp": 4.09,
-        "playRate": "6.40%",
-        "winShare": "11.34%",
-        "top4Share": "7.75%",
-        "patchDelta": "-0.03",
-        "verdict": "两站高度共识 S 级！19.2 选取率大降 1.66% 内卷缓解，吃鸡占比全服第 2",
-        "onlyInTFTable": [
-          "9级补泽丽"
-        ],
-        "onlyInAcademy": [],
-        "topVariant": "6护卫2电舞标准构筑最稳，护卫转给蔚直接下莉莉娅提速成型",
-        "pitfallItems": [
-          "贾克斯缺饮血/泰坦容错骤降，别在6级死追1费凯南莉莉娅"
-        ],
-        "topEmblems": [
-          "迅击转(3.41)",
-          "护卫转(3.73)",
-          "主宰转(3.85)"
-        ]
-      }
-    },
-    {
-      "id": "jugg_graves",
-      "name": "传统主宰男枪薇恩",
-      "englishName": "Juggernaut Graves & Vayne",
-      "tier": "A",
-      "playstyle": "4费速8运营",
-      "difficulty": "简单",
-      "roleTag": "19.2 4费最稳大核(前四占比第2)",
-      "avpMaster": 4.27,
-      "top4Rate": "前四占比 8.76%",
-      "winRate": "吃鸡占比 6.62%",
-      "contestLevel": "中高 (7.69%)",
-      "matchupGood": [
-        "6护卫贾克斯",
-        "非主流奇亚娜",
-        "古典爵士烬"
-      ],
-      "matchupBad": [
-        "大成编舞阿狸",
-        "7费琴女九五"
-      ],
-      "triggerSignals": "大剑+反曲弓+拳套/肉装，前期来奥拉夫+塔里克+主宰前排连胜",
-      "units": [
-        {
-          "name": "薇恩",
-          "cost": 4,
-          "role": "主C"
-        },
-        {
-          "name": "男枪",
-          "cost": 4,
-          "role": "副C"
-        },
-        {
-          "name": "扎克",
-          "cost": 4,
-          "role": "主坦"
-        },
-        {
-          "name": "约里克",
-          "cost": 4,
-          "role": "副坦"
-        },
-        {
-          "name": "派克",
-          "cost": 5,
-          "role": "收割"
-        },
-        {
-          "name": "卡牌",
-          "cost": 5,
-          "role": "神射"
-        },
-        {
-          "name": "塔里克",
-          "cost": 1,
-          "role": "主宰"
-        },
-        {
-          "name": "奥拉夫",
-          "cost": 1,
-          "role": "主宰"
-        },
-        {
-          "name": "纳尔",
-          "cost": 1,
-          "role": "神射"
-        }
-      ],
-      "items": [
-        {
-          "unit": "薇恩",
-          "items": [
-            "轻语",
-            "羊刀",
-            "无尽"
-          ]
-        },
-        {
-          "unit": "男枪",
-          "items": [
-            "血手",
-            "正义",
-            "夜刃"
-          ]
-        },
-        {
-          "unit": "扎克",
-          "items": [
-            "石像鬼",
-            "振奋",
-            "薄暮法袍"
-          ]
-        }
-      ],
-      "itemPitfalls": "【装备避坑】薇恩攻速与破甲缺一不可，男枪必带血手+夜刃/正义防进场暴毙；【阵容理解】19.2 均名优化 -0.15 且选取率下降 1.62%，前四占比全服第 2(8.76%)；男枪不来或有恶拍/摇滚转可直接转 4神射薇恩(TFTable 均名 3.90 黑马变阵)。",
-      "augmentPriority": "装备 > 战力 > 经济",
-      "recommendedAugments": [
-        "史诗级刷新",
-        "大剑锻造师",
-        "集中火力",
-        "主宰之徽",
-        "孤身铁板",
-        "升级咯！"
-      ],
-      "unlockSteps": [
-        {
-          "stage": "7级",
-          "text": "上5个不同海之歌/主宰英雄解锁扎克"
-        }
-      ],
-      "gameplan": [
-        {
-          "stage": "2阶段",
-          "text": "用奥拉夫+塔里克开2主宰配物理后排带装备打连胜"
-        },
-        {
-          "stage": "3阶段",
-          "text": "3-2升6、3-5/4-1升7顺手解锁扎克，保血攒钱"
-        },
-        {
-          "stage": "4阶段",
-          "text": "4-1/4-2速8大D找2星薇恩+男枪+扎克锁血，随后上9补派克与卡牌"
-        }
-      ],
-      "positioning": [
-        {
-          "row": 1,
-          "col": 2,
-          "name": "约里克",
-          "tag": "",
-          "cost": 4
-        },
-        {
-          "row": 1,
-          "col": 3,
-          "name": "扎克",
-          "tag": "主坦",
-          "cost": 4
-        },
-        {
-          "row": 1,
-          "col": 4,
-          "name": "男枪",
-          "tag": "副C",
-          "cost": 4
-        },
-        {
-          "row": 1,
-          "col": 5,
-          "name": "塔里克",
-          "tag": "",
-          "cost": 1
-        },
-        {
-          "row": 1,
-          "col": 6,
-          "name": "奥拉夫",
-          "tag": "",
-          "cost": 1
-        },
-        {
-          "row": 1,
-          "col": 7,
-          "name": "派克",
-          "tag": "",
-          "cost": 5
-        },
-        {
-          "row": 4,
-          "col": 1,
-          "name": "纳尔",
-          "tag": "",
-          "cost": 1
-        },
-        {
-          "row": 4,
-          "col": 6,
-          "name": "卡牌",
-          "tag": "",
-          "cost": 5
-        },
-        {
-          "row": 4,
-          "col": 7,
-          "name": "薇恩",
-          "tag": "主C",
-          "cost": 4
-        }
-      ],
-      "tftableDiff": {
-        "matchedName": "Juggernaut Graves",
-        "avp": 4.27,
-        "playRate": "7.69%",
-        "winShare": "6.62%",
-        "top4Share": "8.76%",
-        "patchDelta": "-0.15",
-        "verdict": "两站共识 4 费稳分之王！前四占比全服第 2，19.2 均名回暖 -0.15",
-        "onlyInTFTable": [],
-        "onlyInAcademy": [],
-        "topVariant": "TFTable 隐藏变阵「4神射主宰薇恩(Trickshot Vayne)」均名高达 3.90 (-0.23)，男枪被卡可直接转",
-        "pitfallItems": [
-          "男枪无血手/夜刃极易暴毙"
-        ],
-        "topEmblems": [
-          "主宰转(3.86)",
-          "海之歌转(4.03)",
-          "非主流转(4.24)"
-        ]
-      }
-    },
-    {
-      "id": "ashe_annie",
-      "name": "4主宰海之歌艾希",
-      "englishName": "Juggernaut Beach Pop Ashe",
-      "tier": "A",
-      "playstyle": "2费赌狗(6级)",
-      "difficulty": "简单",
-      "roleTag": "中低分段保分神阵 · 钻+均名4.32偏吃分",
-      "avpMaster": 4.32,
-      "top4Rate": "前四占比 3.50%",
-      "winRate": "8.50%",
-      "contestLevel": "低 (3.00%)",
-      "matchupGood": [
-        "6护卫贾克斯",
-        "古典爵士烬",
-        "K/DA赌狗"
-      ],
-      "matchupBad": [
-        "牛头阿萝拉",
-        "大成九五"
-      ],
-      "triggerSignals": "眼泪+大棒+暴击或肉装，前期早来2星吉格斯/安妮且同行少",
-      "units": [
-        {
-          "name": "艾希",
-          "cost": 2,
-          "role": "主C"
-        },
-        {
-          "name": "安妮",
-          "cost": 2,
-          "role": "主坦"
-        },
-        {
-          "name": "璐璐",
-          "cost": 2,
-          "role": "核心辅助"
-        },
-        {
-          "name": "扎克",
-          "cost": 4,
-          "role": "副坦"
-        },
-        {
-          "name": "约里克",
-          "cost": 4,
-          "role": "主宰"
-        },
-        {
-          "name": "塔里克",
-          "cost": 1,
-          "role": "主宰"
-        },
-        {
-          "name": "辛德拉",
-          "cost": 3,
-          "role": "编舞"
-        },
-        {
-          "name": "吉格斯",
-          "cost": 1,
-          "role": "挂件"
-        }
-      ],
-      "items": [
-        {
-          "unit": "艾希",
-          "items": [
-            "无尽",
-            "杀人剑",
-            "轻语"
-          ]
-        },
-        {
-          "unit": "安妮",
-          "items": [
-            "石像鬼",
-            "石像鬼",
-            "冕卫"
-          ]
-        },
-        {
-          "unit": "璐璐",
-          "items": [
-            "青龙刀",
-            "蓝霸符",
-            "大天使"
-          ]
-        }
-      ],
-      "itemPitfalls": "【装备避坑】艾希绝对禁羊刀，靠3星璐璐灌攻速，必带无尽(缺无尽掉0.40)+杀人剑+轻语；安妮双石像鬼(缺石像鬼掉0.72)为第一优先级；【阵容理解】非1-2阶段自带2星吉格斯+肉装别硬玩；解锁璐璐把青龙刀/眼泪先给吉格斯打工提速。",
-      "augmentPriority": "装备 > 经济 > 战力",
-      "recommendedAugments": [
-        "千刀万剐",
-        "DD街区",
-        "源计划链路",
-        "孤身铁板",
-        "棱彩门票",
-        "开辟道路"
-      ],
-      "unlockSteps": [
-        {
-          "stage": "2阶段",
-          "text": "给塔里克穿2件成装解锁艾希"
-        },
-        {
-          "stage": "2-3阶段",
-          "text": "上1星吉格斯开2高能施法10次解锁璐璐"
-        },
-        {
-          "stage": "7级",
-          "text": "上5个不同海之歌/主宰英雄解锁扎克"
-        }
-      ],
-      "gameplan": [
-        {
-          "stage": "2阶段",
-          "text": "不升人口保血，给安妮/塔里克合肉装解锁艾希"
-        },
-        {
-          "stage": "3阶段",
-          "text": "3-2升6级小搜两星稳血，卡50利息慢D追三星艾希+安妮+璐璐"
-        },
-        {
-          "stage": "4阶段",
-          "text": "成型后拉7解锁扎克，8级补约里克开4主宰"
-        }
-      ],
-      "positioning": [
-        {
-          "row": 1,
-          "col": 4,
-          "name": "安妮",
-          "tag": "主坦",
-          "cost": 2
-        },
-        {
-          "row": 1,
-          "col": 1,
-          "name": "塔里克",
-          "tag": "",
-          "cost": 1
-        },
-        {
-          "row": 1,
-          "col": 2,
-          "name": "扎克",
-          "tag": "",
-          "cost": 4
-        },
-        {
-          "row": 1,
-          "col": 6,
-          "name": "约里克",
-          "tag": "",
-          "cost": 4
-        },
-        {
-          "row": 4,
-          "col": 1,
-          "name": "艾希",
-          "tag": "主C",
-          "cost": 2
-        },
-        {
-          "row": 4,
-          "col": 2,
-          "name": "璐璐",
-          "tag": "副C",
-          "cost": 2
-        },
-        {
-          "row": 4,
-          "col": 3,
-          "name": "辛德拉",
-          "tag": "",
-          "cost": 3
-        },
-        {
-          "row": 4,
-          "col": 7,
-          "name": "吉格斯",
-          "tag": "",
-          "cost": 1
-        }
-      ],
-      "tftableDiff": {
-        "matchedName": "Ashe Reroll",
-        "avp": 4.32,
-        "playRate": "3.00%",
-        "winShare": "2.11%",
-        "top4Share": "3.50%",
-        "patchDelta": "+0.04",
-        "verdict": "钻+ 偏烂分保前四（吃鸡率 8.5% 偏低），但中低分段极易吃分",
-        "onlyInTFTable": [],
-        "onlyInAcademy": [],
-        "topVariant": "8级标准 4主宰3海之歌2法师2高能；有海之歌/高能转直接下低费提上限",
-        "pitfallItems": [
-          "安妮缺石像鬼强度暴跌(-0.72)",
-          "艾希缺无尽(-0.40)切不动护卫"
-        ],
-        "topEmblems": [
-          "编舞转(3.75)",
-          "高能转(3.80)",
-          "海之歌转(3.95)"
-        ]
-      }
-    },
-    {
-      "id": "draven_braum",
-      "name": "神射恶拍德莱文",
-      "englishName": "Trickshot Illbeats Draven",
-      "tier": "A",
-      "playstyle": "3费赌狗(7级)",
-      "difficulty": "中等",
-      "roleTag": "19.2 吃鸡占比第3(6.93%) · 上升势头极猛",
-      "avpMaster": 4.32,
-      "top4Rate": "前四占比 5.24%",
-      "winRate": "吃鸡占比 6.93%",
-      "contestLevel": "中低 (4.67%)",
-      "matchupGood": [
-        "6护卫贾克斯",
-        "传统主宰男枪",
-        "编舞阿狸"
-      ],
-      "matchupBad": [
-        "高爆发九五",
-        "大成奇亚娜"
-      ],
-      "triggerSignals": "大剑+拳套+眼泪，3阶段早来德莱文/布隆，避开2费和4费内卷",
-      "units": [
-        {
-          "name": "德莱文",
-          "cost": 3,
-          "role": "主C"
-        },
-        {
-          "name": "布隆",
-          "cost": 3,
-          "role": "主坦"
-        },
-        {
-          "name": "卡莎",
-          "cost": 3,
-          "role": "副C"
-        },
-        {
-          "name": "薇恩",
-          "cost": 4,
-          "role": "神射"
-        },
-        {
-          "name": "俄洛伊",
-          "cost": 2,
-          "role": "恶拍"
-        },
-        {
-          "name": "斯维因",
-          "cost": 3,
-          "role": "主唱"
-        },
-        {
-          "name": "奥拉夫",
-          "cost": 1,
-          "role": "主宰"
-        },
-        {
-          "name": "卡牌",
-          "cost": 5,
-          "role": "神射"
-        }
-      ],
-      "items": [
-        {
-          "unit": "德莱文",
-          "items": [
-            "无尽",
-            "青龙刀",
-            "杀人剑"
-          ]
-        },
-        {
-          "unit": "布隆",
-          "items": [
-            "石像鬼",
-            "振奋",
-            "狂徒"
-          ]
-        },
-        {
-          "unit": "卡莎",
-          "items": [
-            "破防者",
-            "海妖",
-            "恶拍转"
-          ]
-        }
-      ],
-      "itemPitfalls": "【装备避坑】德莱文刚需无尽之刃，恶拍调音台均衡点攻击与生命，别贪金币概率；【阵容理解】TFTAcademy 19.2 标为 Rising 上升阵，TFTable 吃鸡占比高居全服第 3(6.93%)；无恶拍转必留俄洛伊+斯维因开 3恶拍3摇滚。",
-      "augmentPriority": "装备 > 经济 > 战力",
-      "recommendedAugments": [
-        "大剑锻造师",
-        "大剑溢流",
-        "集中火力",
-        "孤身铁板",
-        "三费成众",
-        "英雄配送+"
-      ],
-      "unlockSteps": [
-        {
-          "stage": "7级",
-          "text": "凑5个独特星级的摇滚/神射英雄顺手解锁薇恩"
-        }
-      ],
-      "gameplan": [
-        {
-          "stage": "2阶段",
-          "text": "常规升4升5打连胜，合无尽/轻语/布隆肉装打工"
-        },
-        {
-          "stage": "3阶段",
-          "text": "3-5或4-1升7级搜出2星德莱文+2星布隆稳血"
-        },
-        {
-          "stage": "4阶段",
-          "text": "7级卡50利息慢D追三星德莱文+布隆+卡莎，成型拉8开4神射"
-        }
-      ],
-      "positioning": [
-        {
-          "row": 1,
-          "col": 4,
-          "name": "布隆",
-          "tag": "主坦",
-          "cost": 3
-        },
-        {
-          "row": 1,
-          "col": 2,
-          "name": "俄洛伊",
-          "tag": "",
-          "cost": 2
-        },
-        {
-          "row": 1,
-          "col": 5,
-          "name": "斯维因",
-          "tag": "",
-          "cost": 3
-        },
-        {
-          "row": 1,
-          "col": 6,
-          "name": "奥拉夫",
-          "tag": "",
-          "cost": 1
-        },
-        {
-          "row": 4,
-          "col": 1,
-          "name": "德莱文",
-          "tag": "主C",
-          "cost": 3
-        },
-        {
-          "row": 4,
-          "col": 2,
-          "name": "卡莎",
-          "tag": "副C",
-          "cost": 3
-        },
-        {
-          "row": 4,
-          "col": 5,
-          "name": "薇恩",
-          "tag": "",
-          "cost": 4
-        },
-        {
-          "row": 4,
-          "col": 7,
-          "name": "卡牌",
-          "tag": "",
-          "cost": 5
-        }
-      ],
-      "tftableDiff": {
-        "matchedName": "Draven",
-        "avp": 4.32,
-        "playRate": "4.67%",
-        "winShare": "6.93%",
-        "top4Share": "5.24%",
-        "patchDelta": "-0.11",
-        "verdict": "吃鸡爆发力极强（吃鸡占比全服第 3），19.2 均名优化 -0.11 与 TFTAcademy Rising 吻合",
-        "onlyInTFTable": [],
-        "onlyInAcademy": [],
-        "topVariant": "恶拍调音台均衡叠 AD/HP，避免 4 神射凑不齐时硬上低质牌可挂编舞师过渡",
-        "pitfallItems": [
-          "非常吃大剑，前期没大剑别硬冲"
-        ],
-        "topEmblems": [
-          "恶拍转(3.78)",
-          "主宰转(3.95)",
-          "主唱转(4.02)"
-        ]
-      }
-    },
-    {
-      "id": "swiftstriker_kayle",
-      "name": "5迅击爵士天使",
-      "englishName": "Swiftstriker Jazz Kayle",
-      "tier": "A",
-      "playstyle": "4费速8伪速9",
-      "difficulty": "简单",
-      "roleTag": "前四占比第4(6.56%) · 8级烂分9级吃鸡",
-      "avpMaster": 4.34,
-      "top4Rate": "前四占比 6.56%",
-      "winRate": "吃鸡占比 3.48%",
-      "contestLevel": "中 (6.87%)",
-      "matchupGood": [
-        "非主流奇亚娜",
-        "心之钢",
-        "赛娜赌狗"
-      ],
-      "matchupBad": [
-        "大成九五",
-        "6护卫贾克斯"
-      ],
-      "triggerSignals": "反曲弓+大棒+拳套，或拿到幸运手套/窃贼帮派海克斯",
-      "units": [
-        {
-          "name": "凯尔",
-          "cost": 4,
-          "role": "主C"
-        },
-        {
-          "name": "约里克",
-          "cost": 4,
-          "role": "主坦"
-        },
-        {
-          "name": "梅尔",
-          "cost": 4,
-          "role": "8级副C"
-        },
-        {
-          "name": "洛克",
-          "cost": 4,
-          "role": "副坦"
-        },
-        {
-          "name": "斯维因",
-          "cost": 3,
-          "role": "摇滚"
-        },
-        {
-          "name": "加里奥",
-          "cost": 3,
-          "role": "爵士"
-        },
-        {
-          "name": "巴德",
-          "cost": 3,
-          "role": "爵士"
-        },
-        {
-          "name": "奥拉夫",
-          "cost": 1,
-          "role": "必留挂件"
-        },
-        {
-          "name": "史密奇",
-          "cost": 7,
-          "role": "9级副C"
-        }
-      ],
-      "items": [
-        {
-          "unit": "凯尔",
-          "items": [
-            "红霸符",
-            "法爆",
-            "破防者"
-          ]
-        },
-        {
-          "unit": "约里克",
-          "items": [
-            "石像鬼",
-            "振奋",
-            "狂徒"
-          ]
-        },
-        {
-          "unit": "梅尔",
-          "items": [
-            "虚空杖",
-            "鬼书",
             "青龙刀"
           ]
-        }
-      ],
-      "itemPitfalls": "【装备避坑】天使攻速装红霸符/羊刀皆可，缺启动别贪三输出；【阵容理解】TFTAcademy 仍列 A 级第 1，但 TFTable 19.2 均名略涨 +0.10 且吃鸡占比仅 3.48%（前四占比 6.56% 第 4），实战定位是 8 级稳分、上 9 补史密奇才具备吃鸡资本。",
-      "augmentPriority": "装备 > 经济 > 转职",
-      "recommendedAugments": [
-        "幸运手套+",
-        "窃贼帮派",
-        "大棒锻造师",
-        "飞升",
-        "极速双杀",
-        "策略家厨房"
-      ],
-      "unlockSteps": [
-        {
-          "stage": "7级",
-          "text": "上4个不同五杀/迅击英雄打1回合解锁凯尔"
         },
         {
-          "stage": "9级",
-          "text": "激活9个非唯一羁绊解锁史密奇"
-        }
-      ],
-      "gameplan": [
-        {
-          "stage": "2阶段",
-          "text": "用吉格斯/萨勒芬妮带天使装打连胜，必留1张奥拉夫"
+          "unit": "DA Vi19",
+          "items": [
+            "窃贼手套"
+          ]
         },
         {
-          "stage": "3阶段",
-          "text": "保血上7解锁凯尔，备战席留爵士牌"
-        },
-        {
-          "stage": "4阶段",
-          "text": "4-1/4-2速8搜2星天使+约里克锁血，随后冲9补史密奇或转5迅击"
-        }
-      ],
-      "positioning": [
-        {
-          "row": 1,
-          "col": 2,
-          "name": "约里克",
-          "tag": "主坦",
-          "cost": 4
-        },
-        {
-          "row": 1,
-          "col": 3,
-          "name": "洛克",
-          "tag": "",
-          "cost": 4
-        },
-        {
-          "row": 1,
-          "col": 4,
-          "name": "斯维因",
-          "tag": "",
-          "cost": 3
-        },
-        {
-          "row": 1,
-          "col": 5,
-          "name": "奥拉夫",
-          "tag": "",
-          "cost": 1
-        },
-        {
-          "row": 1,
-          "col": 6,
-          "name": "加里奥",
-          "tag": "",
-          "cost": 3
-        },
-        {
-          "row": 1,
-          "col": 7,
-          "name": "史密奇",
-          "tag": "9级",
-          "cost": 7
-        },
-        {
-          "row": 4,
-          "col": 1,
-          "name": "凯尔",
-          "tag": "主C",
-          "cost": 4
-        },
-        {
-          "row": 4,
-          "col": 2,
-          "name": "梅尔",
-          "tag": "副C",
-          "cost": 4
-        },
-        {
-          "row": 4,
-          "col": 7,
-          "name": "巴德",
-          "tag": "",
-          "cost": 3
-        }
-      ],
-      "tftableDiff": {
-        "matchedName": "Jazz Kayle",
-        "avp": 4.34,
-        "playRate": "6.87%",
-        "winShare": "3.48%",
-        "top4Share": "6.56%",
-        "patchDelta": "+0.10",
-        "verdict": "两站温差提醒：TFTAcademy 排 A 级首位，但 TFTable 19.2 均名下滑 +0.10，属典型保前四烂分阵",
-        "onlyInTFTable": [],
-        "onlyInAcademy": [],
-        "topVariant": "有裁决转(2.95)或心之钢转(2.96)上 9 补史密奇可直接质变吃鸡",
-        "pitfallItems": [
-          "8级不升9吃鸡率极低，血量不健康时别硬贪9级"
-        ],
-        "topEmblems": [
-          "裁决转(2.95)",
-          "心之钢转(2.96)",
-          "迅击转(3.98)"
-        ]
-      }
-    },
-    {
-      "id": "rock_aurora",
-      "name": "牛头摇滚阿萝拉",
-      "englishName": "Rock Alistar Aurora",
-      "tier": "A",
-      "playstyle": "4费速8爆发",
-      "difficulty": "中等",
-      "roleTag": "19.2 新入 A 级爆发法系 · 克制脆皮后排",
-      "avpMaster": 4.34,
-      "top4Rate": "前四占比 4.53%",
-      "winRate": "吃鸡占比 3.42%",
-      "contestLevel": "中低 (4.38%)",
-      "matchupGood": [
-        "4主宰艾希",
-        "脆皮后排阵",
-        "编舞阿狸"
-      ],
-      "matchupBad": [
-        "大成6护卫贾克斯",
-        "7费琴女九五"
-      ],
-      "triggerSignals": "眼泪+大棒+锁子甲(7级解牛头)，前期法系连胜过渡且阿狸太卷时优先转",
-      "units": [
-        {
-          "name": "阿萝拉",
-          "cost": 4,
-          "role": "主C"
-        },
-        {
-          "name": "牛头",
-          "cost": 4,
-          "role": "主坦"
-        },
-        {
-          "name": "洛克",
-          "cost": 4,
-          "role": "副坦"
-        },
-        {
-          "name": "梅尔",
-          "cost": 4,
-          "role": "副C"
-        },
-        {
-          "name": "派克",
-          "cost": 5,
-          "role": "收割"
-        },
-        {
-          "name": "斯维因",
-          "cost": 3,
-          "role": "摇滚"
-        },
-        {
-          "name": "巴德",
-          "cost": 3,
-          "role": "爵士"
-        },
-        {
-          "name": "加里奥",
-          "cost": 3,
-          "role": "前排"
-        }
-      ],
-      "items": [
-        {
-          "unit": "阿萝拉",
+          "unit": "DA Annie19",
           "items": [
             "青龙刀",
-            "法爆",
-            "破防者"
-          ]
-        },
-        {
-          "unit": "牛头",
-          "items": [
-            "冰甲",
-            "冰甲",
-            "振奋"
-          ]
-        },
-        {
-          "unit": "梅尔",
-          "items": [
-            "虚空杖",
-            "鬼书",
-            "青龙刀"
-          ]
-        }
-      ],
-      "itemPitfalls": "【装备避坑】牛头非常吃启动肉装(冰甲/振奋)控场，阿萝拉需青龙刀配法爆抢先手清屏；【阵容理解】19.2 选取率下降 1.27% 卡池更干净，阿狸满大厅内卷时是法系最好的无同行平替路线；7级记得给法师/射手挂锁子甲解锁牛头。",
-      "augmentPriority": "装备 > 经济 > 战力",
-      "recommendedAugments": [
-        "大棒锻造师",
-        "史诗级刷新",
-        "摇滚恶魔之徽",
-        "非主流之徽",
-        "源计划链路",
-        "孤身铁板"
-      ],
-      "unlockSteps": [
-        {
-          "stage": "7级",
-          "text": "给法师或射手佩戴锁子甲/前排散件顺手解锁4费牛头"
-        }
-      ],
-      "gameplan": [
-        {
-          "stage": "2阶段",
-          "text": "法系装备打工连胜过渡，留斯维因与摇滚羁绊"
-        },
-        {
-          "stage": "3阶段",
-          "text": "3-5/4-1升7注意满足条件解锁牛头，保留经济冲8"
-        },
-        {
-          "stage": "4阶段",
-          "text": "4-1/4-2速8大D找2星阿萝拉+牛头+梅尔锁血，9级补派克/芮尔拉上限"
-        }
-      ],
-      "positioning": [
-        {
-          "row": 1,
-          "col": 3,
-          "name": "加里奥",
-          "tag": "",
-          "cost": 3
-        },
-        {
-          "row": 1,
-          "col": 4,
-          "name": "牛头",
-          "tag": "主坦",
-          "cost": 4
-        },
-        {
-          "row": 1,
-          "col": 5,
-          "name": "洛克",
-          "tag": "",
-          "cost": 4
-        },
-        {
-          "row": 1,
-          "col": 6,
-          "name": "斯维因",
-          "tag": "",
-          "cost": 3
-        },
-        {
-          "row": 1,
-          "col": 7,
-          "name": "派克",
-          "tag": "",
-          "cost": 5
-        },
-        {
-          "row": 4,
-          "col": 1,
-          "name": "巴德",
-          "tag": "",
-          "cost": 3
-        },
-        {
-          "row": 4,
-          "col": 6,
-          "name": "梅尔",
-          "tag": "副C",
-          "cost": 4
-        },
-        {
-          "row": 4,
-          "col": 7,
-          "name": "阿萝拉",
-          "tag": "主C",
-          "cost": 4
-        }
-      ],
-      "tftableDiff": {
-        "matchedName": "Aurora",
-        "avp": 4.34,
-        "playRate": "4.38%",
-        "winShare": "3.42%",
-        "top4Share": "4.53%",
-        "patchDelta": "+0.13",
-        "verdict": "阿狸满大街内卷时的绝佳法系备选，TFTable 19.2 均名 4.34 (+0.13) 稳中偏吃分",
-        "onlyInTFTable": [
-          "9级补芮尔"
-        ],
-        "onlyInAcademy": [],
-        "topVariant": "拿到摇滚转(4.05)或法师转(4.12)可大幅拉高前两轮爆发上限",
-        "pitfallItems": [
-          "注意避开满大厅 6 护卫贾克斯的对局"
-        ],
-        "topEmblems": [
-          "摇滚转(4.05)",
-          "法师转(4.12)",
-          "非主流转(4.18)"
-        ]
-      }
-    },
-    {
-      "id": "pentakill_morde",
-      "name": "五杀摇滚莫德凯撒",
-      "englishName": "Pentakill Mordekaiser & Kayle",
-      "tier": "A",
-      "playstyle": "4费速8多核",
-      "difficulty": "中等",
-      "roleTag": "19.2 TFTAcademy 新晋 A 级(+New) · 铁男双核",
-      "avpMaster": 4.34,
-      "top4Rate": "前四占比 3.37%",
-      "winRate": "吃鸡占比 3.47%",
-      "contestLevel": "低 (2.71%)",
-      "matchupGood": [
-        "中速运营阵",
-        "非主流奇亚娜",
-        "传统主宰男枪"
-      ],
-      "matchupBad": [
-        "大成7费琴女九五",
-        "高爆发刺客"
-      ],
-      "triggerSignals": "前期早凑多张五杀牌叠星级解锁莫德凯撒，或拿到五杀转职/战士攻速装",
-      "units": [
-        {
-          "name": "莫德凯撒",
-          "cost": 5,
-          "role": "主C"
-        },
-        {
-          "name": "凯尔",
-          "cost": 4,
-          "role": "副C"
-        },
-        {
-          "name": "约里克",
-          "cost": 4,
-          "role": "主坦"
-        },
-        {
-          "name": "洛克",
-          "cost": 4,
-          "role": "副坦"
-        },
-        {
-          "name": "佛耶戈",
-          "cost": 3,
-          "role": "裁决"
-        },
-        {
-          "name": "卡尔萨斯",
-          "cost": 2,
-          "role": "五杀"
-        },
-        {
-          "name": "奥拉夫",
-          "cost": 1,
-          "role": "五杀"
-        },
-        {
-          "name": "纳尔",
-          "cost": 1,
-          "role": "五杀"
-        }
-      ],
-      "items": [
-        {
-          "unit": "莫德凯撒",
-          "items": [
-            "饮血",
-            "夜刃",
-            "羊刀"
-          ]
-        },
-        {
-          "unit": "凯尔",
-          "items": [
-            "红霸符",
-            "法爆",
-            "破防者"
-          ]
-        },
-        {
-          "unit": "约里克",
-          "items": [
-            "石像鬼",
-            "振奋",
-            "狂徒"
-          ]
-        }
-      ],
-      "itemPitfalls": "【装备避坑】莫德凯撒吃吸血与保命(饮血+夜刃/泰坦)，凯尔消化攻速法系装；【阵容理解】TFTAcademy 19.2 新晋 A 级(+New)，TFTable 选取率仅 2.71% 几乎零同行，吃鸡占比(3.47%)与前四占比(3.37%)相当，属于成型后极具吃鸡能力的冷门多核阵。",
-      "augmentPriority": "装备 > 经济 > 转职",
-      "recommendedAugments": [
-        "五杀摇滚之徽",
-        "史诗级刷新",
-        "孤身铁板",
-        "幸运手套+",
-        "升级咯！",
-        "飞升"
-      ],
-      "unlockSteps": [
-        {
-          "stage": "3-4阶段",
-          "text": "尽早凑满9个独特星级的五杀摇滚英雄解锁5费莫德凯撒"
-        },
-        {
-          "stage": "7级",
-          "text": "上4个不同五杀/迅击英雄解锁凯尔"
-        }
-      ],
-      "gameplan": [
-        {
-          "stage": "2阶段",
-          "text": "留奥拉夫/纳尔/卡尔萨斯等五杀牌升二星攒独特星级，合通用战士/肉装连胜"
-        },
-        {
-          "stage": "3阶段",
-          "text": "7级解锁凯尔并尽快凑齐条件解锁5费莫德凯撒"
-        },
-        {
-          "stage": "4阶段",
-          "text": "速8搜2星约里克+凯尔+莫德凯撒双核成型，有五杀转直接拉上限吃鸡"
-        }
-      ],
-      "positioning": [
-        {
-          "row": 1,
-          "col": 2,
-          "name": "奥拉夫",
-          "tag": "",
-          "cost": 1
-        },
-        {
-          "row": 1,
-          "col": 3,
-          "name": "约里克",
-          "tag": "主坦",
-          "cost": 4
-        },
-        {
-          "row": 1,
-          "col": 4,
-          "name": "莫德凯撒",
-          "tag": "主C",
-          "cost": 5
-        },
-        {
-          "row": 1,
-          "col": 5,
-          "name": "洛克",
-          "tag": "",
-          "cost": 4
-        },
-        {
-          "row": 1,
-          "col": 6,
-          "name": "佛耶戈",
-          "tag": "",
-          "cost": 3
-        },
-        {
-          "row": 4,
-          "col": 1,
-          "name": "纳尔",
-          "tag": "",
-          "cost": 1
-        },
-        {
-          "row": 4,
-          "col": 6,
-          "name": "卡尔萨斯",
-          "tag": "",
-          "cost": 2
-        },
-        {
-          "row": 4,
-          "col": 7,
-          "name": "凯尔",
-          "tag": "副C",
-          "cost": 4
-        }
-      ],
-      "tftableDiff": {
-        "matchedName": "Pentakill",
-        "avp": 4.34,
-        "playRate": "2.71%",
-        "winShare": "3.47%",
-        "top4Share": "3.37%",
-        "patchDelta": "-0.01",
-        "verdict": "19.2 冷门新星！选取率仅 2.71% 无同行，吃鸡转化率高（吃鸡占比大于前四占比）",
-        "onlyInTFTable": [],
-        "onlyInAcademy": [],
-        "topVariant": "拿到五杀转(3.92)可极速凑星级提前解锁莫德凯撒，战力断层领先",
-        "pitfallItems": [
-          "前期不留低费五杀二星会严重卡死铁男解锁节奏"
-        ],
-        "topEmblems": [
-          "五杀转(3.92)",
-          "裁决转(3.95)",
-          "迅击转(4.02)"
-        ]
-      }
-    },
-    {
-      "id": "choreographer_ahri",
-      "name": "4编舞心之钢阿狸",
-      "englishName": "Choreographer Ahri",
-      "tier": "A",
-      "playstyle": "4费速8运营",
-      "difficulty": "中等",
-      "roleTag": "吃鸡/前四双第1 · 但全服最卷(11.34%)切忌硬冲",
-      "avpMaster": 4.42,
-      "top4Rate": "前四占比 11.95%",
-      "winRate": "吃鸡占比 12.79%",
-      "contestLevel": "极高 (11.34%最卷)",
-      "matchupGood": [
-        "传统主宰男枪",
-        "古典爵士烬",
-        "5迅击天使"
-      ],
-      "matchupBad": [
-        "大成7费琴女九五",
-        "天胡6护卫贾克斯"
-      ],
-      "triggerSignals": "眼泪+大棒+血手/肉装散件，4阶段经济极健康或有经纪人/编舞转才冲",
-      "units": [
-        {
-          "name": "阿狸",
-          "cost": 4,
-          "role": "主C"
-        },
-        {
-          "name": "盖伦",
-          "cost": 4,
-          "role": "主坦"
-        },
-        {
-          "name": "阿卢妮",
-          "cost": 4,
-          "role": "功能副C"
-        },
-        {
-          "name": "蕾欧娜",
-          "cost": 4,
-          "role": "副坦"
-        },
-        {
-          "name": "永恩",
-          "cost": 4,
-          "role": "编舞"
-        },
-        {
-          "name": "玛尔扎哈",
-          "cost": 3,
-          "role": "奇才"
-        },
-        {
-          "name": "奎桑提",
-          "cost": 3,
-          "role": "护卫"
-        },
-        {
-          "name": "奈德丽",
-          "cost": 5,
-          "role": "9级补"
-        }
-      ],
-      "items": [
-        {
-          "unit": "阿狸",
-          "items": [
-            "法爆",
-            "青龙刀",
-            "破防者"
-          ]
-        },
-        {
-          "unit": "盖伦",
-          "items": [
-            "血手",
-            "血手",
-            "石像鬼"
-          ]
-        },
-        {
-          "unit": "阿卢妮",
-          "items": [
-            "鬼书",
-            "虚空杖",
-            "青龙刀"
-          ]
-        }
-      ],
-      "itemPitfalls": "【装备避坑】阿狸必带法爆(缺法爆掉0.42)+青龙刀(掉0.28)，盖伦核心为双血手/血手+石像鬼；神器优先：黎明核心/永恒契约/魔蕴均给阿狸；【阵容理解】TFTable 最大差异发现：高分段 47% 玩家走「爵士阿狸变体」(阿狸+盖伦+蕾欧娜+奎桑提+悠米+史密奇+加里奥+俄洛伊+卢锡安)，均名 4.17 明显强于传统心之钢编舞(4.32)！",
-      "augmentPriority": "装备 > 经济 > 战力",
-      "recommendedAugments": [
-        "史诗级刷新",
-        "大棒锻造师 II",
-        "源计划链路 II",
-        "编舞师之徽",
-        "经纪人之徽",
-        "升级咯！"
-      ],
-      "unlockSteps": [
-        {
-          "stage": "4阶段",
-          "text": "8级凑齐高星编舞/心之钢或直接转爵士阿狸变阵稳血冲9"
-        }
-      ],
-      "gameplan": [
-        {
-          "stage": "2阶段",
-          "text": "用法系装备配护卫连胜过渡，优先合阿狸青龙刀/法爆与盖伦血手"
-        },
-        {
-          "stage": "3阶段",
-          "text": "常规升人口保血，观察大厅同行数决定是否抢4-1启动"
-        },
-        {
-          "stage": "4阶段",
-          "text": "4-1/4-2速8大D找2星阿狸+2星盖伦锁血；胡悠米/加里奥可直接切TFTable爵士变体(4.17)"
-        }
-      ],
-      "positioning": [
-        {
-          "row": 1,
-          "col": 2,
-          "name": "蕾欧娜",
-          "tag": "",
-          "cost": 4
-        },
-        {
-          "row": 1,
-          "col": 3,
-          "name": "奎桑提",
-          "tag": "",
-          "cost": 3
-        },
-        {
-          "row": 1,
-          "col": 4,
-          "name": "盖伦",
-          "tag": "主坦",
-          "cost": 4
-        },
-        {
-          "row": 1,
-          "col": 5,
-          "name": "永恩",
-          "tag": "",
-          "cost": 4
-        },
-        {
-          "row": 1,
-          "col": 6,
-          "name": "奈德丽",
-          "tag": "",
-          "cost": 5
-        },
-        {
-          "row": 4,
-          "col": 1,
-          "name": "玛尔扎哈",
-          "tag": "",
-          "cost": 3
-        },
-        {
-          "row": 4,
-          "col": 6,
-          "name": "阿卢妮",
-          "tag": "副C",
-          "cost": 4
-        },
-        {
-          "row": 4,
-          "col": 7,
-          "name": "阿狸",
-          "tag": "主C",
-          "cost": 4
-        }
-      ],
-      "tftableDiff": {
-        "matchedName": "Choreographer Ahri",
-        "avp": 4.42,
-        "playRate": "11.34%",
-        "winShare": "12.79%",
-        "top4Share": "11.95%",
-        "patchDelta": "-0.15",
-        "verdict": "【最大差异点】吃鸡/前四占比双第 1 但全服最卷(11.34%)；高分段走「爵士变体」强 0.15 名！",
-        "onlyInTFTable": [
-          "蒙多(常规9人口)",
-          "悠米+史密奇+加里奥+俄洛伊+卢锡安(VAR.1爵士变体)"
-        ],
-        "onlyInAcademy": [
-          "永恩/阿卢妮(爵士变体可替换)"
-        ],
-        "topVariant": "TFTable VAR.1 爵士阿狸(占比 47% · 均名 4.17)，显著优于传统心之钢编舞(4.32)！",
-        "pitfallItems": [
-          "阿狸缺法爆(-0.42)/青龙刀(-0.28)没伤害，盖伦缺血手(-0.30)站不住"
-        ],
-        "topEmblems": [
-          "热门转(2.54)",
-          "裁决转(2.88)",
-          "经纪人转(3.15)"
-        ]
-      }
-    },
-    {
-      "id": "collab_sona",
-      "name": "7费联名琴女九五",
-      "englishName": "Collab Sona Max Cap",
-      "tier": "X",
-      "playstyle": "速9/10上限",
-      "difficulty": "困难",
-      "roleTag": "X级唯一A · 绝对上限天花板(均名3.26)",
-      "avpMaster": 3.26,
-      "top4Rate": "前四占比 1.08%",
-      "winRate": "40.40%",
-      "contestLevel": "极低 (0.95%)",
-      "matchupGood": [
-        "一切常规4费与赌狗阵"
-      ],
-      "matchupBad": [
-        "前期经济不足未成型"
-      ],
-      "triggerSignals": "高资源城邦/奇遇(迅捷蟹/棱彩派对)，或2阶段早开4/5联名连胜印钱",
-      "units": [
-        {
-          "name": "娑娜",
-          "cost": 7,
-          "role": "主C"
-        },
-        {
-          "name": "史密奇",
-          "cost": 7,
-          "role": "副C"
-        },
-        {
-          "name": "蒙多",
-          "cost": 5,
-          "role": "主坦"
-        },
-        {
-          "name": "芮尔",
-          "cost": 5,
-          "role": "副坦"
-        },
-        {
-          "name": "加里奥",
-          "cost": 3,
-          "role": "爵士"
-        },
-        {
-          "name": "斯维因",
-          "cost": 3,
-          "role": "摇滚"
-        },
-        {
-          "name": "梅尔",
-          "cost": 4,
-          "role": "法系"
-        },
-        {
-          "name": "阿萝拉",
-          "cost": 4,
-          "role": "摇滚"
-        },
-        {
-          "name": "派克",
-          "cost": 5,
-          "role": "收割"
-        }
-      ],
-      "items": [
-        {
-          "unit": "娑娜",
-          "items": [
-            "蓝霸符",
-            "大天使",
-            "鬼书"
-          ]
-        },
-        {
-          "unit": "蒙多",
-          "items": [
-            "石像鬼",
-            "狂徒",
-            "振奋"
-          ]
-        },
-        {
-          "unit": "史密奇",
-          "items": [
-            "血手",
             "泰坦",
             "饮血"
           ]
         }
       ],
-      "itemPitfalls": "【装备避坑】TFTable 实测避坑修正：娑娜核心为蓝霸符+大天使+鬼书/头盔，**严禁给娑娜带法爆(-0.18 负收益)**！蒙多吃石像鬼/狂徒/振奋；【阵容理解】TFTAcademy X 级唯一标注 A 级的绝对上限阵，TFTable 吃鸡率高达 40.4%；先用 K/DA 形态娑娜凑 9 羁绊解锁史密奇再切心之钢形态清屏。",
-      "augmentPriority": "经济 > 装备 > 战力",
-      "recommendedAugments": [
-        "升级咯！",
-        "后期专家",
-        "上限拉满",
-        "一个增益两个增益",
-        "知识下载 II",
-        "金字塔计划"
-      ],
-      "unlockSteps": [
-        {
-          "stage": "2-3阶段",
-          "text": "开4/5联名打连胜积攒高额资源"
-        },
-        {
-          "stage": "9-10级",
-          "text": "先用K/DA形态娑娜凑9羁绊解锁史密奇再切心之钢形态"
-        }
-      ],
+      "itemPitfalls": "【阵容理解】Play when you have good items for Jax or good econ augment. Also good with Star Attraction Vi guarantee on 4-6 for 2 EDM spike. Swiftstriker is not important. You only need one of Kennen or Lillia 3star for Superstar Seraphine.",
+      "augmentPriority": "装备 > 经济 > 战力",
+      "recommendedAugments": [],
+      "unlockSteps": [],
       "gameplan": [
         {
           "stage": "2阶段",
-          "text": "尽早开4联名打连胜保血，直接合通用打工装稳血"
+          "text": "Roll 4 times before carousel to unlock Seraphine. Prioritize BIS on Jax items. You can also play around early Annie to unlock Tibbers."
         },
         {
           "stage": "3阶段",
-          "text": "保持连胜挂5联名印资源，不轻易D牌"
+          "text": "Level to 6 and roll for your 2* upgrades to stabilize and win streak Stage 3. Econ up and slow roll above 50g for 3*."
         },
         {
           "stage": "4阶段",
-          "text": "适当卖血攒钱冲9级小搜5费稳血，随后拉10双7费清屏"
+          "text": "If Lillia or Kennen 3 is too hard to get, abandon Seraphine's 4th 3* and get to 6 Bodyguard ASAP. Look for Vi for 2 EDM. Cap with Zeri. A A TIER B"
         }
       ],
-      "positioning": [
+      "positioning": [],
+      "tftableDiff": null
+    },
+    {
+      "id": "set_19_jazz_pentakill",
+      "name": "DA Jax19DA Kayle19体系",
+      "englishName": "COMPS\n\nSWIFTSTRIKER KAYLE",
+      "tier": "A",
+      "playstyle": "4费速8运营",
+      "difficulty": "简单",
+      "roleTag": "TFTAcademy A级",
+      "avpMaster": 4.3,
+      "top4Rate": "-",
+      "winRate": "-",
+      "contestLevel": "中",
+      "matchupGood": [
+        "按站位针对常规阵容"
+      ],
+      "matchupBad": [
+        "大成九五上限"
+      ],
+      "triggerSignals": "Play any Heartsteel to unlock Smeech. Can go Guinsoo or Red-Buff on Kayle. End game you can drop Mel for ZIggs + Zeri for full 5 Swiftstriker.",
+      "units": [
         {
-          "row": 1,
-          "col": 2,
-          "name": "加里奥",
-          "tag": "",
-          "cost": 3
+          "name": "DA Jax19",
+          "cost": 3,
+          "role": "主C"
         },
         {
-          "row": 1,
-          "col": 3,
-          "name": "芮尔",
-          "tag": "",
-          "cost": 5
+          "name": "DA Kayle19",
+          "cost": 3,
+          "role": "副C/主坦"
         },
         {
-          "row": 1,
-          "col": 4,
-          "name": "蒙多",
-          "tag": "主坦",
-          "cost": 5
+          "name": "DA Vayne19",
+          "cost": 3,
+          "role": ""
         },
         {
-          "row": 1,
-          "col": 5,
-          "name": "斯维因",
-          "tag": "",
-          "cost": 3
+          "name": "DA Aurora19",
+          "cost": 3,
+          "role": ""
         },
         {
-          "row": 1,
-          "col": 6,
-          "name": "史密奇",
-          "tag": "副C",
-          "cost": 7
+          "name": "DA Qiyana19",
+          "cost": 3,
+          "role": ""
         },
         {
-          "row": 1,
-          "col": 7,
-          "name": "派克",
-          "tag": "",
-          "cost": 5
+          "name": "DA Ashe19",
+          "cost": 3,
+          "role": ""
         },
         {
-          "row": 4,
-          "col": 1,
-          "name": "梅尔",
-          "tag": "",
-          "cost": 4
+          "name": "DA Draven19",
+          "cost": 3,
+          "role": ""
         },
         {
-          "row": 4,
-          "col": 4,
-          "name": "阿萝拉",
-          "tag": "",
-          "cost": 4
+          "name": "DA Mordekaiser19",
+          "cost": 3,
+          "role": ""
         },
         {
-          "row": 4,
-          "col": 7,
-          "name": "娑娜",
-          "tag": "主C",
-          "cost": 7
+          "name": "DA 19 Ahri",
+          "cost": 3,
+          "role": ""
         }
       ],
-      "tftableDiff": {
-        "matchedName": "Sona",
-        "avp": 3.26,
-        "playRate": "0.95%",
-        "winShare": "2.63%",
-        "top4Share": "1.08%",
-        "patchDelta": "-0.09",
-        "verdict": "版本唯一 3.26 天花板！TFTable 实测吃鸡率 40.4%，但出装有重大避坑",
-        "onlyInTFTable": [
-          "3摇滚2爵士过渡骨架(牛头/洛克/巴德)"
-        ],
-        "onlyInAcademy": [],
-        "topVariant": "有任意护卫转(1.83)/非主流转(2.19)/K/DA转(2.24)直接无脑冲九五",
-        "pitfallItems": [
-          "娑娜严禁带法爆(TFTable 实测 -0.18 负收益)，换蓝霸符+大天使+鬼书"
-        ],
-        "topEmblems": [
-          "护卫转(1.83)",
-          "非主流转(2.19)",
-          "裁决转(2.25)"
-        ]
-      }
+      "items": [
+        {
+          "unit": "DA Jax19",
+          "items": [
+            "DA_Bodyguard19_Emblem"
+          ]
+        },
+        {
+          "unit": "DA Draven19",
+          "items": [
+            "DA_IllBeats19_Emblem"
+          ]
+        }
+      ],
+      "itemPitfalls": "【阵容理解】Play any Heartsteel to unlock Smeech. Can go Guinsoo or Red-Buff on Kayle. End game you can drop Mel for ZIggs + Zeri for full 5 Swiftstriker.",
+      "augmentPriority": "装备 > 经济 > 战力",
+      "recommendedAugments": [],
+      "unlockSteps": [],
+      "gameplan": [
+        {
+          "stage": "2阶段",
+          "text": "Open with any win streak AP opener. You will need lots of gold and tempo because this is a pseudo fast 9 comp. Slam Kayle items."
+        },
+        {
+          "stage": "3阶段",
+          "text": "Keep prioritizing win streak and fielding strongest board. Unlock Kayle early if you are ahead. Hold Jazz units on the bench as you push levels."
+        },
+        {
+          "stage": "4阶段",
+          "text": "Fast 8 and look for Kayle 2 with upgraded frontline. Once stable enough, start pushing 9 to get to Smeech or more Swiftstrikers. B"
+        }
+      ],
+      "positioning": [],
+      "tftableDiff": null
+    },
+    {
+      "id": "set_19_vayne_graves",
+      "name": "DA Jax19DA Kayle19体系",
+      "englishName": "COMPS\n\nVAYNE GRAVES",
+      "tier": "A",
+      "playstyle": "4费速8运营",
+      "difficulty": "中等",
+      "roleTag": "TFTAcademy A级",
+      "avpMaster": 4.3,
+      "top4Rate": "-",
+      "winRate": "-",
+      "contestLevel": "中",
+      "matchupGood": [
+        "按站位针对常规阵容"
+      ],
+      "matchupBad": [
+        "大成九五上限"
+      ],
+      "triggerSignals": "Items are very flexible so slam anything that make sense. The composition isn't high cap so make sure to play for a strong Stage 3 + 4 to guarantee good placements. If you are poor, consider an econ augment late to unlock Pyke.",
+      "units": [
+        {
+          "name": "DA Jax19",
+          "cost": 3,
+          "role": "主C"
+        },
+        {
+          "name": "DA Kayle19",
+          "cost": 3,
+          "role": "副C/主坦"
+        },
+        {
+          "name": "DA Vayne19",
+          "cost": 3,
+          "role": ""
+        },
+        {
+          "name": "DA Aurora19",
+          "cost": 3,
+          "role": ""
+        },
+        {
+          "name": "DA Qiyana19",
+          "cost": 3,
+          "role": ""
+        },
+        {
+          "name": "DA Ashe19",
+          "cost": 3,
+          "role": ""
+        },
+        {
+          "name": "DA Draven19",
+          "cost": 3,
+          "role": ""
+        },
+        {
+          "name": "DA Mordekaiser19",
+          "cost": 3,
+          "role": ""
+        },
+        {
+          "name": "DA 19 Ahri",
+          "cost": 3,
+          "role": ""
+        }
+      ],
+      "items": [
+        {
+          "unit": "DA Jax19",
+          "items": [
+            "DA_Bodyguard19_Emblem"
+          ]
+        },
+        {
+          "unit": "DA Draven19",
+          "items": [
+            "DA_IllBeats19_Emblem"
+          ]
+        }
+      ],
+      "itemPitfalls": "【阵容理解】Items are very flexible so slam anything that make sense. The composition isn't high cap so make sure to play for a strong Stage 3 + 4 to guarantee good placements. If you are poor, consider an econ augment late to unlock Pyke.",
+      "augmentPriority": "装备 > 经济 > 战力",
+      "recommendedAugments": [],
+      "unlockSteps": [],
+      "gameplan": [
+        {
+          "stage": "2阶段",
+          "text": "Open with a strong AD opener, preferably around Gnar Juggernauts. Slam generic AD items and Tank items for a win streak."
+        },
+        {
+          "stage": "3阶段",
+          "text": "Ideally start holding more Juggernauts to pair with the either Pentakill opener. If ahead, unlock level to 7 early to unlock Vayne."
+        },
+        {
+          "stage": "4阶段",
+          "text": "Level and roll for Vayne 2 and 4 Trickshot. You can push 9 when you hit upgraded item holders. Leftover AD items on Pyke / Draven. B"
+        }
+      ],
+      "positioning": [],
+      "tftableDiff": null
+    },
+    {
+      "id": "set_19_backstage_access",
+      "name": "DA Jax19DA Kayle19体系",
+      "englishName": "COMPS\n\nBACKSTAGE ACCESS",
+      "tier": "A",
+      "playstyle": "4费速8运营",
+      "difficulty": "中等",
+      "roleTag": "TFTAcademy A级",
+      "avpMaster": 4.3,
+      "top4Rate": "-",
+      "winRate": "-",
+      "contestLevel": "中",
+      "matchupGood": [
+        "按站位针对常规阵容"
+      ],
+      "matchupBad": [
+        "大成九五上限"
+      ],
+      "triggerSignals": "Positioning shown is to jump on top left enemy carry and combo with Aurora's line ability + Pyke execute. Invert this position for the top right. Prioritize Aurora -> Tank -> Utility on Mel -> Locke takes leftover items. 3x Protector Vow is BIS on Alistar, but it's hard to get.",
+      "units": [
+        {
+          "name": "DA Jax19",
+          "cost": 3,
+          "role": "主C"
+        },
+        {
+          "name": "DA Kayle19",
+          "cost": 3,
+          "role": "副C/主坦"
+        },
+        {
+          "name": "DA Vayne19",
+          "cost": 3,
+          "role": ""
+        },
+        {
+          "name": "DA Aurora19",
+          "cost": 3,
+          "role": ""
+        },
+        {
+          "name": "DA Qiyana19",
+          "cost": 3,
+          "role": ""
+        },
+        {
+          "name": "DA Ashe19",
+          "cost": 3,
+          "role": ""
+        },
+        {
+          "name": "DA Draven19",
+          "cost": 3,
+          "role": ""
+        },
+        {
+          "name": "DA Mordekaiser19",
+          "cost": 3,
+          "role": ""
+        },
+        {
+          "name": "DA 19 Ahri",
+          "cost": 3,
+          "role": ""
+        }
+      ],
+      "items": [
+        {
+          "unit": "DA Jax19",
+          "items": [
+            "DA_Bodyguard19_Emblem"
+          ]
+        },
+        {
+          "unit": "DA Draven19",
+          "items": [
+            "DA_IllBeats19_Emblem"
+          ]
+        }
+      ],
+      "itemPitfalls": "【阵容理解】Positioning shown is to jump on top left enemy carry and combo with Aurora's line ability + Pyke execute. Invert this position for the top right. Prioritize Aurora -> Tank -> Utility on Mel -> Locke takes leftover items. 3x Protector Vow is BIS on Alistar, but it's hard to get.",
+      "augmentPriority": "装备 > 经济 > 战力",
+      "recommendedAugments": [],
+      "unlockSteps": [],
+      "gameplan": [
+        {
+          "stage": "2阶段",
+          "text": "Slam all relevant AP items and play for win streak. Since no one or two cost units are relevant for end game, you can start from any upgraded opener."
+        },
+        {
+          "stage": "3阶段",
+          "text": "Save up gold to unlock Pyke. You can also unlock Alistar on PvE rounds if you can't get an easy vest unlock during player combat."
+        },
+        {
+          "stage": "4阶段",
+          "text": "Unlock Pyke as the main priority before your Level 8 roll down. You should be stable on upgraded tank + Locke 2 + Aurora 2. Then go 9 for 5 costs. B"
+        }
+      ],
+      "positioning": [],
+      "tftableDiff": null
+    },
+    {
+      "id": "set_19_samira_qiyana",
+      "name": "DA Jax19DA Kayle19体系",
+      "englishName": "COMPS\n\nRENEGADE REROLL",
+      "tier": "A",
+      "playstyle": "2费赌狗(6级)",
+      "difficulty": "中等",
+      "roleTag": "TFTAcademy A级",
+      "avpMaster": 4.3,
+      "top4Rate": "-",
+      "winRate": "-",
+      "contestLevel": "中",
+      "matchupGood": [
+        "按站位针对常规阵容"
+      ],
+      "matchupBad": [
+        "大成九五上限"
+      ],
+      "triggerSignals": "Ideally play win streak True Damage and flip to B-side lose streak when the lobby spikes. But you can also start lose streak if needed. Can also primary tank Illaoi 3.",
+      "units": [
+        {
+          "name": "DA Jax19",
+          "cost": 3,
+          "role": "主C"
+        },
+        {
+          "name": "DA Kayle19",
+          "cost": 3,
+          "role": "副C/主坦"
+        },
+        {
+          "name": "DA Vayne19",
+          "cost": 3,
+          "role": ""
+        },
+        {
+          "name": "DA Aurora19",
+          "cost": 3,
+          "role": ""
+        },
+        {
+          "name": "DA Qiyana19",
+          "cost": 3,
+          "role": ""
+        },
+        {
+          "name": "DA Ashe19",
+          "cost": 3,
+          "role": ""
+        },
+        {
+          "name": "DA Draven19",
+          "cost": 3,
+          "role": ""
+        },
+        {
+          "name": "DA Mordekaiser19",
+          "cost": 3,
+          "role": ""
+        },
+        {
+          "name": "DA 19 Ahri",
+          "cost": 3,
+          "role": ""
+        }
+      ],
+      "items": [
+        {
+          "unit": "DA Jax19",
+          "items": [
+            "DA_Bodyguard19_Emblem"
+          ]
+        },
+        {
+          "unit": "DA Draven19",
+          "items": [
+            "DA_IllBeats19_Emblem"
+          ]
+        },
+        {
+          "unit": "DA Kennen19",
+          "items": [
+            "石像鬼",
+            "振奋"
+          ]
+        }
+      ],
+      "itemPitfalls": "【阵容理解】Ideally play win streak True Damage and flip to B-side lose streak when the lobby spikes. But you can also start lose streak if needed. Can also primary tank Illaoi 3.",
+      "augmentPriority": "装备 > 经济 > 战力",
+      "recommendedAugments": [],
+      "unlockSteps": [],
+      "gameplan": [
+        {
+          "stage": "2阶段",
+          "text": "You can unlock Evelynn in Stage 1 PvE. If you have early slams and upgrades, play A-side win streak. Otherwise, lose streak on B-side."
+        },
+        {
+          "stage": "3阶段",
+          "text": "Level to 6 and roll for your 2* upgrades to stabilize and win streak Stage 3. Econ up and slow roll above 50g for 3*."
+        },
+        {
+          "stage": "4阶段",
+          "text": "Cash out a big True Damage reward (400+) and finish your 3*. Push levels for more frontline / Renegades. Akali caps your board. B"
+        }
+      ],
+      "positioning": [],
+      "tftableDiff": null
+    },
+    {
+      "id": "set_19_ashe_lulu",
+      "name": "DA Jax19DA Kayle19体系",
+      "englishName": "COMPS\n\nASHE LULU",
+      "tier": "A",
+      "playstyle": "2费赌狗(6级)",
+      "difficulty": "中等",
+      "roleTag": "TFTAcademy A级",
+      "avpMaster": 4.3,
+      "top4Rate": "-",
+      "winRate": "-",
+      "contestLevel": "中",
+      "matchupGood": [
+        "按站位针对常规阵容"
+      ],
+      "matchupBad": [
+        "大成九五上限"
+      ],
+      "triggerSignals": "Play when you have Ziggs 2 opener with tank items because you want to prioritize Annie items. Ashe items are best with Crit and AD -- NOT rageblade / attack speed. Lulu takes all mana gain items because her buff = more Ashe DPS.",
+      "units": [
+        {
+          "name": "DA Jax19",
+          "cost": 3,
+          "role": "主C"
+        },
+        {
+          "name": "DA Kayle19",
+          "cost": 3,
+          "role": "副C/主坦"
+        },
+        {
+          "name": "DA Vayne19",
+          "cost": 3,
+          "role": ""
+        },
+        {
+          "name": "DA Aurora19",
+          "cost": 3,
+          "role": ""
+        },
+        {
+          "name": "DA Qiyana19",
+          "cost": 3,
+          "role": ""
+        },
+        {
+          "name": "DA Ashe19",
+          "cost": 3,
+          "role": ""
+        },
+        {
+          "name": "DA Draven19",
+          "cost": 3,
+          "role": ""
+        },
+        {
+          "name": "DA Mordekaiser19",
+          "cost": 3,
+          "role": ""
+        },
+        {
+          "name": "DA 19 Ahri",
+          "cost": 3,
+          "role": ""
+        }
+      ],
+      "items": [
+        {
+          "unit": "DA Jax19",
+          "items": [
+            "DA_Bodyguard19_Emblem"
+          ]
+        },
+        {
+          "unit": "DA Draven19",
+          "items": [
+            "DA_IllBeats19_Emblem"
+          ]
+        }
+      ],
+      "itemPitfalls": "【阵容理解】Play when you have Ziggs 2 opener with tank items because you want to prioritize Annie items. Ashe items are best with Crit and AD -- NOT rageblade / attack speed. Lulu takes all mana gain items because her buff = more Ashe DPS.",
+      "augmentPriority": "装备 > 经济 > 战力",
+      "recommendedAugments": [],
+      "unlockSteps": [],
+      "gameplan": [
+        {
+          "stage": "2阶段",
+          "text": "You can unlock Kobuko / Ashe in Stage 1 PvE. Prioritize Tank items + Ashe items."
+        },
+        {
+          "stage": "3阶段",
+          "text": "Level to 6 and roll for your 2* upgrades to stabilize and win streak Stage 3. Econ up and slow roll above 50g for 3*."
+        },
+        {
+          "stage": "4阶段",
+          "text": "Finish your 3* units then push for more Juggernauts. Take an item augment so you can have 3x Ashe, 3x Annie, 3x Lulu items by end of stage. B"
+        }
+      ],
+      "positioning": [],
+      "tftableDiff": null
+    },
+    {
+      "id": "set_19_draven_kaisa",
+      "name": "DA Jax19DA Kayle19体系",
+      "englishName": "COMPS\n\nDRAVEN KAI'SA",
+      "tier": "A",
+      "playstyle": "3费赌狗(7级)",
+      "difficulty": "中等",
+      "roleTag": "TFTAcademy A级",
+      "avpMaster": 4.3,
+      "top4Rate": "-",
+      "winRate": "-",
+      "contestLevel": "中",
+      "matchupGood": [
+        "按站位针对常规阵容"
+      ],
+      "matchupBad": [
+        "大成九五上限"
+      ],
+      "triggerSignals": "Keep the Decibel levels balanced between AD / HP because there are diminishing returns maxing either stat. Outside of Braum, the frontline is flexible. Twisted Fate gives free anti-heal but if you can't reach him, build your own anti-heal item.",
+      "units": [
+        {
+          "name": "DA Jax19",
+          "cost": 3,
+          "role": "主C"
+        },
+        {
+          "name": "DA Kayle19",
+          "cost": 3,
+          "role": "副C/主坦"
+        },
+        {
+          "name": "DA Vayne19",
+          "cost": 3,
+          "role": ""
+        },
+        {
+          "name": "DA Aurora19",
+          "cost": 3,
+          "role": ""
+        },
+        {
+          "name": "DA Qiyana19",
+          "cost": 3,
+          "role": ""
+        },
+        {
+          "name": "DA Ashe19",
+          "cost": 3,
+          "role": ""
+        },
+        {
+          "name": "DA Draven19",
+          "cost": 3,
+          "role": ""
+        },
+        {
+          "name": "DA Mordekaiser19",
+          "cost": 3,
+          "role": ""
+        },
+        {
+          "name": "DA 19 Ahri",
+          "cost": 3,
+          "role": ""
+        }
+      ],
+      "items": [
+        {
+          "unit": "DA Jax19",
+          "items": [
+            "DA_Bodyguard19_Emblem"
+          ]
+        },
+        {
+          "unit": "DA Draven19",
+          "items": [
+            "DA_IllBeats19_Emblem"
+          ]
+        }
+      ],
+      "itemPitfalls": "【阵容理解】Keep the Decibel levels balanced between AD / HP because there are diminishing returns maxing either stat. Outside of Braum, the frontline is flexible. Twisted Fate gives free anti-heal but if you can't reach him, build your own anti-heal item.",
+      "augmentPriority": "装备 > 经济 > 战力",
+      "recommendedAugments": [],
+      "unlockSteps": [],
+      "gameplan": [
+        {
+          "stage": "2阶段",
+          "text": "Play for win streak. Slam every item for Draven / Kai'Sa. Generally, gold chance drop % is bait but if you're guaranteed to win, you can greed."
+        },
+        {
+          "stage": "3阶段",
+          "text": "Add more Trickshot and Juggernaut frontline as you go. Try to focus on itemizing 1 of Draven / Viego first + tank before working on the other carry."
+        },
+        {
+          "stage": "4阶段",
+          "text": "Aim to have Kai'Sa 2 and Draven 2 with upgraded frontline tank 2* by 4-1. Then econ up and slow roll for 3*. Once you finish, push levels for 4 Trickshot. B"
+        }
+      ],
+      "positioning": [],
+      "tftableDiff": null
+    },
+    {
+      "id": "set_19_chordekaiser",
+      "name": "DA Jax19DA Kayle19体系",
+      "englishName": "COMPS\n\nCHORDEKAISER",
+      "tier": "A",
+      "playstyle": "4费速8运营",
+      "difficulty": "困难",
+      "roleTag": "TFTAcademy A级",
+      "avpMaster": 4.3,
+      "top4Rate": "-",
+      "winRate": "-",
+      "contestLevel": "中",
+      "matchupGood": [
+        "按站位针对常规阵容"
+      ],
+      "matchupBad": [
+        "大成九五上限"
+      ],
+      "triggerSignals": "Shield tank items = Garen Maintank, Pure tank items = Yorick Tank. Hard prio rageblade +eon +healing as your morde build, best played from highroll to unlock rakan.",
+      "units": [
+        {
+          "name": "DA Jax19",
+          "cost": 3,
+          "role": "主C"
+        },
+        {
+          "name": "DA Kayle19",
+          "cost": 3,
+          "role": "副C/主坦"
+        },
+        {
+          "name": "DA Vayne19",
+          "cost": 3,
+          "role": ""
+        },
+        {
+          "name": "DA Aurora19",
+          "cost": 3,
+          "role": ""
+        },
+        {
+          "name": "DA Qiyana19",
+          "cost": 3,
+          "role": ""
+        },
+        {
+          "name": "DA Ashe19",
+          "cost": 3,
+          "role": ""
+        },
+        {
+          "name": "DA Draven19",
+          "cost": 3,
+          "role": ""
+        },
+        {
+          "name": "DA Mordekaiser19",
+          "cost": 3,
+          "role": ""
+        },
+        {
+          "name": "DA 19 Ahri",
+          "cost": 3,
+          "role": ""
+        }
+      ],
+      "items": [
+        {
+          "unit": "DA Jax19",
+          "items": [
+            "DA_Bodyguard19_Emblem"
+          ]
+        },
+        {
+          "unit": "DA Draven19",
+          "items": [
+            "DA_IllBeats19_Emblem"
+          ]
+        }
+      ],
+      "itemPitfalls": "【阵容理解】Shield tank items = Garen Maintank, Pure tank items = Yorick Tank. Hard prio rageblade +eon +healing as your morde build, best played from highroll to unlock rakan.",
+      "augmentPriority": "装备 > 经济 > 战力",
+      "recommendedAugments": [],
+      "unlockSteps": [],
+      "gameplan": [
+        {
+          "stage": "2阶段",
+          "text": "Open with upgraded Pentakill and slam items on for Morde. Gnar can hold rageblade and viego can hold melee items. Without rageblade opener you will be weak so consider losestreak without it."
+        },
+        {
+          "stage": "3阶段",
+          "text": "Make sure you hold every copy up to 2star for the pentakill units, we need 9 star levels for Morde."
+        },
+        {
+          "stage": "4阶段",
+          "text": "Level to 8 and roll for Mordekaiser unlock and 4 cost frontliners. Once stable, go 9 for 5 costs / Choreographers. B"
+        }
+      ],
+      "positioning": [],
+      "tftableDiff": null
+    },
+    {
+      "id": "set_19_ahri_yuumi",
+      "name": "DA Jax19DA Kayle19体系",
+      "englishName": "COMPS\n\nAHRI YUUMI",
+      "tier": "A",
+      "playstyle": "4费速8运营",
+      "difficulty": "简单",
+      "roleTag": "TFTAcademy A级",
+      "avpMaster": 4.3,
+      "top4Rate": "-",
+      "winRate": "-",
+      "contestLevel": "中",
+      "matchupGood": [
+        "按站位针对常规阵容"
+      ],
+      "matchupBad": [
+        "大成九五上限"
+      ],
+      "triggerSignals": "Play this board if you hit yuumi copies instead of Mel. Make sure to hold 1star Illaoi and Lucian. You can drop Smeech on 9 if you don't have good items for him after he farms his first emblem for Mundo or Nidalee/Rakan.",
+      "units": [
+        {
+          "name": "DA Jax19",
+          "cost": 3,
+          "role": "主C"
+        },
+        {
+          "name": "DA Kayle19",
+          "cost": 3,
+          "role": "副C/主坦"
+        },
+        {
+          "name": "DA Vayne19",
+          "cost": 3,
+          "role": ""
+        },
+        {
+          "name": "DA Aurora19",
+          "cost": 3,
+          "role": ""
+        },
+        {
+          "name": "DA Qiyana19",
+          "cost": 3,
+          "role": ""
+        },
+        {
+          "name": "DA Ashe19",
+          "cost": 3,
+          "role": ""
+        },
+        {
+          "name": "DA Draven19",
+          "cost": 3,
+          "role": ""
+        },
+        {
+          "name": "DA Mordekaiser19",
+          "cost": 3,
+          "role": ""
+        },
+        {
+          "name": "DA 19 Ahri",
+          "cost": 3,
+          "role": ""
+        }
+      ],
+      "items": [
+        {
+          "unit": "DA Jax19",
+          "items": [
+            "DA_Bodyguard19_Emblem"
+          ]
+        },
+        {
+          "unit": "DA Draven19",
+          "items": [
+            "DA_IllBeats19_Emblem"
+          ]
+        }
+      ],
+      "itemPitfalls": "【阵容理解】Play this board if you hit yuumi copies instead of Mel. Make sure to hold 1star Illaoi and Lucian. You can drop Smeech on 9 if you don't have good items for him after he farms his first emblem for Mundo or Nidalee/Rakan.",
+      "augmentPriority": "装备 > 经济 > 战力",
+      "recommendedAugments": [],
+      "unlockSteps": [],
+      "gameplan": [
+        {
+          "stage": "2阶段",
+          "text": "Open with any upgraded AP opener and slam items for Ahri / Mel. If good Ahri or Mel collab, it may be worth fielding for Sona later."
+        },
+        {
+          "stage": "3阶段",
+          "text": "Add more Arcanists and frontline as you level up. This comp doesn't need any 1 or 2 costs end game so you can slam flexibly and sell them later."
+        },
+        {
+          "stage": "4阶段",
+          "text": "Level to 8 and roll for Ahri 2, A 2 star frontliner and Yuumi 2. Once stable, push 9 for Smeech. B"
+        }
+      ],
+      "positioning": [],
+      "tftableDiff": null
     }
   ],
   "augments": []
