@@ -218,7 +218,7 @@ async function scrapeTFTAcademy(browser) {
 
         const fullText = document.body.innerText || '';
         const styleMatch = fullText.match(/(Fast\s*[89]|1-Cost Reroll|2-Cost Reroll|3-Cost Reroll|Slow Roll|Level\s*\d)/i);
-        const diffMatch = fullText.match(/\((EASY\vert{}MEDIUM\vert{}HARD)\)/i);
+        const diffMatch = fullText.match(/\((EASY|MEDIUM|HARD)\)/i);
 
         const extractSection = (label) => {
           const re = new RegExp(
@@ -672,3 +672,89 @@ function matchAndDiff(academyData, tftableData, existingData) {
       unlockSteps: oldComp?.unlockSteps || [],
       gameplan:
         oldComp?.gameplan ||
+        [
+          ac.stage2En ? { stage: '2阶段', text: ac.stage2En } : null,
+          ac.stage3En ? { stage: '3阶段', text: ac.stage3En } : null,
+          ac.stage4En ? { stage: '4阶段', text: ac.stage4En } : null,
+        ].filter(Boolean),
+      positioning: oldComp?.positioning || [],
+      tftableDiff,
+    };
+  });
+
+  const darkHorses = tftableData.comps
+    .filter((tf) => !matchedTFTableSlugs.has(tf.slug) && tf.avp <= 4.15 && tf.playRateNum >= 1.5)
+    .map((tf) => ({
+      name: tf.name,
+      avp: tf.avp,
+      playRate: tf.playRate,
+      patchDelta: tf.patchDelta,
+      note: `TFTable 钻石+ 均名 ${tf.avp.toFixed(2)} (${tf.patchDelta}) · 选取率 ${tf.playRate}，TFTAcademy 未列 S/A 但高分段偷分极强`,
+    }));
+
+  return { finalComps, darkHorses };
+}
+
+async function main() {
+  const existingData = readExistingData();
+  const browser = await chromium.launch({
+    headless: true,
+    args: ['--disable-blink-features=AutomationControlled', '--no-sandbox'],
+  });
+
+  try {
+    const academyData = await scrapeTFTAcademy(browser);
+    const tftableData = await scrapeTFTable(browser);
+    const { finalComps, darkHorses } = matchAndDiff(academyData, tftableData, existingData);
+
+    const validUnitCount = finalComps.filter((c) => (c.units || []).length >= 4).length;
+    if (finalComps.length < 5 || validUnitCount < Math.ceil(finalComps.length * 0.7)) {
+      console.error(
+        `[熔断中止] 本次抓取异常：共 ${finalComps.length} 套，其中有效弈子阵容仅 ${validUnitCount} 套。已保留旧版 data/meta_live.json 未做覆盖！`
+      );
+      process.exitCode = 1;
+      return;
+    }
+
+    const tierOrder = { S: 0, A: 1, X: 2 };
+    finalComps.sort((a, b) => {
+      const td = (tierOrder[a.tier] ?? 9) - (tierOrder[b.tier] ?? 9);
+      if (td !== 0) return td;
+      return (Number(a.avpMaster) || 4.5) - (Number(b.avpMaster) || 4.5);
+    });
+
+    const sNames = finalComps.filter((c) => c.tier === 'S').map((c) => `${c.name}(${Number(c.avpMaster).toFixed(2)})`);
+    const darkNote = darkHorses.length
+      ? `；TFTable 钻+ 冷门黑马：${darkHorses.map((d) => `${d.name}(${d.avp.toFixed(2)})`).join('、')}`
+      : '';
+
+    const nowCn = formatBeijingTime();
+    const output = {
+      source: 'github_actions_auto',
+      syncedAt: new Date().toISOString(),
+      meta: {
+        ...(existingData.meta || {}),
+        patch: academyData.patch || existingData.meta?.patch || '19.2',
+        updatedAt: nowCn,
+        rankBenchmark: `TFTAcademy S/A/X-A × TFTable 钻石+ (${tftableData.sample})`,
+        sources: `TFTAcademy ${academyData.patch} (S/A/X-A 主构建) + TFTable 钻石+ (${tftableData.sample} 差异校验)`,
+        summary: `全自动校准完成（${nowCn}）：S级核心 ${sNames.join('、') || '见列表'}；共收录 ${finalComps.length} 套 S/A/X-A 阵容并附带 TFTable 构筑差异对比${darkNote}。`,
+        tftableDarkHorses: darkHorses,
+        appVersion: 'v2.7',
+      },
+      comps: finalComps,
+      augments: existingData.augments || [],
+    };
+
+    fs.mkdirSync(path.dirname(DATA_FILE), { recursive: true });
+    fs.writeFileSync(DATA_FILE, JSON.stringify(output, null, 2), 'utf-8');
+    console.log(`[成功] 已更新 ${DATA_FILE}：共 ${finalComps.length} 套 S/A/X-A 阵容，识别黑马 ${darkHorses.length} 套。`);
+  } finally {
+    await browser.close();
+  }
+}
+
+main().catch((err) => {
+  console.error('[FATAL] 自动同步脚本报错（旧数据已保护未覆盖）:', err);
+  process.exit(1);
+});
