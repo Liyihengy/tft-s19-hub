@@ -1,9 +1,13 @@
 {
-  "name": "tft-s19-hotupdate-shell",
+  "name": "tft-s19-autosync",
+  "version": "2.7.0",
   "private": true,
-  "version": "1.0.0",
   "type": "module",
+  "description": "S19 冲分终端全自动同步引擎 (TFTAcademy S/A/X-A + TFTable 钻石+差异对比)",
   "scripts": {
-    "build": "node -e \"console.log('Hot-update shell ready (zero-dependency build).')\""
+    "sync": "node scripts/sync-meta.mjs"
+  },
+  "dependencies": {
+    "playwright": "^1.49.1"
   }
 }
