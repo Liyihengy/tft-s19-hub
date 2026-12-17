@@ -1,12 +1,12 @@
 {
   "source": "github_actions_auto",
-  "syncedAt": "2026-12-17T07:10:00.940Z",
+  "syncedAt": "2026-12-17T07:31:16.169Z",
   "meta": {
     "patch": "19.2",
-    "updatedAt": "2026-12-17 15:10",
+    "updatedAt": "2026-12-17 15:31",
     "rankBenchmark": "TFTAcademy S/A/X-A × TFTable 钻石+ (242k)",
     "sources": "TFTAcademy 19.2 (S/A/X-A 主构建) + TFTable 钻石+ (242k 差异校验)",
-    "summary": "全自动校准完成（2026-12-17 15:10）：S级核心 6护卫电子舞曲贾克斯(4.10)；共收录 9 套 S/A/X-A（成功配对 TFTable 9 套）。",
+    "summary": "全自动校准完成（2026-12-17 15:31）：S级核心 6护卫电子舞曲贾克斯(4.10)；共收录 10 套 S/A/X-A（成功配对 TFTable 9 套）。",
     "warning": "4编舞阿狸虽吃鸡/前四占比双第1，但选取率飙至11.34%全服最卷，TFTable 均名被拉至4.42（高分段47%玩家转走爵士阿狸变体均名4.17）；7费琴女严禁带法爆(-0.18负收益)。",
     "earlySlamRule": "2-1优先合通用前排肉装(石像鬼/振奋/狂徒/冕卫)或无尽/正义/轻语保血；2-4选秀前按Tab看贾克斯与奇亚娜同行数，2-5看输出散件锁死最终阵容。",
     "appVersion": "v2.7",
@@ -1882,6 +1882,101 @@
         "pitfallItems": [],
         "topEmblems": []
       }
+    },
+    {
+      "id": "set_19_gu_feng",
+      "name": "霞奎桑提体系",
+      "englishName": "BEAST GU FENG",
+      "tier": "X",
+      "playstyle": "速9/10上限",
+      "difficulty": "困难",
+      "roleTag": "TFTAcademy X级",
+      "avpMaster": 4.3,
+      "top4Rate": "-",
+      "winRate": "-",
+      "contestLevel": "中",
+      "matchupGood": [
+        "按站位针对常规阵容"
+      ],
+      "matchupBad": [
+        "大成九五上限"
+      ],
+      "triggerSignals": "仅使用早期的 Xayah（第 3 阶段轮播之前）和合理的 AD 物品一起玩 + 也可以赚取利息金来解锁 Janna。只有在非常有信心 1 人或更少的人可以超过 9 人的情况下才需要 11 级的野兽卷轴。将迦娜定位到另一侧的龙卷风敌人。",
+      "units": [
+        {
+          "name": "霞",
+          "cost": 4,
+          "role": "主C"
+        },
+        {
+          "name": "奎桑提",
+          "cost": 3,
+          "role": "副C/主坦"
+        },
+        {
+          "name": "阿卢妮",
+          "cost": 4,
+          "role": ""
+        },
+        {
+          "name": "蕾欧娜",
+          "cost": 4,
+          "role": ""
+        },
+        {
+          "name": "悟空",
+          "cost": 4,
+          "role": ""
+        },
+        {
+          "name": "蒙多",
+          "cost": 5,
+          "role": ""
+        },
+        {
+          "name": "女枪",
+          "cost": 5,
+          "role": ""
+        },
+        {
+          "name": "迦娜",
+          "cost": 3,
+          "role": ""
+        },
+        {
+          "name": "李青",
+          "cost": 5,
+          "role": ""
+        }
+      ],
+      "items": [
+        {
+          "unit": "霞",
+          "items": [
+            "Heavenscale19_DangerousItem"
+          ]
+        }
+      ],
+      "itemPitfalls": "【阵容理解】仅使用早期的 Xayah（第 3 阶段轮播之前）和合理的 AD 物品一起玩 + 也可以赚取利息金来解锁 Janna。只有在非常有信心 1 人或更少的人可以超过 9 人的情况下才需要 11 级的野兽卷轴。将迦娜定位到另一侧的龙卷风敌人。",
+      "augmentPriority": "装备 > 经济 > 战力",
+      "recommendedAugments": [],
+      "unlockSteps": [],
+      "gameplan": [
+        {
+          "stage": "2阶段",
+          "text": "除非您早早击中 Xayah 并且领先/连胜，否则不要选择此构图。如果裸奔失败，请避开这条线。"
+        },
+        {
+          "stage": "3阶段",
+          "text": "尽快让霞开始为悟空叠加伤害/为迦娜带来兴趣。如果很有钱的话，你可以在7月初解锁Alune。"
+        },
+        {
+          "stage": "4阶段",
+          "text": "等级到8并滚动直到你有Xayah 2 + Wukong 2然后推9。如果大厅的上限非常高，请采取祈祷卷轴以确保安全。探索 Meta Comp 层级列表 项目层级列表"
+        }
+      ],
+      "positioning": [],
+      "tftableDiff": null
     }
   ],
   "augments": []
