@@ -1,0 +1,14 @@
+name: 探测 TFTAcademy 真实接口（临时）
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm install && npx playwright install chromium --with-deps
+      - run: node scripts/probe.mjs
