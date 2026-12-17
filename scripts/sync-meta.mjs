@@ -1,5 +1,5 @@
 /**
- * S19 冲分终端全自动同步引擎 (v2.7.2 - 修复 DA_xxx19 翻译、干扰头像过滤、TFTable 精准配对与自动汉化)
+ * S19 冲分终端全自动同步引擎 (v2.7.3 - 修复 X 级 A 子梯度漏抓、补单页重试与 X 区检测日志)
  */
 
 import fs from 'node:fs';
@@ -132,212 +132,331 @@ async function scrapeTFTAcademy(browser) {
     const patchMatch = bodyText.match(/Patch\s+([0-9]+\.[0-9]+[a-z]?)/i);
     const patch = patchMatch ? patchMatch[1] : '19.2';
 
-    const detectTierText = (txt) => {
-      const t = (txt || '').trim();
-      if (/^S(\s+Tier|\n|$)/i.test(t)) return 'S';
-      if (/^A(\s+Tier|\n|$)/i.test(t)) return 'A';
-      if (/^B(\s+Tier|\n|$)/i.test(t)) return 'B';
-      if (/^C(\s+Tier|\n|$)/i.test(t)) return 'C';
-      if (/^X(\s+Tier|\n|$)/i.test(t) || /SITUATIONAL/i.test(t)) return 'X';
+    const hasCompLink = (el) =>
+      Boolean(el && el.querySelector && el.querySelector('a[href*="/tierlist/comps/"]'));
+
+    // 仅从不含阵容链接的独立标题块判断主梯队（S/A/B/C/D/X），避免把 X 卡里的子徽标当成主梯队
+    const detectMajorTierFromHeader = (el) => {
+      if (!el || hasCompLink(el)) return '';
+      const t = (el.innerText || '').trim();
+      if (!t || t.length > 120) return '';
+      const firstLine = (t.split(/\r?\n/)[0] || '').trim();
+      if (/^S(?:\s+Tier)?(?:\s+[·•(-].*|$)/i.test(firstLine)) return 'S';
+      if (/^A(?:\s+Tier)?(?:\s+[·•(-].*|$)/i.test(firstLine)) return 'A';
+      if (/^B(?:\s+Tier)?(?:\s+[·•(-].*|$)/i.test(firstLine)) return 'B';
+      if (/^C(?:\s+Tier)?(?:\s+[·•(-].*|$)/i.test(firstLine)) return 'C';
+      if (/^D(?:\s+Tier)?(?:\s+[·•(-].*|$)/i.test(firstLine)) return 'D';
+      if (/^X(?:\s+Tier)?(?:\s+[·•(-].*|$)/i.test(firstLine) || /^SITUATIONAL\b/i.test(firstLine)) {
+        return 'X';
+      }
       return '';
+    };
+
+    const SUB_A_RE = /^(?:A[+-]?|A\s*Tier|Tier\s*A|X\s*[-–\/:]\s*A)$/i;
+    const SUB_OTHER_RE = /^(?:[BCD][+-]?|[BCD]\s*Tier|Tier\s*[BCD]|X\s*[-–\/:]\s*[BCD])$/i;
+    const ATTR_A_RE = /(?:^|[^a-z])(?:a\s*tier|tier\s*a|x\s*[-–\/:]\s*a)(?:$|[^a-z0-9])/i;
+    const SRC_A_RE = /(?:tier[-_]?a(?![a-z])|badge[-_]?a(?![a-z])|\/a\.(?:svg|png|webp|avif))/i;
+
+    // 向上找到仅包含当前这 1 张卡片链接的最高父容器，避免扫到相邻卡片
+    const getCardRoot = (a) => {
+      let root = a;
+      for (let i = 0; i < 4 && root.parentElement; i++) {
+        const parent = root.parentElement;
+        if (parent.tagName === 'BODY' || parent.tagName === 'MAIN') break;
+        const linkCount = parent.querySelectorAll('a[href*="/tierlist/comps/"]').length;
+        if (linkCount !== 1) break;
+        const pText = (parent.innerText || '').trim();
+        if (pText.length > 400) break;
+        const pFirst = (pText.split(/\r?\n/)[0] || '').trim();
+        if (/^[X](?:\s+Tier)?$/i.test(pFirst) || /^SITUATIONAL\b/i.test(pFirst)) break;
+        root = parent;
+      }
+      return root;
+    };
+
+    const checkElementSubTier = (el) => {
+      for (const node of el.childNodes || []) {
+        if (node.nodeType === 3) {
+          const val = (node.nodeValue || '').trim();
+          if (val && SUB_A_RE.test(val)) return { tier: 'A', reason: `text:${val}` };
+          if (val && SUB_OTHER_RE.test(val)) return { tier: 'OTHER', reason: `text:${val}` };
+        }
+      }
+      const attrs = ['aria-label', 'title', 'alt', 'data-tier', 'data-grade', 'data-subtier', 'data-rank'];
+      for (const attr of attrs) {
+        const val = ((el.getAttribute && el.getAttribute(attr)) || '').trim();
+        if (!val) continue;
+        if (SUB_A_RE.test(val) || ATTR_A_RE.test(val)) {
+          return { tier: 'A', reason: `${attr}:${val}` };
+        }
+      }
+      if (el.tagName === 'IMG') {
+        const src = (el.getAttribute('src') || '').toLowerCase();
+        if (SRC_A_RE.test(src)) return { tier: 'A', reason: `img:${src.slice(-24)}` };
+      }
+      return null;
+    };
+
+    const detectXSubTier = (cardRoot, a) => {
+      const allEls = [cardRoot, ...Array.from(cardRoot.querySelectorAll('*'))];
+      let foundOther = null;
+      for (const el of allEls) {
+        const res = checkElementSubTier(el);
+        if (res?.tier === 'A') return { isSubA: true, reason: res.reason };
+        if (res?.tier === 'OTHER' && !foundOther) foundOther = res.reason;
+      }
+
+      const lines = (cardRoot.innerText || '')
+        .split(/\r?\n/)
+        .map((s) => s.trim())
+        .filter(Boolean);
+      for (const ln of lines) {
+        if (SUB_A_RE.test(ln)) return { isSubA: true, reason: `line:${ln}` };
+      }
+
+      const sibCandidates = [cardRoot.previousElementSibling, a.previousElementSibling];
+      for (const sib of sibCandidates) {
+        if (!sib || hasCompLink(sib)) continue;
+        const st = (sib.innerText || sib.textContent || '').trim();
+        if (st && st.length <= 12 && SUB_A_RE.test(st)) {
+          return { isSubA: true, reason: `sib:${st}` };
+        }
+      }
+
+      const clsStr = allEls
+        .slice(0, 40)
+        .map((el) => (typeof el.className === 'string' ? el.className : ''))
+        .join(' ');
+      if (/(?:^|[\s_-])tier[-_]?a(?:$|[\s_-])/i.test(clsStr)) {
+        return { isSubA: true, reason: 'class:tier-a' };
+      }
+
+      return { isSubA: false, reason: foundOther || 'no-a-badge' };
     };
 
     const anchors = Array.from(document.querySelectorAll('a[href*="/tierlist/comps/"]'));
     const seen = new Set();
     const collected = [];
+    const xDebug = [];
 
     for (const a of anchors) {
       const href = a.getAttribute('href') || '';
       if (!href || href.endsWith('/tierlist/comps') || href.endsWith('/tierlist/comps/')) continue;
       if (seen.has(href)) continue;
 
-      let cur = a;
+      const cardRoot = getCardRoot(a);
+
+      // 从 cardRoot 外层向上寻找真正的主梯队标题
+      let cur = cardRoot.parentElement || a.parentElement;
       let tier = '';
       for (let depth = 0; depth < 9 && cur; depth++) {
-        tier = detectTierText(cur.innerText);
+        tier = detectMajorTierFromHeader(cur.previousElementSibling);
         if (tier) break;
-        if (cur.previousElementSibling) {
-          tier = detectTierText(cur.previousElementSibling.innerText);
-          if (tier) break;
-        }
+        tier = detectMajorTierFromHeader(cur.firstElementChild);
+        if (tier) break;
         cur = cur.parentElement;
+      }
+
+      // 极端单卡回退：若外层仍未定位，检查卡片紧邻标题
+      if (!tier) {
+        tier =
+          detectMajorTierFromHeader(cardRoot.previousElementSibling) ||
+          detectMajorTierFromHeader(a.previousElementSibling);
       }
 
       if (tier === 'S' || tier === 'A') {
         seen.add(href);
         collected.push({ href, tier, subTier: tier });
       } else if (tier === 'X') {
-        const cardText = (a.innerText || '').trim();
-        const badgeTexts = Array.from(a.querySelectorAll('span, div, p'))
-          .map((el) => (el.textContent || '').trim())
-          .filter(Boolean);
-        const isSubA = badgeTexts.some((t) => /^A(\s*Tier)?$/i.test(t)) || /^A\b/i.test(cardText);
-        if (isSubA) {
+        const sub = detectXSubTier(cardRoot, a);
+        const brief = (cardRoot.innerText || '').replace(/\s+/g, ' ').trim().slice(0, 80);
+        const attrsSummary = Array.from(cardRoot.querySelectorAll('img, svg, [aria-label], [title]'))
+          .map((el) => el.getAttribute('alt') || el.getAttribute('aria-label') || el.getAttribute('title') || '')
+          .filter(Boolean)
+          .slice(0, 5)
+          .join(',');
+        xDebug.push({ href, kept: sub.isSubA, reason: sub.reason, brief, attrsSummary });
+        if (sub.isSubA) {
           seen.add(href);
           collected.push({ href, tier: 'X', subTier: 'A' });
         }
       }
     }
-    return { patch, collected, totalLinksFound: anchors.length };
+
+    return { patch, collected, totalLinksFound: anchors.length, xDebug };
   });
 
   console.log(
     `[TFTAcademy] 版本 ${listResult.patch} | 总链接 ${listResult.totalLinksFound} | 筛选 S/A/X-A 共 ${listResult.collected.length} 套`
   );
+  if (listResult.xDebug.length > 0) {
+    console.log(`[TFTAcademy X区检测] 共发现 ${listResult.xDebug.length} 张 X 级卡片：`);
+    for (const xd of listResult.xDebug) {
+      console.log(
+        `  - ${xd.kept ? '保留' : '跳过'} [${xd.reason}] ${xd.href} | ${xd.brief}${xd.attrsSummary ? ` | attrs:${xd.attrsSummary}` : ''}`
+      );
+    }
+  }
 
   const academyComps = [];
   for (const item of listResult.collected) {
     const fullUrl = item.href.startsWith('http') ? item.href : `https://tftacademy.com${item.href}`;
     console.log(`  -> 解析 TFTAcademy [${item.tier}] ${fullUrl}`);
-    try {
-      await safeGoto(page, fullUrl, 'h1, h2, img', 35000);
 
+    let parsed = null;
+    for (let attempt = 1; attempt <= 2; attempt++) {
       try {
-        const showNamesBtn = page.locator('text=/Show names/i').first();
-        if (await showNamesBtn.isVisible({ timeout: 2000 })) {
-          await showNamesBtn.click();
-          await sleep(500);
-        }
-      } catch (_) {}
+        await safeGoto(page, fullUrl, 'h1, h2, img', attempt === 1 ? 35000 : 45000);
 
-      const detail = await page.evaluate((knownKeys) => {
-        const knownSet = new Set(knownKeys);
-        const norm = (raw = '') =>
-          String(raw)
-            .replace(/^(?:(?:TFT\d*|DA|Item|Artifact|Set\d*)[_\s-]+)+/gi, '')
-            .replace(/^DA(?=[A-Z])/g, '')
-            .replace(/\d+$/g, '')
-            .toLowerCase()
-            .replace(/[^a-z]/g, '');
+        try {
+          const showNamesBtn = page.locator('text=/Show names/i').first();
+          if (await showNamesBtn.isVisible({ timeout: 2000 })) {
+            await showNamesBtn.click();
+            await sleep(500);
+          }
+        } catch (_) {}
 
-        const h1 = document.querySelector('h1');
-        const h2 = document.querySelector('h2');
-        const pageTitle = (document.title || '').replace(/TFT Comp Guide.*$/i, '').replace(/\|.*$/, '').trim();
-        const rawH = (h1 ? h1.innerText : h2 ? h2.innerText : '').replace(/^COMPS\s+/i, '').replace(/\s+/g, ' ').trim();
-        const name = rawH && rawH.length > 2 && rawH.length < 60 ? rawH : pageTitle;
-        const h1Bottom = h1 ? h1.getBoundingClientRect().bottom : 80;
+        const detail = await page.evaluate((knownKeys) => {
+          const knownSet = new Set(knownKeys);
+          const norm = (raw = '') =>
+            String(raw)
+              .replace(/^(?:(?:TFT\d*|DA|Item|Artifact|Set\d*)[_\s-]+)+/gi, '')
+              .replace(/^DA(?=[A-Z])/g, '')
+              .replace(/\d+$/g, '')
+              .toLowerCase()
+              .replace(/[^a-z]/g, '');
 
-        const fullText = document.body.innerText || '';
-        const styleMatch = fullText.match(/(Fast\s*[89]|1-Cost Reroll|2-Cost Reroll|3-Cost Reroll|Slow Roll|Level\s*\d)/i);
-        const diffMatch = fullText.match(/\((EASY|MEDIUM|HARD)\)/i);
+          const h1 = document.querySelector('h1');
+          const h2 = document.querySelector('h2');
+          const pageTitle = (document.title || '').replace(/TFT Comp Guide.*$/i, '').replace(/\|.*$/, '').trim();
+          const rawH = (h1 ? h1.innerText : h2 ? h2.innerText : '').replace(/^COMPS\s+/i, '').replace(/\s+/g, ' ').trim();
+          const name = rawH && rawH.length > 2 && rawH.length < 60 ? rawH : pageTitle;
+          const h1Bottom = h1 ? h1.getBoundingClientRect().bottom : 80;
 
-        const extractSection = (label) => {
-          const re = new RegExp(
-            `${label}\\s*\\n([\\s\\S]{10,450}?)(?=\\n(?:Stage \\d|General Tips|Flex Units|Alt Builds|Early Units|Item Priority|Augments|Positioning|B Tier|C Tier|X Tier|$))`,
-            'i'
-          );
-          const m = fullText.match(re);
-          return m ? m[1].replace(/\s+/g, ' ').trim() : '';
-        };
+          const fullText = document.body.innerText || '';
+          const styleMatch = fullText.match(/(Fast\s*[89]|1-Cost Reroll|2-Cost Reroll|3-Cost Reroll|Slow Roll|Level\s*\d)/i);
+          const diffMatch = fullText.match(/\((EASY|MEDIUM|HARD)\)/i);
 
-        // 排除顶部导航/侧边栏/跳往其他阵容的卡片图标，只提取正文主棋盘区域内的英雄头像
-        const allImgs = Array.from(document.querySelectorAll('img')).filter((img) => {
-          if (img.closest('header, nav, footer, aside, a[href*="/tierlist/comps/"]')) return false;
-          const r = img.getBoundingClientRect();
-          return r.width >= 20 && r.y >= Math.max(0, h1Bottom - 30);
+          const extractSection = (label) => {
+            const re = new RegExp(
+              `${label}\\s*\\n([\\s\\S]{10,450}?)(?=\\n(?:Stage \\d|General Tips|Flex Units|Alt Builds|Early Units|Item Priority|Augments|Positioning|B Tier|C Tier|X Tier|$))`,
+              'i'
+            );
+            const m = fullText.match(re);
+            return m ? m[1].replace(/\s+/g, ' ').trim() : '';
+          };
+
+          const allImgs = Array.from(document.querySelectorAll('img')).filter((img) => {
+            if (img.closest('header, nav, footer, aside, a[href*="/tierlist/comps/"]')) return false;
+            const r = img.getBoundingClientRect();
+            return r.width >= 20 && r.y >= Math.max(0, h1Bottom - 30);
+          });
+
+          const unitImgs = [];
+          const itemImgs = [];
+          for (const img of allImgs) {
+            const alt = (img.getAttribute('alt') || '').trim();
+            const src = (img.getAttribute('src') || '').trim();
+            const r = img.getBoundingClientRect();
+            const srcLower = src.toLowerCase();
+
+            let rawName = alt;
+            if (!rawName) {
+              const m = src.match(/([a-z0-9_-]+)\.(?:webp|png|jpg|avif)/i);
+              if (m) rawName = m[1];
+            }
+            const k = norm(rawName);
+            if (knownSet.has(k) && r.width >= 28) {
+              unitImgs.push({ key: k, rawName, x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width) });
+            } else if (srcLower.includes('item') || (alt && /^DA_|Item/i.test(alt))) {
+              if (r.width <= 38) {
+                itemImgs.push({ rawItem: rawName, x: Math.round(r.x), y: Math.round(r.y) });
+              }
+            }
+          }
+
+          const unitsFound = [];
+          const unitSet = new Set();
+          const baseY = unitImgs.length ? unitImgs[0].y : 0;
+          for (const u of unitImgs) {
+            if (unitsFound.length >= 9) break;
+            if (unitsFound.length >= 6 && Math.abs(u.y - baseY) > 480) break;
+            if (!unitSet.has(u.key)) {
+              unitSet.add(u.key);
+              unitsFound.push(u);
+            }
+          }
+
+          const itemFoundByUnit = {};
+          for (const it of itemImgs) {
+            let nearest = null;
+            let bestDist = 95;
+            for (const u of unitsFound) {
+              const d = Math.hypot(it.x - u.x, it.y - u.y);
+              if (d < bestDist) {
+                bestDist = d;
+                nearest = u.key;
+              }
+            }
+            if (nearest) {
+              if (!itemFoundByUnit[nearest]) itemFoundByUnit[nearest] = [];
+              if (!itemFoundByUnit[nearest].includes(it.rawItem) && itemFoundByUnit[nearest].length < 3) {
+                itemFoundByUnit[nearest].push(it.rawItem);
+              }
+            }
+          }
+
+          return {
+            name,
+            playstyleEn: styleMatch ? styleMatch[1] : 'Fast 8',
+            difficultyEn: diffMatch ? diffMatch[1] : 'MEDIUM',
+            tipsEn: extractSection('General Tips'),
+            stage2En: extractSection('Stage 2'),
+            stage3En: extractSection('Stage 3'),
+            stage4En: extractSection('Stage 4'),
+            unitsFound,
+            itemFoundByUnit,
+          };
+        }, KNOWN_UNIT_KEYS);
+
+        const translatedUnits = detail.unitsFound.map((u, idx) => {
+          const liveCost = liveDict.champions[u.key]?.cost || null;
+          const tu = translateUnit(u.key, liveCost);
+          return {
+            key: tu.key,
+            name: tu.name,
+            cost: tu.cost,
+            role: idx === 0 ? '主C' : idx === 1 ? '副C/主坦' : '',
+          };
         });
 
-        const unitImgs = [];
-        const itemImgs = [];
-        for (const img of allImgs) {
-          const alt = (img.getAttribute('alt') || '').trim();
-          const src = (img.getAttribute('src') || '').trim();
-          const r = img.getBoundingClientRect();
-          const srcLower = src.toLowerCase();
+        const translatedItems = Object.entries(detail.itemFoundByUnit).map(([uKey, itemsRaw]) => ({
+          unit: translateUnit(uKey).name,
+          items: itemsRaw.map((it) => translateItem(liveDict.items[normKey(it)] || it)),
+        }));
 
-          let rawName = alt;
-          if (!rawName) {
-            const m = src.match(/([a-z0-9_-]+)\.(?:webp|png|jpg|avif)/i);
-            if (m) rawName = m[1];
-          }
-          const k = norm(rawName);
-          if (knownSet.has(k) && r.width >= 28) {
-            unitImgs.push({ key: k, rawName, x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width) });
-          } else if (srcLower.includes('item') || (alt && /^DA_|Item/i.test(alt))) {
-            if (r.width <= 38) {
-              itemImgs.push({ rawItem: rawName, x: Math.round(r.x), y: Math.round(r.y) });
-            }
-          }
-        }
-
-        // 优先取主棋盘区（y 坐标集中在一块、数量在 5~10 个之间的英雄群），避免抓到页尾备选阵
-        const unitsFound = [];
-        const unitSet = new Set();
-        const baseY = unitImgs.length ? unitImgs[0].y : 0;
-        for (const u of unitImgs) {
-          if (unitsFound.length >= 9) break;
-          if (unitsFound.length >= 6 && Math.abs(u.y - baseY) > 480) break;
-          if (!unitSet.has(u.key)) {
-            unitSet.add(u.key);
-            unitsFound.push(u);
-          }
-        }
-
-        const itemFoundByUnit = {};
-        for (const it of itemImgs) {
-          let nearest = null;
-          let bestDist = 95;
-          for (const u of unitsFound) {
-            const d = Math.hypot(it.x - u.x, it.y - u.y);
-            if (d < bestDist) {
-              bestDist = d;
-              nearest = u.key;
-            }
-          }
-          if (nearest) {
-            if (!itemFoundByUnit[nearest]) itemFoundByUnit[nearest] = [];
-            if (!itemFoundByUnit[nearest].includes(it.rawItem) && itemFoundByUnit[nearest].length < 3) {
-              itemFoundByUnit[nearest].push(it.rawItem);
-            }
-          }
-        }
-
-        return {
-          name,
-          playstyleEn: styleMatch ? styleMatch[1] : 'Fast 8',
-          difficultyEn: diffMatch ? diffMatch[1] : 'MEDIUM',
-          tipsEn: extractSection('General Tips'),
-          stage2En: extractSection('Stage 2'),
-          stage3En: extractSection('Stage 3'),
-          stage4En: extractSection('Stage 4'),
-          unitsFound,
-          itemFoundByUnit,
+        parsed = {
+          slug: item.href.split('/').filter(Boolean).pop(),
+          tier: item.tier,
+          subTier: item.subTier,
+          englishName: detail.name,
+          playstyleEn: detail.playstyleEn,
+          difficultyEn: detail.difficultyEn,
+          units: translatedUnits,
+          items: translatedItems,
+          tipsEn: detail.tipsEn,
+          stage2En: detail.stage2En,
+          stage3En: detail.stage3En,
+          stage4En: detail.stage4En,
         };
-      }, KNOWN_UNIT_KEYS);
-
-      const translatedUnits = detail.unitsFound.map((u, idx) => {
-        const liveCost = liveDict.champions[u.key]?.cost || null;
-        const tu = translateUnit(u.key, liveCost);
-        return {
-          key: tu.key,
-          name: tu.name,
-          cost: tu.cost,
-          role: idx === 0 ? '主C' : idx === 1 ? '副C/主坦' : '',
-        };
-      });
-
-      const translatedItems = Object.entries(detail.itemFoundByUnit).map(([uKey, itemsRaw]) => ({
-        unit: translateUnit(uKey).name,
-        items: itemsRaw.map((it) => translateItem(liveDict.items[normKey(it)] || it)),
-      }));
-
-      academyComps.push({
-        slug: item.href.split('/').filter(Boolean).pop(),
-        tier: item.tier,
-        subTier: item.subTier,
-        englishName: detail.name,
-        playstyleEn: detail.playstyleEn,
-        difficultyEn: detail.difficultyEn,
-        units: translatedUnits,
-        items: translatedItems,
-        tipsEn: detail.tipsEn,
-        stage2En: detail.stage2En,
-        stage3En: detail.stage3En,
-        stage4En: detail.stage4En,
-      });
-    } catch (err) {
-      console.warn(`  [WARN] 抓取 ${fullUrl} 失败:`, err.message);
+        break;
+      } catch (err) {
+        console.warn(`  [WARN] 抓取 ${fullUrl} 第 ${attempt} 次失败: ${err.message}`);
+        if (attempt === 1) await sleep(1500);
+      }
     }
+
+    if (parsed) academyComps.push(parsed);
     await randDelay(700, 1400);
   }
 
@@ -473,7 +592,7 @@ async function scrapeTFTable(browser) {
         if (varMatch) topVariant = { playRate: `${varMatch[1]}%`, avp: parseFloat(varMatch[2]) };
 
         const emblems = [];
-        const embRegex = /([A-Za-z0-9/ ]+Emblem)[\s\S]{0,80}?AVP\s*([0-9]+\.[0-9]+)/g;
+        const embRegex = /([A-Za-z0-9\/ ]+Emblem)[\s\S]{0,80}?AVP\s*([0-9]+\.[0-9]+)/g;
         let em;
         while ((em = embRegex.exec(text)) !== null && emblems.length < 4) {
           emblems.push({ name: em[1].trim(), avp: parseFloat(em[2]) });
@@ -535,7 +654,6 @@ async function matchAndDiff(academyData, tftableData) {
     const acKeys = ac.units.map((u) => u.key);
     const profile = findKnownProfile(ac.slug, ac.englishName, acKeys);
 
-    // 1) 优先用中文底库的关键词 + 核心弈子重合度配对 TFTable
     let bestTF = null;
     let bestScore = 0;
 
@@ -559,7 +677,6 @@ async function matchAndDiff(academyData, tftableData) {
       }
     }
 
-    // 兜底：若详情页列表未抓到，直接从 dailyStats 按关键词补齐均名/选取率/胜率占比
     if (!bestTF && profile) {
       const dsHit = Object.values(tftableData.dailyStats || {}).find((d) =>
         profile.tftableKeywords.some((kw) => d.name.toLowerCase().includes(kw))
@@ -586,7 +703,6 @@ async function matchAndDiff(academyData, tftableData) {
 
     if (bestTF) matchedTFTableSlugs.add(bestTF.slug);
 
-    // 合并最终弈子与装备：若本次抓到 >= 5 名干净弈子则用实时抓到的，否则用中文底库兜底
     const mergedUnits =
       ac.units.length >= 5
         ? ac.units.map(({ name, cost, role }) => ({ name, cost, role }))
@@ -646,7 +762,6 @@ async function matchAndDiff(academyData, tftableData) {
       profile?.playstyle || styleZhMap[(ac.playstyleEn || '').toLowerCase()] || '4费速8运营';
     const diffZh = ac.difficultyEn === 'EASY' ? '简单' : ac.difficultyEn === 'HARD' ? '困难' : '中等';
 
-    // 对全新阵容自动汉化英文提示与运营阶段
     let triggerSignals = profile?.triggerSignals || '';
     let itemPitfalls = profile?.itemPitfalls || '';
     let gameplan = profile?.gameplan || null;
