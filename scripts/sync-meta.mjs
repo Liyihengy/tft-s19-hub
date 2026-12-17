@@ -1,12 +1,12 @@
 /**
- * S19 冲分终端 v3.1 纯照搬引擎 (100% TFTAcademy，基于 probe.mjs 实测 DOM 修复)
- * 本版修复：
- * 1. 梯队 Y 坐标取每个梯队容器顶部（修复 S 丢失、A 变 S、B 变 A 的整体错位）
- * 2. 全面过滤隐藏的移动端重复 DOM（解决 augCount=25 及 topUnits 串区）
+ * S19 冲分终端 v3.2 纯照搬引擎 (100% TFTAcademy)
+ * 基于 probe.mjs 实测 DOM：
+ * 1. 梯队 Y 坐标取每个梯队容器顶部（修复 S 丢失、A 变 S、B 变 A）
+ * 2. 全面过滤隐藏的移动端重复 DOM
  * 3. 棋盘每行剔除 0 子节点占位 div 后精确读取 4×7 格位
- * 4. 英雄头像门槛提至 >=32px，过滤解锁角标小图
+ * 4. Flex Units 额外提取左上角“替换谁”的小头像并解析中文名与费用
  * 5. 定向点击右上角第 3 个复制按钮并双通道捕获云顶阵容码
- * 6. 串行限速机翻 + 重试，补充常见海克斯译名，避免 429 回退英文
+ * 6. 串行限速机翻 + 重试，补充常见海克斯译名
  */
 
 import fs from 'node:fs';
@@ -359,7 +359,7 @@ async function scrapeTFTAcademy(browser) {
     `[站内字典] 英雄 ${assets.champions.length} | 装备 ${assets.items.length} | 海克斯 ${assets.augments.length}`
   );
 
-  // 按每个梯队标题容器的顶部 Y 坐标划分（取每个字母的 min top，彻底消除错位）
+  // 按每个梯队标题容器的顶部 Y 坐标划分（取每个字母的 min top，避免整体错位）
   const listResult = await page.evaluate(() => {
     const isVis = (el) => {
       if (!el) return false;
@@ -501,7 +501,7 @@ async function scrapeTFTAcademy(browser) {
     if (k) augByNorm[k] = ag;
   }
 
-  console.log('[2/3] 开始逐套提取详情页（仅采集可见桌面端节点）...');
+  console.log('[2/3] 开始逐套提取详情页（含 Flex 左上角替换卡）...');
   const comps = [];
 
   for (let idx = 0; idx < listResult.collected.length; idx++) {
@@ -576,29 +576,52 @@ async function scrapeTFTAcademy(browser) {
             return null;
           };
 
-          // 解析单个英雄格：按面积选最大头像，忽略解锁小角标
-          const parseUnitTile = (tileEl) => {
+          // 解析单个英雄格：最大头像为主卡；captureReplaces=true 时额外提取左上角“替换谁”的小头像
+          const parseUnitTile = (tileEl, captureReplaces = false) => {
             if (!tileEl) return null;
             let bestChamp = null;
             let bestArea = 0;
+            const champCands = [];
             const items = [];
 
             for (const img of tileEl.querySelectorAll('img')) {
+              if (!isVis(img) || img.closest('[hidden], [role="tooltip"]')) continue;
               const r = img.getBoundingClientRect();
               if (r.width <= 0 || r.height <= 0) continue;
               const info = classifyImg(img);
               if (!info) continue;
-              if (info.kind === 'champion' && r.width >= 30 && r.height >= 30) {
-                const area = r.width * r.height;
-                if (area > bestArea) {
-                  bestArea = area;
-                  bestChamp = { apiName: info.apiName, icon: info.src, rect: r };
+              if (info.kind === 'champion' && r.width >= 14 && r.height >= 14) {
+                const cand = {
+                  apiName: info.apiName,
+                  stem: stemFromSrc(info.src),
+                  icon: info.src,
+                  rect: r,
+                  area: r.width * r.height,
+                };
+                champCands.push(cand);
+                if (r.width >= 30 && r.height >= 30 && cand.area > bestArea) {
+                  bestArea = cand.area;
+                  bestChamp = cand;
                 }
               } else if (info.kind === 'item' && items.length < 3) {
                 items.push({ apiName: info.apiName, icon: info.src });
               }
             }
             if (!bestChamp) return null;
+
+            const replaces = [];
+            if (captureReplaces) {
+              const seenRep = new Set();
+              const mainKey = (bestChamp.stem || bestChamp.apiName).toLowerCase();
+              for (const c of champCands) {
+                const ck = (c.stem || c.apiName).toLowerCase();
+                if (ck === mainKey || c.apiName.toLowerCase() === bestChamp.apiName.toLowerCase()) continue;
+                if (c.rect.width >= bestChamp.rect.width * 0.85) continue;
+                if (seenRep.has(ck)) continue;
+                seenRep.add(ck);
+                replaces.push({ apiName: c.apiName, stem: c.stem, icon: c.icon });
+              }
+            }
 
             let stars = 2;
             const txt = tileEl.innerText || '';
@@ -614,11 +637,11 @@ async function scrapeTFTAcademy(browser) {
               if (topSvgs.length >= 3) stars = 3;
             }
 
-            return { apiName: bestChamp.apiName, icon: bestChamp.icon, stars, items };
+            return { apiName: bestChamp.apiName, icon: bestChamp.icon, stars, items, replaces };
           };
 
           // 提取卡片内所有英雄格并按 apiName 去重
-          const extractUnitsFromCard = (card) => {
+          const extractUnitsFromCard = (card, captureReplaces = false) => {
             if (!card) return [];
             const champImgs = Array.from(card.querySelectorAll('img')).filter((img) => {
               const r = img.getBoundingClientRect();
@@ -629,7 +652,7 @@ async function scrapeTFTAcademy(browser) {
             const byApi = new Map();
             for (const img of champImgs) {
               let tile = img.parentElement;
-              for (let d = 0; d < 5 && tile && tile !== card; d++) {
+              for (let d = 0; d < 7 && tile && tile !== card; d++) {
                 const parent = tile.parentElement;
                 if (!parent || parent === card) break;
                 const pChamps = Array.from(parent.querySelectorAll('img')).filter((im) => {
@@ -641,11 +664,16 @@ async function scrapeTFTAcademy(browser) {
               }
               if (!tile || seenTile.has(tile)) continue;
               seenTile.add(tile);
-              const u = parseUnitTile(tile);
+              const u = parseUnitTile(tile, captureReplaces);
               if (!u) continue;
               const k = u.apiName.toLowerCase();
               const prev = byApi.get(k);
-              if (!prev || u.items.length > prev.items.length || u.stars > prev.stars) {
+              if (
+                !prev ||
+                u.items.length > prev.items.length ||
+                u.stars > prev.stars ||
+                (u.replaces?.length || 0) > (prev.replaces?.length || 0)
+              ) {
                 byApi.set(k, u);
               }
             }
@@ -680,7 +708,10 @@ async function scrapeTFTAcademy(browser) {
 
           const topUnits = topCandidates[0] ? extractUnitsFromCard(topCandidates[0]) : [];
           const earlyUnits = extractUnitsFromCard(earlyCard);
-          const flexUnits = extractUnitsFromCard(flexCard);
+          const flexUnits = extractUnitsFromCard(flexCard, true);
+          const flexImgs = flexCard ? Array.from(flexCard.querySelectorAll('img')).filter((im) => isVis(im)) : [];
+          const flexImgCount = flexImgs.length;
+          const flexDbg = flexImgs.map((im) => `${stemFromSrc(im.src)}:${Math.round(im.getBoundingClientRect().width)}`).join(',');
           const altBuilds = extractUnitsFromCard(altCard);
 
           // Item Priority
@@ -694,7 +725,7 @@ async function scrapeTFTAcademy(browser) {
             for (const x of imgs) itemPriority.push({ apiName: x.info.apiName, icon: x.info.src });
           }
 
-          // Augments（仅取可见卡片，去重后正好 8 个）
+          // Augments（仅取可见卡片，去重）
           const augments = [];
           let augmentPriorityEn = [];
           if (augCard) {
@@ -725,7 +756,6 @@ async function scrapeTFTAcademy(browser) {
             if (boardEl) {
               const rowStats = [];
               Array.from(boardEl.children).forEach((rowEl, rIdx) => {
-                // 剔除空占位 div（probe 显示每行有且仅有 1 个 0 子节点的占位 div）
                 const hexCells = Array.from(rowEl.children).filter(
                   (cell) => cell.children.length > 0 && cell.getBoundingClientRect().width > 0
                 );
@@ -764,6 +794,8 @@ async function scrapeTFTAcademy(browser) {
             earlyUnits,
             itemPriority,
             flexUnits,
+            flexImgCount,
+            flexDbg,
             altBuilds,
             augments,
             augmentPriorityEn,
@@ -820,6 +852,21 @@ async function scrapeTFTAcademy(browser) {
               const iMeta = itemByApi[it.apiName.toLowerCase()] || itemByNorm[normKey(it.apiName)];
               itemsZh.push({ name: await zhItem(it.apiName, iMeta?.name || ''), icon: it.icon || '' });
             }
+            const replacesZh = [];
+            for (const rep of u.replaces || []) {
+              const rMeta =
+                champByApi[rep.apiName.toLowerCase()] ||
+                champByApi[(rep.stem || '').toLowerCase()] ||
+                champByNorm[normKey(rep.stem || rep.apiName)] ||
+                champByNorm[normKey(rep.apiName)];
+              const rtu = zhUnit(rep.stem || rep.apiName, rMeta?.name || '', rMeta?.cost || null);
+              replacesZh.push({
+                name: rtu.name,
+                en: rMeta?.name || rep.apiName,
+                cost: rtu.cost,
+                icon: rep.icon || '',
+              });
+            }
             out.push({
               name: tu.name,
               en: meta?.name || u.apiName,
@@ -827,6 +874,7 @@ async function scrapeTFTAcademy(browser) {
               stars: u.stars || 2,
               icon: u.icon || '',
               items: itemsZh,
+              ...(replacesZh.length ? { replaces: replacesZh } : {}),
             });
           }
           return out;
@@ -930,8 +978,11 @@ async function scrapeTFTAcademy(browser) {
         };
 
         console.log(
-          `     [已采] ${parsed.englishName} | 弈子:${units.length} | 站位:${positioning.length}(${raw.boardDebug}) | 海克斯:${augmentList.length} | Flex:${flexUnits.map((u) => u.name).join(',') || '无'} | 备选:${altBuilds.length} | 代码:${teamCode ? '有' : '无'}`
+          `     [已采] ${parsed.englishName} | 弈子:${units.length} | 站位:${positioning.length}(${raw.boardDebug}) | 海克斯:${augmentList.length} | Flex:${flexUnits.map((u) => (u.replaces?.length ? `${u.name}(替${u.replaces.map((r) => r.name).join('/')})` : u.name)).join(',') || '无'} | 备选:${altBuilds.length} | 代码:${teamCode ? '有' : '无'}`
         );
+        if (flexUnits.some((u) => !u.replaces?.length) && raw.flexImgCount > flexUnits.length) {
+          console.log(`     [Flex排查] ${raw.flexDbg}`);
+        }
         break;
       } catch (err) {
         console.warn(`  [WARN] 抓取 ${fullUrl} 第 ${attempt} 次失败: ${err.message}`);
@@ -968,12 +1019,12 @@ async function main() {
 
     const nowCn = formatBeijingTime();
     const output = {
-      source: 'tftacademy_direct_v3_1',
+      source: 'tftacademy_direct_v3_2',
       syncedAt: new Date().toISOString(),
       meta: {
         patch: patch || '19.2',
         updatedAt: nowCn,
-        appVersion: 'v3.1',
+        appVersion: 'v3.2',
         totalComps: comps.length,
       },
       comps,
