@@ -1,8 +1,12 @@
 /**
- * S19 冲分终端 v3.0 纯照搬引擎 (100% TFTAcademy)
- * 基于实测接口与真实 DOM：
- * - 官方全量字典：/api/assets/{champions,items,augments}?set=19
- * - 精准区块：成型阵容 / 4×7 站位网格 / 8海克斯(含阶位与图标) / Flex替换卡 / 备选出装 / 前期过渡 / 抢装顺序 / 阶段运营 / 云顶代码
+ * S19 冲分终端 v3.1 纯照搬引擎 (100% TFTAcademy，基于 probe.mjs 实测 DOM 修复)
+ * 本版修复：
+ * 1. 梯队 Y 坐标取每个梯队容器顶部（修复 S 丢失、A 变 S、B 变 A 的整体错位）
+ * 2. 全面过滤隐藏的移动端重复 DOM（解决 augCount=25 及 topUnits 串区）
+ * 3. 棋盘每行剔除 0 子节点占位 div 后精确读取 4×7 格位
+ * 4. 英雄头像门槛提至 >=32px，过滤解锁角标小图
+ * 5. 定向点击右上角第 3 个复制按钮并双通道捕获云顶阵容码
+ * 6. 串行限速机翻 + 重试，补充常见海克斯译名，避免 429 回退英文
  */
 
 import fs from 'node:fs';
@@ -23,7 +27,6 @@ const BLOCKED_HOSTS = [
   'btloader', 'nitropay', 'playwire', 'id5-sync', '33across', 'crwdcntrl',
 ];
 
-// 补充 set19-zh-dict.mjs 中可能缺失的英雄中文名
 const EXTRA_UNITS_ZH = {
   aphelios: '厄斐琉斯',
   ezreal: '伊泽瑞尔',
@@ -76,7 +79,6 @@ const PRIORITY_ZH = {
   traits: '羁绊',
 };
 
-// 高频海克斯国服译名表（其余自动走中文翻译并保留英文原名对照）
 const AUGMENT_ZH = {
   portableforge: '便携锻炉',
   livingforge: '活体锻炉',
@@ -99,6 +101,9 @@ const AUGMENT_ZH = {
   biggrabbag: '大百宝袋',
   luckygloves: '幸运手套',
   luckyglovesplus: '幸运手套+',
+  bandofthieves: '窃贼帮派',
+  bandofthievesii: '窃贼帮派 II',
+  bandofthievesiiplus: '窃贼帮派 II+',
   thievesgang: '窃贼帮派',
   levelup: '升级咯！',
   lategamespecialist: '后期专家',
@@ -107,7 +112,6 @@ const AUGMENT_ZH = {
   richgetricherplus: '利滚利+',
   raininggold: '天降金币',
   raininggoldplus: '天降金币+',
-  spoilsofwar: '战利品订阅',
   spoilsofwar: '战利品订阅',
   ascension: '飞升',
   finalascension: '终极飞升',
@@ -161,28 +165,34 @@ const AUGMENT_ZH = {
 };
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const randDelay = (min = 450, max = 900) => sleep(min + Math.floor(Math.random() * (max - min)));
+const randDelay = (min = 400, max = 800) => sleep(min + Math.floor(Math.random() * (max - min)));
 
 const translateCache = new Map();
 async function translateEnToZh(text = '') {
   const clean = String(text || '').trim();
   if (!clean || /[\u4e00-\u9fa5]{3,}/.test(clean)) return clean;
   if (translateCache.has(clean)) return translateCache.get(clean);
-  try {
-    const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=zh-CN&dt=t&q=${encodeURIComponent(clean.slice(0, 550))}`;
-    const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), 5000);
-    const resp = await fetch(url, { signal: ctrl.signal });
-    clearTimeout(timer);
-    if (!resp.ok) return clean;
-    const data = await resp.json();
-    const out = Array.isArray(data?.[0]) ? data[0].map((seg) => seg?.[0] || '').join('') : '';
-    const res = out.trim() || clean;
-    translateCache.set(clean, res);
-    return res;
-  } catch (_) {
-    return clean;
+
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    try {
+      await sleep(attempt === 1 ? 120 : 500);
+      const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=zh-CN&dt=t&q=${encodeURIComponent(clean.slice(0, 550))}`;
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 5500);
+      const resp = await fetch(url, { signal: ctrl.signal });
+      clearTimeout(timer);
+      if (resp.status === 429 && attempt === 1) continue;
+      if (!resp.ok) return clean;
+      const data = await resp.json();
+      const out = Array.isArray(data?.[0]) ? data[0].map((seg) => seg?.[0] || '').join('') : '';
+      const res = out.trim() || clean;
+      translateCache.set(clean, res);
+      return res;
+    } catch (_) {
+      if (attempt === 2) return clean;
+    }
   }
+  return clean;
 }
 
 function zhUnit(rawName = '', enFallback = '', costHint = null) {
@@ -245,7 +255,7 @@ async function createFastContext(browser) {
     locale: 'en-US',
   });
 
-  // 劫持剪贴板写入，读取点击复制按钮生成的云顶代码
+  // 同时拦截 clipboard.writeText 与 execCommand('copy')，捕获动态生成的云顶代码
   await context.addInitScript(() => {
     window.__copiedTeamCode = '';
     const capture = (txt) => {
@@ -267,9 +277,21 @@ async function createFastContext(browser) {
         configurable: true,
       });
     } catch (_) {}
+    try {
+      const origExec = document.execCommand?.bind(document);
+      if (origExec) {
+        document.execCommand = function (cmd, ...args) {
+          if (String(cmd).toLowerCase() === 'copy') {
+            const ae = document.activeElement;
+            if (ae && typeof ae.value === 'string') capture(ae.value);
+            capture(window.getSelection?.()?.toString?.() || '');
+          }
+          return origExec(cmd, ...args);
+        };
+      }
+    } catch (_) {}
     document.addEventListener('copy', () => {
-      const sel = window.getSelection?.()?.toString?.() || '';
-      capture(sel);
+      capture(window.getSelection?.()?.toString?.() || '');
     });
   });
 
@@ -290,14 +312,13 @@ async function safeGoto(page, url, waitSelector = null, timeout = 45000) {
 }
 
 async function scrapeTFTAcademy(browser) {
-  console.log('[1/3] 打开 TFTAcademy 梯队页并拉取 Set 19 官方全量字典...');
+  console.log('[1/3] 打开 TFTAcademy 梯队页并拉取 Set 19 站内资源字典...');
   const context = await createFastContext(browser);
   const page = await context.newPage();
 
   await safeGoto(page, 'https://tftacademy.com/tierlist/comps', 'a[href*="/tierlist/comps/"]', 45000);
-  await sleep(1200);
+  await sleep(1500);
 
-  // 直接调用 TFTAcademy 官方静态资源接口（已在探针中验证 200 OK）
   const assets = await page.evaluate(async () => {
     const fetchArr = async (url) => {
       try {
@@ -335,40 +356,39 @@ async function scrapeTFTAcademy(browser) {
   });
 
   console.log(
-    `[官方字典] 英雄 ${assets.champions.length} 个 | 装备 ${assets.items.length} 个 | 海克斯 ${assets.augments.length} 个`
+    `[站内字典] 英雄 ${assets.champions.length} | 装备 ${assets.items.length} | 海克斯 ${assets.augments.length}`
   );
 
-  // 按页面垂直分带精确识别 S / A / X 梯队，彻底避免 X-A 子标与主梯队混淆
+  // 按每个梯队标题容器的顶部 Y 坐标划分（取每个字母的 min top，彻底消除错位）
   const listResult = await page.evaluate(() => {
+    const isVis = (el) => {
+      if (!el) return false;
+      const r = el.getBoundingClientRect();
+      if (r.width <= 0 || r.height <= 0) return false;
+      const cs = getComputedStyle(el);
+      return cs.display !== 'none' && cs.visibility !== 'hidden';
+    };
+
     const bodyText = document.body.innerText || '';
     const patch = bodyText.match(/Patch\s+([0-9]+\.[0-9]+[a-z]?)/i)?.[1] || '19.2';
 
-    // 找出 S / A / B / C / D / X 梯队大标题的垂直位置
-    const tierHeaders = [];
-    const headerRe = /^(S|A|B|C|D|X)\s+TIER$/i;
-    const allEls = Array.from(document.querySelectorAll('div, h1, h2, h3, h4, span, section'));
-    for (const el of allEls) {
-      if (el.closest('nav, header, footer')) continue;
+    const tierTopMap = new Map();
+    const headerRe = /^([SABCDX])(?:\s+\1)?\s+(?:TIER|SITUATIONAL)$/i;
+    for (const el of document.querySelectorAll('div, h1, h2, h3, h4, span, section, p')) {
+      if (!isVis(el) || el.closest('nav, header, footer')) continue;
       if (el.querySelector('a[href*="/tierlist/comps/"]')) continue;
       const t = (el.innerText || '').trim().replace(/\s+/g, ' ');
       const m = t.match(headerRe);
-      if (m) {
-        const r = el.getBoundingClientRect();
-        if (r.height > 10 && r.width > 10) {
-          tierHeaders.push({ tier: m[1].toUpperCase(), top: r.top + window.scrollY });
-        }
+      if (!m) continue;
+      const letter = m[1].toUpperCase();
+      const top = Math.round(el.getBoundingClientRect().top + window.scrollY);
+      if (!tierTopMap.has(letter) || top < tierTopMap.get(letter)) {
+        tierTopMap.set(letter, top);
       }
     }
-    // 按垂直位置排序并去重同梯队
-    tierHeaders.sort((a, b) => a.top - b.top);
-    const dedupHeaders = [];
-    const seenT = new Set();
-    for (const h of tierHeaders) {
-      if (!seenT.has(h.tier)) {
-        seenT.add(h.tier);
-        dedupHeaders.push(h);
-      }
-    }
+    const dedupHeaders = Array.from(tierTopMap.entries())
+      .map(([tier, top]) => ({ tier, top }))
+      .sort((a, b) => a.top - b.top);
 
     const getCardRoot = (a) => {
       let cur = a;
@@ -376,57 +396,66 @@ async function scrapeTFTAcademy(browser) {
         const p = cur.parentElement;
         if (p.tagName === 'BODY' || p.tagName === 'MAIN') break;
         if (p.querySelectorAll('a[href*="/tierlist/comps/"]').length !== 1) break;
-        if ((p.innerText || '').length > 500) break;
+        if ((p.innerText || '').length > 400) break;
         cur = p;
       }
       return cur;
     };
 
-    const detectXSubTier = (cardRoot) => {
+    const detectXSubTier = (cardRoot, a) => {
+      const checkText = (txt = '') => /^(?:A[+-]?|A\s*TIER|TIER\s*A|X\s*[-–\/:]\s*A)$/i.test(txt.trim());
       const lines = (cardRoot.innerText || '').split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
       for (const ln of lines) {
-        if (/^(?:A[+-]?|A\s*TIER|TIER\s*A|X\s*[-–\/:]\s*A)$/i.test(ln)) {
-          return { isA: true, reason: `line:${ln}` };
-        }
+        if (checkText(ln)) return { isA: true, reason: `line:${ln}` };
       }
-      const els = [cardRoot, ...Array.from(cardRoot.querySelectorAll('*'))];
-      for (const el of els) {
+      for (const el of [cardRoot, ...cardRoot.querySelectorAll('*')]) {
         for (const attr of ['alt', 'title', 'aria-label', 'data-tier', 'data-subtier', 'data-grade']) {
           const val = (el.getAttribute?.(attr) || '').trim();
-          if (val && /^(?:A[+-]?|A\s*TIER|TIER\s*A|X\s*[-–\/:]\s*A)$/i.test(val)) {
-            return { isA: true, reason: `${attr}:${val}` };
-          }
+          if (val && checkText(val)) return { isA: true, reason: `${attr}:${val}` };
         }
         const cls = typeof el.className === 'string' ? el.className : '';
         if (/(?:^|[\s_-])(?:tier[-_]?a|bg-tier-a|text-tier-a)(?:$|[\s_-])/i.test(cls)) {
           return { isA: true, reason: `class:${cls.slice(0, 40)}` };
         }
       }
-      return { isA: false, reason: `lines:${lines.slice(0, 3).join('|')}` };
+      for (const sib of [cardRoot.previousElementSibling, a.previousElementSibling]) {
+        if (!sib || sib.querySelector?.('a[href*="/tierlist/comps/"]')) continue;
+        const st = (sib.innerText || '').trim();
+        if (st && st.length <= 12 && checkText(st)) return { isA: true, reason: `sib:${st}` };
+      }
+      return { isA: false, reason: `lines:${lines.slice(0, 3).join('|') || '(empty)'}` };
     };
 
-    const anchors = Array.from(document.querySelectorAll('a[href*="/tierlist/comps/"]'));
     const seen = new Set();
     const collected = [];
+    const tierCounts = {};
     const xDebug = [];
 
-    for (const a of anchors) {
+    for (const a of document.querySelectorAll('a[href*="/tierlist/comps/"]')) {
+      if (!isVis(a)) continue;
       const href = a.getAttribute('href') || '';
       if (!href || /\/tierlist\/comps\/?$/.test(href) || seen.has(href)) continue;
 
-      const ay = a.getBoundingClientRect().top + window.scrollY;
+      const ay = Math.round(a.getBoundingClientRect().top + window.scrollY);
       let tier = '';
       for (const h of dedupHeaders) {
-        if (h.top <= ay + 45) tier = h.tier;
+        if (h.top <= ay + 25) tier = h.tier;
       }
+      if (!tier) continue;
+      tierCounts[tier] = (tierCounts[tier] || 0) + 1;
 
       if (tier === 'S' || tier === 'A') {
         seen.add(href);
         collected.push({ href, tier, subTier: tier });
       } else if (tier === 'X') {
         const cardRoot = getCardRoot(a);
-        const sub = detectXSubTier(cardRoot);
-        xDebug.push({ href, kept: sub.isA, reason: sub.reason });
+        const sub = detectXSubTier(cardRoot, a);
+        const attrs = [...cardRoot.querySelectorAll('[alt],[title],[aria-label]')]
+          .map((e) => e.getAttribute('alt') || e.getAttribute('title') || e.getAttribute('aria-label'))
+          .filter(Boolean)
+          .slice(0, 4)
+          .join(',');
+        xDebug.push({ href, kept: sub.isA, reason: sub.reason, attrs });
         if (sub.isA) {
           seen.add(href);
           collected.push({ href, tier: 'X', subTier: 'A' });
@@ -434,20 +463,22 @@ async function scrapeTFTAcademy(browser) {
       }
     }
 
-    return { patch, headers: dedupHeaders, collected, xDebug };
+    return { patch, headers: dedupHeaders, tierCounts, collected, xDebug };
   });
 
   console.log(
-    `[TFTAcademy 梯队] 版本 ${listResult.patch} | 识别到分带: ${listResult.headers.map((h) => h.tier).join(',')} | 共收录 S/A/X-A: ${listResult.collected.length} 套`
+    `[TFTAcademy 梯队] 版本 ${listResult.patch} | 锚点: ${listResult.headers.map((h) => `${h.tier}@${h.top}`).join(', ')}`
+  );
+  console.log(
+    `[全量分布] ${Object.entries(listResult.tierCounts).map(([k, v]) => `${k}:${v}`).join(' ')} | 拟抓取 S/A/X-A 共 ${listResult.collected.length} 套`
   );
   if (listResult.xDebug.length > 0) {
-    console.log(`[X区检测] 共 ${listResult.xDebug.length} 张 X 级卡片：`);
+    console.log(`[X区检测] 发现 ${listResult.xDebug.length} 张 X 级卡片：`);
     for (const xd of listResult.xDebug) {
-      console.log(`  - ${xd.kept ? '保留(X-A)' : '跳过'} ${xd.href} (${xd.reason})`);
+      console.log(`  - ${xd.kept ? '保留(X-A)' : '跳过'} ${xd.href} (${xd.reason})${xd.attrs ? ` [${xd.attrs}]` : ''}`);
     }
   }
 
-  // 构建查询索引
   const champByApi = {};
   const champByNorm = {};
   for (const c of assets.champions) {
@@ -470,7 +501,7 @@ async function scrapeTFTAcademy(browser) {
     if (k) augByNorm[k] = ag;
   }
 
-  console.log('[2/3] 开始逐套提取详情页结构化数据...');
+  console.log('[2/3] 开始逐套提取详情页（仅采集可见桌面端节点）...');
   const comps = [];
 
   for (let idx = 0; idx < listResult.collected.length; idx++) {
@@ -483,19 +514,18 @@ async function scrapeTFTAcademy(browser) {
       try {
         await safeGoto(page, fullUrl, '.bg-surface', attempt === 1 ? 35000 : 45000);
 
-        // 在页面内直接基于真实 DOM 精确提取所有模块
         const raw = await page.evaluate(({ champApiList, itemApiList, augApiList }) => {
           const champApiSet = new Set(champApiList);
           const itemApiSet = new Set(itemApiList);
           const augApiSet = new Set(augApiList);
 
-          const norm = (s = '') =>
-            String(s)
-              .replace(/^(?:(?:TFT\d*|DA|Item|Artifact|Augment|Set\d*)[_\s-]+)+/gi, '')
-              .replace(/^DA(?=[A-Z])/g, '')
-              .replace(/\d+$/g, '')
-              .toLowerCase()
-              .replace(/[^a-z]/g, '');
+          const isVis = (el) => {
+            if (!el) return false;
+            const r = el.getBoundingClientRect();
+            if (r.width <= 0 || r.height <= 0) return false;
+            const cs = getComputedStyle(el);
+            return cs.display !== 'none' && cs.visibility !== 'hidden';
+          };
 
           const stemFromSrc = (src = '') => {
             const m = String(src).match(/\/([^/?#]+?)\.(?:webp|png|jpg|jpeg|avif|svg)(?:\?|$)/i);
@@ -522,7 +552,6 @@ async function scrapeTFTAcademy(browser) {
             return null;
           };
 
-          // 从 JSON-LD 读取官方标题与简介（探针已确认存在）
           let ldHeadline = '';
           let ldDesc = '';
           for (const sc of document.querySelectorAll('script[type="application/ld+json"]')) {
@@ -534,93 +563,93 @@ async function scrapeTFTAcademy(browser) {
             } catch (_) {}
           }
 
-          // 精准查找每个 .bg-surface 功能卡片
+          // 仅匹配可见的 .bg-surface 功能卡片，避开移动端隐藏副本
           const findCard = (title) => {
             const target = title.toLowerCase();
-            const titles = Array.from(document.querySelectorAll('div, h2, h3, h4, span, p')).filter(
-              (el) =>
-                !el.closest('nav, header, footer') &&
-                el.children.length <= 2 &&
-                (el.innerText || '').trim().toLowerCase() === target
-            );
-            for (const el of titles) {
+            for (const el of document.querySelectorAll('div, h2, h3, h4, span, p')) {
+              if (!isVis(el) || el.closest('nav, header, footer')) continue;
+              if (el.children.length > 2) continue;
+              if ((el.innerText || '').trim().toLowerCase() !== target) continue;
               const card = el.closest('.bg-surface');
-              if (card) return card;
+              if (card && isVis(card)) return card;
             }
-            return titles[0]?.parentElement || null;
+            return null;
           };
 
-          // 给定单个英雄格子 DOM，提取英雄 + 装备 + 是否三星
+          // 解析单个英雄格：按面积选最大头像，忽略解锁小角标
           const parseUnitTile = (tileEl) => {
             if (!tileEl) return null;
-            const imgs = Array.from(tileEl.querySelectorAll('img'));
-            let champ = null;
+            let bestChamp = null;
+            let bestArea = 0;
             const items = [];
-            const seenItems = new Set();
 
-            for (const img of imgs) {
+            for (const img of tileEl.querySelectorAll('img')) {
+              const r = img.getBoundingClientRect();
+              if (r.width <= 0 || r.height <= 0) continue;
               const info = classifyImg(img);
               if (!info) continue;
-              if (info.kind === 'champion' && !champ) {
-                champ = { apiName: info.apiName, icon: info.src };
-              } else if (info.kind === 'item') {
-                // 允许重复装备（如双正义、双石像鬼）
-                if (items.length < 3) items.push({ apiName: info.apiName, icon: info.src });
+              if (info.kind === 'champion' && r.width >= 30 && r.height >= 30) {
+                const area = r.width * r.height;
+                if (area > bestArea) {
+                  bestArea = area;
+                  bestChamp = { apiName: info.apiName, icon: info.src, rect: r };
+                }
+              } else if (info.kind === 'item' && items.length < 3) {
+                items.push({ apiName: info.apiName, icon: info.src });
               }
             }
-            if (!champ) return null;
+            if (!bestChamp) return null;
 
-            // 检测头顶三星标（探针确认：三星容器位于英雄顶部的 z-1 区域，含 3 个小星 svg/icon）
             let stars = 2;
             const txt = tileEl.innerText || '';
             if (/★{3}|3\*/.test(txt)) {
               stars = 3;
+            } else if (tileEl.querySelectorAll('img[src*="star" i], img[alt*="star" i], [class*="three-star" i]').length >= 1) {
+              stars = 3;
             } else {
-              const starImgs = tileEl.querySelectorAll('img[src*="star" i], img[alt*="star" i], [class*="three-star" i]');
-              if (starImgs.length >= 1) {
-                stars = 3;
-              } else {
-                const svgs = Array.from(tileEl.querySelectorAll('svg')).filter((s) => {
-                  const r = s.getBoundingClientRect();
-                  return r.width >= 4 && r.width <= 16 && r.height >= 4 && r.height <= 16;
-                });
-                if (svgs.length >= 3) stars = 3;
-              }
+              const topSvgs = Array.from(tileEl.querySelectorAll('svg')).filter((s) => {
+                const sr = s.getBoundingClientRect();
+                return sr.width >= 4 && sr.width <= 18 && sr.height >= 4 && sr.height <= 18 && sr.top <= bestChamp.rect.top + 16;
+              });
+              if (topSvgs.length >= 3) stars = 3;
             }
 
-            return { ...champ, stars, items };
+            return { apiName: bestChamp.apiName, icon: bestChamp.icon, stars, items };
           };
 
-          // 从某个功能卡片里提取全部英雄（自动定位每个英雄的独立外框，不依赖坐标距离）
+          // 提取卡片内所有英雄格并按 apiName 去重
           const extractUnitsFromCard = (card) => {
             if (!card) return [];
             const champImgs = Array.from(card.querySelectorAll('img')).filter((img) => {
-              const c = classifyImg(img);
               const r = img.getBoundingClientRect();
-              return c?.kind === 'champion' && r.width >= 24 && r.width <= 110;
+              return r.width >= 32 && r.height >= 32 && classifyImg(img)?.kind === 'champion';
             });
 
-            const tiles = [];
             const seenTile = new Set();
+            const byApi = new Map();
             for (const img of champImgs) {
-              // 向上找只包含 1 张英雄图的最高格子容器（同时包住底部装备栏和顶部三星标）
               let tile = img.parentElement;
               for (let d = 0; d < 5 && tile && tile !== card; d++) {
                 const parent = tile.parentElement;
                 if (!parent || parent === card) break;
-                const pChamps = Array.from(parent.querySelectorAll('img')).filter(
-                  (im) => classifyImg(im)?.kind === 'champion'
-                ).length;
+                const pChamps = Array.from(parent.querySelectorAll('img')).filter((im) => {
+                  const pr = im.getBoundingClientRect();
+                  return pr.width >= 32 && pr.height >= 32 && classifyImg(im)?.kind === 'champion';
+                }).length;
                 if (pChamps !== 1) break;
                 tile = parent;
               }
-              if (tile && !seenTile.has(tile)) {
-                seenTile.add(tile);
-                const parsed = parseUnitTile(tile);
-                if (parsed) tiles.push(parsed);
+              if (!tile || seenTile.has(tile)) continue;
+              seenTile.add(tile);
+              const u = parseUnitTile(tile);
+              if (!u) continue;
+              const k = u.apiName.toLowerCase();
+              const prev = byApi.get(k);
+              if (!prev || u.items.length > prev.items.length || u.stars > prev.stars) {
+                byApi.set(k, u);
               }
             }
-            return tiles;
+            return Array.from(byApi.values());
           };
 
           const earlyCard = findCard('Early Units');
@@ -638,38 +667,40 @@ async function scrapeTFTAcademy(browser) {
             [earlyCard, itemPrioCard, flexCard, altCard, augCard, posCard, tipsCard, s2Card, s3Card, s4Card].filter(Boolean)
           );
 
-          // 1) 顶部成型阵容卡片（排除已命名的子卡片，找含英雄数最多的 .bg-surface）
-          const allSurface = Array.from(document.querySelectorAll('.bg-surface')).filter((c) => !namedCards.has(c));
-          let topUnits = [];
-          for (const c of allSurface) {
-            const u = extractUnitsFromCard(c);
-            if (u.length > topUnits.length) topUnits = u;
-          }
+          // 顶部成型阵容卡：可见、非嵌套、非命名子卡、无任何子区块标题，按 Y 最靠上选取
+          const sectionRe = /\b(early units|item priority|flex units|alt builds|augments|positioning example|general tips|stage [234])\b/i;
+          const topCandidates = Array.from(document.querySelectorAll('.bg-surface'))
+            .filter((c) => {
+              if (!isVis(c) || namedCards.has(c)) return false;
+              if (c.parentElement?.closest('.bg-surface')) return false;
+              if (sectionRe.test(c.innerText || '')) return false;
+              return c.querySelectorAll('img[src*="/champions/"]').length >= 4;
+            })
+            .sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top);
 
-          // 2) Early Units / Flex Units / Alt Builds
+          const topUnits = topCandidates[0] ? extractUnitsFromCard(topCandidates[0]) : [];
           const earlyUnits = extractUnitsFromCard(earlyCard);
           const flexUnits = extractUnitsFromCard(flexCard);
           const altBuilds = extractUnitsFromCard(altCard);
 
-          // 3) Item Priority 抢装顺序
+          // Item Priority
           const itemPriority = [];
           if (itemPrioCard) {
             const imgs = Array.from(itemPrioCard.querySelectorAll('img'))
+              .filter((img) => isVis(img))
               .map((img) => ({ info: classifyImg(img), x: img.getBoundingClientRect().x }))
               .filter((x) => x.info?.kind === 'item')
               .sort((a, b) => a.x - b.x);
-            for (const x of imgs) {
-              itemPriority.push({ apiName: x.info.apiName, icon: x.info.src });
-            }
+            for (const x of imgs) itemPriority.push({ apiName: x.info.apiName, icon: x.info.src });
           }
 
-          // 4) Augments（直接读取 img[alt] = apiName + src + 优先级文字，零悬停！）
+          // Augments（仅取可见卡片，去重后正好 8 个）
           const augments = [];
           let augmentPriorityEn = [];
           if (augCard) {
-            const aImgs = Array.from(augCard.querySelectorAll('img'));
             const seenAug = new Set();
-            for (const img of aImgs) {
+            for (const img of augCard.querySelectorAll('img')) {
+              if (!isVis(img)) continue;
               const info = classifyImg(img);
               if (info?.kind === 'augment' && !seenAug.has(info.apiName)) {
                 seenAug.add(info.apiName);
@@ -680,26 +711,38 @@ async function scrapeTFTAcademy(browser) {
             augmentPriorityEn = [...new Set(prioMatches.map((s) => s.toLowerCase()))];
           }
 
-          // 5) Positioning Example（精准读取 4 行 × 7 列 DOM 网格）
+          // Positioning Example（实测：4行×8子节点，过滤掉 0 子节点的错位占位 div 即得精确 7 列）
           const positioning = [];
+          let boardDebug = 'no-posCard';
           if (posCard) {
             const boardEl = Array.from(posCard.querySelectorAll('div')).find((d) => {
+              if (!isVis(d)) return false;
               const rows = Array.from(d.children);
-              return rows.length === 4 && rows.every((row) => row.children.length === 7);
+              if (rows.length !== 4) return false;
+              return rows.every((r) => r.children.length >= 7 && r.children.length <= 9) &&
+                d.querySelectorAll('.hexagon').length >= 20;
             });
             if (boardEl) {
+              const rowStats = [];
               Array.from(boardEl.children).forEach((rowEl, rIdx) => {
-                Array.from(rowEl.children).forEach((cellEl, cIdx) => {
+                // 剔除空占位 div（probe 显示每行有且仅有 1 个 0 子节点的占位 div）
+                const hexCells = Array.from(rowEl.children).filter(
+                  (cell) => cell.children.length > 0 && cell.getBoundingClientRect().width > 0
+                );
+                rowStats.push(hexCells.length);
+                hexCells.forEach((cellEl, cIdx) => {
                   const unit = parseUnitTile(cellEl);
                   if (unit) {
                     positioning.push({ ...unit, row: rIdx + 1, col: cIdx + 1 });
                   }
                 });
               });
+              boardDebug = `cols:[${rowStats.join(',')}]`;
+            } else {
+              boardDebug = 'boardEl-not-found';
             }
           }
 
-          // 6) 文字说明与玩法/难度
           const cleanText = (card, title) => {
             if (!card) return '';
             return (card.innerText || '')
@@ -711,8 +754,6 @@ async function scrapeTFTAcademy(browser) {
           const bodyText = document.body.innerText || '';
           const styleMatch = bodyText.match(/(Fast\s*[89]|1-Cost Reroll|2-Cost Reroll|3-Cost Reroll|Slow Roll|Level\s*\d)/i);
           const diffMatch = bodyText.match(/\((EASY|MEDIUM|HARD)\)/i);
-
-          // 检查页面 HTML 内是否已明文包含云顶阵容码
           const inlineCode = (document.documentElement.innerHTML || '').match(/02[0-9A-Fa-f]{16,}TFTSet\d+/)?.[0] || '';
 
           return {
@@ -727,6 +768,7 @@ async function scrapeTFTAcademy(browser) {
             augments,
             augmentPriorityEn,
             positioning,
+            boardDebug,
             tipsEn: cleanText(tipsCard, 'General Tips') || ldDesc,
             stage2En: cleanText(s2Card, 'Stage 2'),
             stage3En: cleanText(s3Card, 'Stage 3'),
@@ -739,33 +781,35 @@ async function scrapeTFTAcademy(browser) {
           augApiList: Object.keys(augByApi),
         });
 
-        // 7) 尝试点击顶部工具栏的复制按钮捕获云顶代码（放在所有 DOM 读取完成后执行，绝对安全）
+        // 定向点击右上角复制云顶阵容码按钮（排除 fa-link / fa-up-right-from-square / Close Button / <a>内按钮）
         let teamCode = raw.inlineCode || '';
         if (!teamCode) {
           await page.evaluate(() => { window.__copiedTeamCode = ''; });
-          // 找到顶部右侧工具栏里带复制图标的按钮（避开导航与最后一个关闭 X 按钮）
-          const copyBtnCount = await page.evaluate(() => {
-            const btns = Array.from(document.querySelectorAll('main button, [class*="bg-surface"] button')).filter((b) => {
-              if (b.closest('nav, header, footer')) return false;
+          const btnMeta = await page.evaluate(() => {
+            const cands = Array.from(document.querySelectorAll('button')).filter((b) => {
+              if (b.closest('nav, header, footer, a')) return false;
               const r = b.getBoundingClientRect();
-              const label = `${b.getAttribute('aria-label') || ''} ${b.getAttribute('title') || ''} ${b.innerText || ''}`.toLowerCase();
-              if (/close|sidebar|show names|toggle|set 19|list|grid/i.test(label)) return false;
-              return r.top >= 60 && r.top <= 260 && r.width >= 20 && r.width <= 64 && r.height >= 20 && r.height <= 44;
+              if (r.width < 16 || r.width > 64 || r.height < 16 || r.height > 64) return false;
+              if (r.top < 40 || r.top > 420 || r.left < 750) return false;
+              if (/fa-link|fa-up-right-from-square|close button/i.test(b.innerHTML || '')) return false;
+              return true;
             });
-            btns.forEach((b, i) => b.setAttribute('data-probe-copy-idx', String(i)));
-            return btns.length;
+            cands.forEach((b, i) => b.setAttribute('data-tft-copy-btn', String(i)));
+            return cands.map((b) => (b.textContent || b.innerHTML || '').replace(/\s+/g, ' ').trim().slice(0, 45));
           });
-          // 跳过最后一个按钮（截图里最后一个黄色按钮是关闭 X），依次点击测试
-          const maxTry = Math.max(0, Math.min(copyBtnCount - 1, 3));
-          for (let bi = maxTry - 1; bi >= 0; bi--) {
-            await page.locator(`[data-probe-copy-idx="${bi}"]`).click({ timeout: 1200 }).catch(() => {});
-            await sleep(180);
+
+          for (let bi = 0; bi < Math.min(btnMeta.length, 3); bi++) {
+            await page.locator(`[data-tft-copy-btn="${bi}"]`).click({ timeout: 1500 }).catch(() => {});
+            await sleep(250);
             teamCode = await page.evaluate(() => window.__copiedTeamCode || '');
             if (teamCode) break;
           }
+          if (!teamCode && idx === 0) {
+            console.log(`     [代码排查] 未捕获云顶码，尝试过的按钮: ${JSON.stringify(btnMeta)}`);
+          }
         }
 
-        // 8) 中文化所有数据
+        // 中文化（串行防限流）
         const translateUnitList = async (list = []) => {
           const out = [];
           for (const u of list) {
@@ -774,10 +818,7 @@ async function scrapeTFTAcademy(browser) {
             const itemsZh = [];
             for (const it of u.items || []) {
               const iMeta = itemByApi[it.apiName.toLowerCase()] || itemByNorm[normKey(it.apiName)];
-              itemsZh.push({
-                name: await zhItem(it.apiName, iMeta?.name || ''),
-                icon: it.icon || '',
-              });
+              itemsZh.push({ name: await zhItem(it.apiName, iMeta?.name || ''), icon: it.icon || '' });
             }
             out.push({
               name: tu.name,
@@ -804,10 +845,7 @@ async function scrapeTFTAcademy(browser) {
           const itemsZh = [];
           for (const it of p.items || []) {
             const iMeta = itemByApi[it.apiName.toLowerCase()] || itemByNorm[normKey(it.apiName)];
-            itemsZh.push({
-              name: await zhItem(it.apiName, iMeta?.name || ''),
-              icon: it.icon || '',
-            });
+            itemsZh.push({ name: await zhItem(it.apiName, iMeta?.name || ''), icon: it.icon || '' });
           }
           positioning.push({
             row: p.row,
@@ -823,10 +861,7 @@ async function scrapeTFTAcademy(browser) {
         const itemPriority = [];
         for (const ip of raw.itemPriority) {
           const iMeta = itemByApi[ip.apiName.toLowerCase()] || itemByNorm[normKey(ip.apiName)];
-          itemPriority.push({
-            name: await zhItem(ip.apiName, iMeta?.name || ''),
-            icon: ip.icon || '',
-          });
+          itemPriority.push({ name: await zhItem(ip.apiName, iMeta?.name || ''), icon: ip.icon || '' });
         }
 
         const augmentList = [];
@@ -845,12 +880,10 @@ async function scrapeTFTAcademy(browser) {
           ? raw.augmentPriorityEn.map((k) => PRIORITY_ZH[k] || k).join(' > ')
           : '装备 > 经济 > 战力';
 
-        const [tipsZh, s2Zh, s3Zh, s4Zh] = await Promise.all([
-          translateEnToZh(raw.tipsEn),
-          translateEnToZh(raw.stage2En),
-          translateEnToZh(raw.stage3En),
-          translateEnToZh(raw.stage4En),
-        ]);
+        const tipsZh = await translateEnToZh(raw.tipsEn);
+        const s2Zh = await translateEnToZh(raw.stage2En);
+        const s3Zh = await translateEnToZh(raw.stage3En);
+        const s4Zh = await translateEnToZh(raw.stage4En);
 
         const gameplan = [];
         if (s2Zh) gameplan.push({ stage: '2阶段', text: s2Zh });
@@ -867,7 +900,6 @@ async function scrapeTFTAcademy(browser) {
         const playstyle = styleZhMap[(raw.playstyleEn || '').toLowerCase()] || raw.playstyleEn || '运营';
         const difficulty = raw.difficultyEn === 'EASY' ? '简单' : raw.difficultyEn === 'HARD' ? '困难' : '中等';
 
-        // 自动按带装备的主C（或高费核心）生成清晰的中文标题，永不过时
         const carries = [...units]
           .sort((a, b) => (b.items.length - a.items.length) || (b.stars - a.stars) || (b.cost - a.cost))
           .slice(0, 2)
@@ -898,7 +930,7 @@ async function scrapeTFTAcademy(browser) {
         };
 
         console.log(
-          `     [已采] ${parsed.name} | 弈子:${units.length} | 站位:${positioning.length} | 海克斯:${augmentList.length} | Flex:${flexUnits.map((u) => u.name).join(',') || '无'} | 备选:${altBuilds.length} | 代码:${teamCode ? '有' : '无'}`
+          `     [已采] ${parsed.englishName} | 弈子:${units.length} | 站位:${positioning.length}(${raw.boardDebug}) | 海克斯:${augmentList.length} | Flex:${flexUnits.map((u) => u.name).join(',') || '无'} | 备选:${altBuilds.length} | 代码:${teamCode ? '有' : '无'}`
         );
         break;
       } catch (err) {
@@ -908,7 +940,7 @@ async function scrapeTFTAcademy(browser) {
     }
 
     if (parsed) comps.push(parsed);
-    await randDelay(400, 800);
+    await randDelay(350, 700);
   }
 
   await context.close();
@@ -936,12 +968,12 @@ async function main() {
 
     const nowCn = formatBeijingTime();
     const output = {
-      source: 'tftacademy_direct_v3',
+      source: 'tftacademy_direct_v3_1',
       syncedAt: new Date().toISOString(),
       meta: {
         patch: patch || '19.2',
         updatedAt: nowCn,
-        appVersion: 'v3.0',
+        appVersion: 'v3.1',
         totalComps: comps.length,
       },
       comps,
