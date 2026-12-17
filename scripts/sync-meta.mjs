@@ -1,12 +1,10 @@
 /**
- * S19 冲分终端 v3.2 纯照搬引擎 (100% TFTAcademy)
- * 基于 probe.mjs 实测 DOM：
- * 1. 梯队 Y 坐标取每个梯队容器顶部（修复 S 丢失、A 变 S、B 变 A）
- * 2. 全面过滤隐藏的移动端重复 DOM
- * 3. 棋盘每行剔除 0 子节点占位 div 后精确读取 4×7 格位
- * 4. Flex Units 额外提取左上角“替换谁”的小头像并解析中文名与费用
- * 5. 定向点击右上角第 3 个复制按钮并双通道捕获云顶阵容码
- * 6. 串行限速机翻 + 重试，补充常见海克斯译名
+ * S19 冲分终端 v3.3 纯照搬引擎 (100% TFTAcademy + 羁绊/三纹章数据)
+ * 新增：
+ * - 同步拉取 /api/assets/traits?set=19 及英雄羁绊归属，识别纹章与阶位节点
+ * - 为每套阵容计算基础羁绊人数 (traitCounts) 与 Flex 补位羁绊 (flexTraitUnits)
+ * 保留 v3.2 全部能力：
+ * - 梯队顶部 Y 锚点、隐藏移动端 DOM 过滤、4×7 格位、Flex 左上角替换卡、海克斯、云顶代码、串行限速机翻
  */
 
 import fs from 'node:fs';
@@ -77,6 +75,46 @@ const PRIORITY_ZH = {
   emblems: '转职',
   emblem: '转职',
   traits: '羁绊',
+};
+
+// 高频羁绊参考译名（未命中走机翻，前端同时保留英文原名方便对照）
+const TRAIT_ZH = {
+  jazz: '爵士乐',
+  pentakill: '五杀摇滚',
+  heartsteel: '心之钢',
+  kda: 'K/DA',
+  truedamage: '真实伤害',
+  ionicspark: '离子火花',
+  disco: '迪斯科',
+  emo: '情绪摇滚',
+  punk: '朋克',
+  country: '乡村乐',
+  hyperpop: '超流行',
+  '8bit': '8比特',
+  illbeats: '音浪刺客',
+  edm: '电子舞曲',
+  bodyguard: '保镖',
+  bruiser: '格斗家',
+  brawler: '斗士',
+  juggernaut: '主宰',
+  guardian: '护卫',
+  sentinel: '秘术卫士',
+  vanguard: '重装战士',
+  bastion: '堡垒卫士',
+  swiftstriker: '迅捷射手',
+  sharpshooter: '强袭射手',
+  rapidfire: '疾射枪手',
+  bigshot: '大腕射手',
+  executioner: '裁决使',
+  slayer: '裁决使',
+  sorcerer: '法师',
+  spellweaver: '法师',
+  dazzler: '耀光使',
+  mosher: '舞者',
+  edgelord: '刀锋领主',
+  crowddiver: '音浪刺客',
+  superfan: '超级粉丝',
+  prodigy: '天才',
 };
 
 const AUGMENT_ZH = {
@@ -167,6 +205,46 @@ const AUGMENT_ZH = {
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const randDelay = (min = 400, max = 800) => sleep(min + Math.floor(Math.random() * (max - min)));
 
+// 羁绊规范键（保留 8-bit 等名称中的数字）
+function normTraitKey(raw = '') {
+  return String(raw || '')
+    .replace(/^(?:(?:TFT\d*|DA|Item|Trait|Set\d*)[_\s-]+)+/gi, '')
+    .replace(/^DA(?=[A-Z])/g, '')
+    .replace(/(?:19|18|17)$/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, '');
+}
+
+// 兼容多种数据结构提取羁绊激活人数节点
+function parseTraitBreakpoints(t = {}) {
+  const nums = new Set();
+  const pushNum = (v) => {
+    const n = Number(v);
+    if (Number.isInteger(n) && n >= 1 && n <= 12) nums.add(n);
+  };
+  for (const field of ['effects', 'tiers', 'breakpoints', 'levels', 'styles']) {
+    const arr = t[field];
+    if (!Array.isArray(arr)) continue;
+    for (const el of arr) {
+      if (typeof el === 'number' || (typeof el === 'string' && /^\d+$/.test(el.trim()))) {
+        pushNum(el);
+      } else if (el && typeof el === 'object') {
+        pushNum(el.minUnits ?? el.min ?? el.units ?? el.count ?? el.threshold ?? el.amount);
+      }
+    }
+  }
+  if (nums.size === 0) {
+    const desc = String(t.description || t.desc || '');
+    for (const m of desc.matchAll(/\((\d{1,2})\)/g)) pushNum(m[1]);
+    if (nums.size === 0) {
+      for (const m of desc.matchAll(/\b(\d{1,2})\s*\/\s*(\d{1,2})(?:\s*\/\s*(\d{1,2}))?(?:\s*\/\s*(\d{1,2}))?\b/g)) {
+        [m[1], m[2], m[3], m[4]].filter(Boolean).forEach(pushNum);
+      }
+    }
+  }
+  return Array.from(nums).sort((a, b) => a - b);
+}
+
 const translateCache = new Map();
 async function translateEnToZh(text = '') {
   const clean = String(text || '').trim();
@@ -214,6 +292,18 @@ async function zhItem(rawName = '', enFallback = '') {
     .trim();
   if (!cleanEn) return '未知装备';
   return await translateEnToZh(cleanEn);
+}
+
+async function zhTrait(enName = '', rawApiName = '') {
+  const cleanEn = String(enName || rawApiName || '')
+    .replace(/^(?:(?:TFT\d*|DA|Trait|Set\d*)[_\s-]+)+/gi, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (!cleanEn) return { zh: '', en: '' };
+  const k = normTraitKey(cleanEn);
+  if (TRAIT_ZH[k]) return { zh: TRAIT_ZH[k], en: cleanEn };
+  const zh = await translateEnToZh(cleanEn);
+  return { zh, en: cleanEn };
 }
 
 async function zhAugment(enName = '', rawApiName = '') {
@@ -332,32 +422,123 @@ async function scrapeTFTAcademy(browser) {
       } catch (_) {}
       return [];
     };
-    const [champions, items, augments] = await Promise.all([
+    const [champions, items, augments, traits] = await Promise.all([
       fetchArr('/api/assets/champions?set=19'),
       fetchArr('/api/assets/items?set=19'),
       fetchArr('/api/assets/augments?set=19'),
+      fetchArr('/api/assets/traits?set=19'),
     ]);
     return {
       champions: champions.map((c) => ({
         apiName: c.apiName || c.id || '',
         name: c.name || '',
         cost: Number(c.cost) || 3,
+        traits: Array.isArray(c.traits)
+          ? c.traits.map((t) => (typeof t === 'string' ? t : t?.apiName || t?.name || '')).filter(Boolean)
+          : [],
       })),
       items: items.map((it) => ({
         apiName: it.apiName || it.id || '',
         name: it.name || '',
+        associatedTraits: Array.isArray(it.associatedTraits)
+          ? it.associatedTraits.map((x) => (typeof x === 'string' ? x : x?.apiName || x?.name || '')).filter(Boolean)
+          : [],
       })),
       augments: augments.map((ag) => ({
         apiName: ag.apiName || ag.id || '',
         name: ag.name || '',
         tier: Number(ag.tier) || 2,
       })),
+      traits: traits.map((t) => ({
+        apiName: t.apiName || t.id || '',
+        name: t.name || '',
+        effects: Array.isArray(t.effects) ? t.effects : [],
+        tiers: Array.isArray(t.tiers) ? t.tiers : [],
+        breakpoints: Array.isArray(t.breakpoints) ? t.breakpoints : [],
+        levels: Array.isArray(t.levels) ? t.levels : [],
+        description: String(t.description || t.desc || ''),
+      })),
     };
   });
 
+  // 构建羁绊索引、识别激活节点并从装备列表标记纹章
+  const traitByApi = {};
+  const traitByNorm = {};
+  const rawTraitObjs = [];
+  for (const t of assets.traits) {
+    const key = normTraitKey(t.name || t.apiName);
+    if (!key) continue;
+    if (traitByNorm[key]) continue;
+    const breakpoints = parseTraitBreakpoints(t);
+    const obj = {
+      key,
+      apiName: t.apiName || '',
+      en: t.name || t.apiName || key,
+      zh: '',
+      breakpoints,
+      hasEmblem: false,
+    };
+    rawTraitObjs.push(obj);
+    traitByNorm[key] = obj;
+    if (t.apiName) {
+      traitByApi[t.apiName.toLowerCase()] = obj;
+      const ak = normTraitKey(t.apiName);
+      if (ak && !traitByNorm[ak]) traitByNorm[ak] = obj;
+    }
+    if (t.name) {
+      traitByApi[t.name.toLowerCase()] = obj;
+    }
+  }
+
+  for (const it of assets.items) {
+    const isEmblemName = /\bemblem\b/i.test(it.name || '') || /emblem/i.test(it.apiName || '');
+    if (!isEmblemName) continue;
+    let matched = false;
+    for (const rt of it.associatedTraits || []) {
+      const hit = traitByApi[rt.toLowerCase()] || traitByNorm[normTraitKey(rt)];
+      if (hit) {
+        hit.hasEmblem = true;
+        matched = true;
+      }
+    }
+    if (!matched) {
+      const clean = String(it.name || it.apiName || '')
+        .replace(/emblem\s*item$/i, '')
+        .replace(/\bemblem\b/gi, '')
+        .replace(/emblem/gi, '')
+        .trim();
+      const hit = traitByNorm[normTraitKey(clean)];
+      if (hit) hit.hasEmblem = true;
+    }
+  }
+
+  // 翻译羁绊名，过滤仅 1 单位触发且无纹章的个人独有羁绊
+  const traitsList = [];
+  for (const obj of rawTraitObjs) {
+    const isSoloUnique =
+      obj.breakpoints.length === 1 && obj.breakpoints[0] === 1 && !obj.hasEmblem;
+    if (isSoloUnique) continue;
+    const tr = await zhTrait(obj.en, obj.apiName);
+    obj.zh = tr.zh || obj.en;
+    traitsList.push({
+      key: obj.key,
+      name: obj.zh,
+      en: obj.en,
+      breakpoints: obj.breakpoints,
+      hasEmblem: obj.hasEmblem,
+    });
+  }
+  traitsList.sort((a, b) => (Number(b.hasEmblem) - Number(a.hasEmblem)) || a.en.localeCompare(b.en));
+
+  const emblemCount = traitsList.filter((t) => t.hasEmblem).length;
   console.log(
-    `[站内字典] 英雄 ${assets.champions.length} | 装备 ${assets.items.length} | 海克斯 ${assets.augments.length}`
+    `[站内字典] 英雄 ${assets.champions.length} | 装备 ${assets.items.length} | 海克斯 ${assets.augments.length} | 羁绊 ${traitsList.length} (识别纹章 ${emblemCount} 个)`
   );
+  if (traitsList.length > 0) {
+    console.log(
+      `[羁绊样本] ${traitsList.slice(0, 4).map((t) => `${t.name}(${t.en}):[${t.breakpoints.join('/')}]${t.hasEmblem ? '★' : ''}`).join(' | ')}`
+    );
+  }
 
   // 按每个梯队标题容器的顶部 Y 坐标划分（取每个字母的 min top，避免整体错位）
   const listResult = await page.evaluate(() => {
@@ -501,7 +682,7 @@ async function scrapeTFTAcademy(browser) {
     if (k) augByNorm[k] = ag;
   }
 
-  console.log('[2/3] 开始逐套提取详情页（含 Flex 左上角替换卡）...');
+  console.log('[2/3] 开始逐套提取详情页（含 Flex 替换卡与羁绊计数）...');
   const comps = [];
 
   for (let idx = 0; idx < listResult.collected.length; idx++) {
@@ -563,7 +744,6 @@ async function scrapeTFTAcademy(browser) {
             } catch (_) {}
           }
 
-          // 仅匹配可见的 .bg-surface 功能卡片，避开移动端隐藏副本
           const findCard = (title) => {
             const target = title.toLowerCase();
             for (const el of document.querySelectorAll('div, h2, h3, h4, span, p')) {
@@ -576,7 +756,6 @@ async function scrapeTFTAcademy(browser) {
             return null;
           };
 
-          // 解析单个英雄格：最大头像为主卡；captureReplaces=true 时额外提取左上角“替换谁”的小头像
           const parseUnitTile = (tileEl, captureReplaces = false) => {
             if (!tileEl) return null;
             let bestChamp = null;
@@ -637,10 +816,9 @@ async function scrapeTFTAcademy(browser) {
               if (topSvgs.length >= 3) stars = 3;
             }
 
-            return { apiName: bestChamp.apiName, icon: bestChamp.icon, stars, items, replaces };
+            return { apiName: bestChamp.apiName, stem: bestChamp.stem, icon: bestChamp.icon, stars, items, replaces };
           };
 
-          // 提取卡片内所有英雄格并按 apiName 去重
           const extractUnitsFromCard = (card, captureReplaces = false) => {
             if (!card) return [];
             const champImgs = Array.from(card.querySelectorAll('img')).filter((img) => {
@@ -695,7 +873,6 @@ async function scrapeTFTAcademy(browser) {
             [earlyCard, itemPrioCard, flexCard, altCard, augCard, posCard, tipsCard, s2Card, s3Card, s4Card].filter(Boolean)
           );
 
-          // 顶部成型阵容卡：可见、非嵌套、非命名子卡、无任何子区块标题，按 Y 最靠上选取
           const sectionRe = /\b(early units|item priority|flex units|alt builds|augments|positioning example|general tips|stage [234])\b/i;
           const topCandidates = Array.from(document.querySelectorAll('.bg-surface'))
             .filter((c) => {
@@ -714,7 +891,6 @@ async function scrapeTFTAcademy(browser) {
           const flexDbg = flexImgs.map((im) => `${stemFromSrc(im.src)}:${Math.round(im.getBoundingClientRect().width)}`).join(',');
           const altBuilds = extractUnitsFromCard(altCard);
 
-          // Item Priority
           const itemPriority = [];
           if (itemPrioCard) {
             const imgs = Array.from(itemPrioCard.querySelectorAll('img'))
@@ -725,7 +901,6 @@ async function scrapeTFTAcademy(browser) {
             for (const x of imgs) itemPriority.push({ apiName: x.info.apiName, icon: x.info.src });
           }
 
-          // Augments（仅取可见卡片，去重）
           const augments = [];
           let augmentPriorityEn = [];
           if (augCard) {
@@ -742,7 +917,6 @@ async function scrapeTFTAcademy(browser) {
             augmentPriorityEn = [...new Set(prioMatches.map((s) => s.toLowerCase()))];
           }
 
-          // Positioning Example（实测：4行×8子节点，过滤掉 0 子节点的错位占位 div 即得精确 7 列）
           const positioning = [];
           let boardDebug = 'no-posCard';
           if (posCard) {
@@ -813,7 +987,6 @@ async function scrapeTFTAcademy(browser) {
           augApiList: Object.keys(augByApi),
         });
 
-        // 定向点击右上角复制云顶阵容码按钮（排除 fa-link / fa-up-right-from-square / Close Button / <a>内按钮）
         let teamCode = raw.inlineCode || '';
         if (!teamCode) {
           await page.evaluate(() => { window.__copiedTeamCode = ''; });
@@ -841,12 +1014,17 @@ async function scrapeTFTAcademy(browser) {
           }
         }
 
-        // 中文化（串行防限流）
+        const lookupChamp = (u) =>
+          champByApi[(u.apiName || '').toLowerCase()] ||
+          champByApi[(u.stem || '').toLowerCase()] ||
+          champByNorm[normKey(u.stem || u.apiName)] ||
+          champByNorm[normKey(u.apiName)];
+
         const translateUnitList = async (list = []) => {
           const out = [];
           for (const u of list) {
-            const meta = champByApi[u.apiName.toLowerCase()] || champByNorm[normKey(u.apiName)];
-            const tu = zhUnit(u.apiName, meta?.name || '', meta?.cost || null);
+            const meta = lookupChamp(u);
+            const tu = zhUnit(u.stem || u.apiName, meta?.name || '', meta?.cost || null);
             const itemsZh = [];
             for (const it of u.items || []) {
               const iMeta = itemByApi[it.apiName.toLowerCase()] || itemByNorm[normKey(it.apiName)];
@@ -854,11 +1032,7 @@ async function scrapeTFTAcademy(browser) {
             }
             const replacesZh = [];
             for (const rep of u.replaces || []) {
-              const rMeta =
-                champByApi[rep.apiName.toLowerCase()] ||
-                champByApi[(rep.stem || '').toLowerCase()] ||
-                champByNorm[normKey(rep.stem || rep.apiName)] ||
-                champByNorm[normKey(rep.apiName)];
+              const rMeta = lookupChamp(rep);
               const rtu = zhUnit(rep.stem || rep.apiName, rMeta?.name || '', rMeta?.cost || null);
               replacesZh.push({
                 name: rtu.name,
@@ -881,6 +1055,42 @@ async function scrapeTFTAcademy(browser) {
         };
 
         const finalUnitsRaw = raw.topUnits.length >= 4 ? raw.topUnits : raw.positioning;
+
+        // 计算成型阵容的基础羁绊人数与 Flex 替换卡能提供的羁绊
+        const traitCounts = {};
+        const seenBoardChamps = new Set();
+        for (const u of finalUnitsRaw) {
+          const meta = lookupChamp(u);
+          if (!meta) continue;
+          const ck = (meta.apiName || meta.name || '').toLowerCase();
+          if (!ck || seenBoardChamps.has(ck)) continue;
+          seenBoardChamps.add(ck);
+          const seenT = new Set();
+          for (const rt of meta.traits || []) {
+            const tObj = traitByApi[rt.toLowerCase()] || traitByNorm[normTraitKey(rt)];
+            const tk = tObj ? tObj.key : normTraitKey(rt);
+            if (!tk || seenT.has(tk)) continue;
+            seenT.add(tk);
+            traitCounts[tk] = (traitCounts[tk] || 0) + 1;
+          }
+        }
+
+        const flexTraitUnits = {};
+        for (const u of raw.flexUnits) {
+          const meta = lookupChamp(u);
+          if (!meta || seenBoardChamps.has((meta.apiName || meta.name || '').toLowerCase())) continue;
+          const tu = zhUnit(u.stem || u.apiName, meta.name || '', meta.cost || null);
+          const seenT = new Set();
+          for (const rt of meta.traits || []) {
+            const tObj = traitByApi[rt.toLowerCase()] || traitByNorm[normTraitKey(rt)];
+            const tk = tObj ? tObj.key : normTraitKey(rt);
+            if (!tk || seenT.has(tk)) continue;
+            seenT.add(tk);
+            if (!flexTraitUnits[tk]) flexTraitUnits[tk] = [];
+            if (!flexTraitUnits[tk].includes(tu.name)) flexTraitUnits[tk].push(tu.name);
+          }
+        }
+
         const units = await translateUnitList(finalUnitsRaw);
         const earlyUnits = await translateUnitList(raw.earlyUnits);
         const flexUnits = await translateUnitList(raw.flexUnits);
@@ -888,8 +1098,8 @@ async function scrapeTFTAcademy(browser) {
 
         const positioning = [];
         for (const p of raw.positioning) {
-          const meta = champByApi[p.apiName.toLowerCase()] || champByNorm[normKey(p.apiName)];
-          const tu = zhUnit(p.apiName, meta?.name || '', meta?.cost || null);
+          const meta = lookupChamp(p);
+          const tu = zhUnit(p.stem || p.apiName, meta?.name || '', meta?.cost || null);
           const itemsZh = [];
           for (const it of p.items || []) {
             const iMeta = itemByApi[it.apiName.toLowerCase()] || itemByNorm[normKey(it.apiName)];
@@ -973,12 +1183,14 @@ async function scrapeTFTAcademy(browser) {
           augmentPriority,
           augmentList,
           positioning,
+          traitCounts,
+          flexTraitUnits,
           tips: tipsZh,
           gameplan,
         };
 
         console.log(
-          `     [已采] ${parsed.englishName} | 弈子:${units.length} | 站位:${positioning.length}(${raw.boardDebug}) | 海克斯:${augmentList.length} | Flex:${flexUnits.map((u) => (u.replaces?.length ? `${u.name}(替${u.replaces.map((r) => r.name).join('/')})` : u.name)).join(',') || '无'} | 备选:${altBuilds.length} | 代码:${teamCode ? '有' : '无'}`
+          `     [已采] ${parsed.englishName} | 弈子:${units.length} | 站位:${positioning.length}(${raw.boardDebug}) | 海克斯:${augmentList.length} | 羁绊:${Object.keys(traitCounts).length} | Flex:${flexUnits.map((u) => (u.replaces?.length ? `${u.name}(替${u.replaces.map((r) => r.name).join('/')})` : u.name)).join(',') || '无'} | 备选:${altBuilds.length} | 代码:${teamCode ? '有' : '无'}`
         );
         if (flexUnits.some((u) => !u.replaces?.length) && raw.flexImgCount > flexUnits.length) {
           console.log(`     [Flex排查] ${raw.flexDbg}`);
@@ -995,7 +1207,7 @@ async function scrapeTFTAcademy(browser) {
   }
 
   await context.close();
-  return { patch: listResult.patch, comps };
+  return { patch: listResult.patch, traits: traitsList, comps };
 }
 
 async function main() {
@@ -1005,7 +1217,7 @@ async function main() {
   });
 
   try {
-    const { patch, comps } = await scrapeTFTAcademy(browser);
+    const { patch, traits, comps } = await scrapeTFTAcademy(browser);
 
     const validCount = comps.filter((c) => (c.units || []).length >= 4).length;
     if (comps.length < 5 || validCount < Math.ceil(comps.length * 0.7)) {
@@ -1019,20 +1231,22 @@ async function main() {
 
     const nowCn = formatBeijingTime();
     const output = {
-      source: 'tftacademy_direct_v3_2',
+      source: 'tftacademy_direct_v3_3',
       syncedAt: new Date().toISOString(),
       meta: {
         patch: patch || '19.2',
         updatedAt: nowCn,
-        appVersion: 'v3.2',
+        appVersion: 'v3.3',
         totalComps: comps.length,
+        totalTraits: traits.length,
       },
+      traits,
       comps,
     };
 
     fs.mkdirSync(path.dirname(DATA_FILE), { recursive: true });
     fs.writeFileSync(DATA_FILE, JSON.stringify(output, null, 2), 'utf-8');
-    console.log(`[3/3 完成] 已写入 ${DATA_FILE}，共 ${comps.length} 套 TFTAcademy 阵容。`);
+    console.log(`[3/3 完成] 已写入 ${DATA_FILE}，共 ${comps.length} 套 TFTAcademy 阵容、${traits.length} 个羁绊。`);
   } finally {
     await browser.close();
   }
