@@ -15,8 +15,6 @@
       --text: #eef2f8;
       --muted: #8b97ad;
       --gold: #f5c451;
-      --green: #22c55e;
-      --blue: #38bdf8;
       --tier-s: #ef4444;
       --tier-a: #f59e0b;
       --tier-x: #a855f7;
@@ -68,7 +66,7 @@
     }
     .pill-v { background: rgba(168, 85, 247, 0.14); color: #c084fc; border-color: rgba(168, 85, 247, 0.3); }
     .sync-meta { font-size: 11px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
-    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); display: inline-block; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; display: inline-block; }
     .btn {
       border: 1px solid var(--border);
       background: var(--surface-2);
@@ -89,36 +87,8 @@
       border-color: rgba(245, 196, 81, 0.45);
       color: var(--gold);
     }
-    .btn-sm { padding: 5px 10px; font-size: 11px; border-radius: 7px; }
 
     .wrap { max-width: 1040px; margin: 0 auto; padding: 12px 14px; }
-
-    /* 主功能切换条 */
-    .mode-switch {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 4px;
-      margin-bottom: 12px;
-    }
-    .mode-btn {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      font-size: 13px;
-      font-weight: 800;
-      padding: 8px 10px;
-      border-radius: 9px;
-      cursor: pointer;
-      transition: background 0.15s, color 0.15s;
-    }
-    .mode-btn.active {
-      background: var(--gold);
-      color: #111;
-    }
 
     /* 梯队筛选与阵容横向选择栏 */
     .filter-row { display: flex; gap: 8px; margin-bottom: 10px; overflow-x: auto; padding-bottom: 2px; }
@@ -165,7 +135,6 @@
       border-radius: 6px;
       color: #fff;
       line-height: 1.2;
-      white-space: nowrap;
     }
     .tier-S { background: var(--tier-s); }
     .tier-A { background: var(--tier-a); color: #111; }
@@ -187,7 +156,6 @@
       justify-content: space-between;
       gap: 8px;
       margin-bottom: 12px;
-      flex-wrap: wrap;
     }
     .card-title { font-size: 14px; font-weight: 800; display: flex; align-items: center; gap: 6px; }
     .card-sub { font-size: 11px; color: var(--muted); }
@@ -199,33 +167,11 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 10px;
+      margin-bottom: 14px;
     }
     .hero-name { font-size: 18px; font-weight: 800; margin: 0 0 4px 0; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .hero-meta { font-size: 12px; color: var(--muted); display: flex; gap: 8px; flex-wrap: wrap; }
     .hero-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-
-    .trait-strip {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 14px;
-    }
-    .trait-pill {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 7px;
-      background: rgba(245, 196, 81, 0.14);
-      color: #f8de96;
-      border: 1px solid rgba(245, 196, 81, 0.3);
-    }
-    .trait-pill.inactive {
-      background: rgba(255, 255, 255, 0.04);
-      color: var(--muted);
-      border-color: var(--border);
-      font-weight: 600;
-    }
 
     /* 弈子卡片 */
     .unit-row { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -490,6 +436,23 @@
     .stage-title { font-size: 12px; font-weight: 800; color: var(--gold); margin-bottom: 6px; }
     .stage-text { font-size: 12.5px; line-height: 1.6; color: #d5deee; }
 
+    .empty-tip { font-size: 12px; color: var(--muted); padding: 8px 0; }
+    .toast {
+      position: fixed;
+      top: 68px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #22c55e;
+      color: #09130c;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 8px 18px;
+      border-radius: 99px;
+      z-index: 99;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+      display: none;
+    }
+
     /* Flex 替换角标与标签 */
     .flex-row-gap { gap: 14px; padding-top: 6px; padding-left: 6px; }
     .unit-box.flex-box { width: auto; min-width: 76px; max-width: 120px; }
@@ -542,181 +505,6 @@
       object-fit: cover;
       flex-shrink: 0;
     }
-
-    /* 三纹章开局匹配打分器 */
-    .emblem-slots {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-    .e-slot {
-      min-height: 54px;
-      border-radius: 10px;
-      border: 1.5px dashed rgba(255, 255, 255, 0.18);
-      background: var(--surface-2);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 6px 8px;
-      cursor: pointer;
-      text-align: center;
-      gap: 2px;
-    }
-    .e-slot.filled {
-      border-style: solid;
-      border-color: var(--gold);
-      background: rgba(245, 196, 81, 0.1);
-    }
-    .e-slot-zh { font-size: 12.5px; font-weight: 800; color: var(--gold); }
-    .e-slot-en { font-size: 10px; color: var(--muted); }
-    .e-slot-empty { font-size: 11px; color: var(--muted); }
-
-    .emblem-toolbar {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      margin-bottom: 10px;
-      flex-wrap: wrap;
-    }
-    .search-input {
-      flex: 1;
-      min-width: 160px;
-      background: #0d111a;
-      border: 1px solid var(--border);
-      color: var(--text);
-      font-size: 12.5px;
-      padding: 7px 11px;
-      border-radius: 8px;
-      outline: none;
-    }
-    .search-input:focus { border-color: var(--gold); }
-
-    .trait-pick-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 7px;
-    }
-    @media (max-width: 720px) {
-      .trait-pick-grid { grid-template-columns: repeat(3, 1fr); }
-    }
-    .trait-chip {
-      position: relative;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 8px 7px;
-      cursor: pointer;
-      text-align: left;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      transition: border-color 0.12s, background 0.12s;
-    }
-    .trait-chip.selected {
-      border-color: var(--gold);
-      background: rgba(245, 196, 81, 0.12);
-    }
-    .trait-chip-zh { font-size: 12px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .trait-chip-sub { font-size: 10px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .trait-chip-bp { font-size: 10px; color: #94a3b8; }
-    .trait-chip-cnt {
-      position: absolute;
-      top: 4px;
-      right: 5px;
-      background: var(--gold);
-      color: #111;
-      font-size: 9px;
-      font-weight: 900;
-      padding: 1px 4px;
-      border-radius: 99px;
-    }
-
-    .match-card {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 10px;
-    }
-    .match-card.top-rank {
-      border-color: rgba(245, 196, 81, 0.45);
-      background: linear-gradient(135deg, rgba(245, 196, 81, 0.08), rgba(25, 32, 46, 0.95));
-    }
-    .match-hd {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 8px;
-    }
-    .match-title-row { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
-    .rank-num { font-size: 12px; font-weight: 900; color: var(--gold); }
-    .match-name { font-size: 14px; font-weight: 800; }
-    .score-pill {
-      font-size: 11px;
-      font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 99px;
-      background: rgba(34, 197, 94, 0.14);
-      color: #86efac;
-      border: 1px solid rgba(34, 197, 94, 0.3);
-    }
-    .hit-summary {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: #e2e8f0;
-      margin-bottom: 7px;
-    }
-    .eval-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 9px; }
-    .eval-chip {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 7px;
-      border: 1px solid var(--border);
-    }
-    .eval-hit { background: rgba(34, 197, 94, 0.14); border-color: rgba(34, 197, 94, 0.35); color: #86efac; }
-    .eval-flex { background: rgba(56, 189, 248, 0.14); border-color: rgba(56, 189, 248, 0.35); color: #7dd3fc; }
-    .eval-near { background: rgba(245, 196, 81, 0.12); border-color: rgba(245, 196, 81, 0.35); color: #fde68a; }
-    .eval-drop { background: rgba(255, 255, 255, 0.05); border-color: rgba(255, 255, 255, 0.1); color: var(--muted); }
-    .mini-avatars { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
-    .mini-av {
-      width: 32px;
-      height: 32px;
-      border-radius: 7px;
-      border: 1.5px solid var(--c3);
-      overflow: hidden;
-      background: #0d111a;
-    }
-    .mini-av[data-cost="1"] { border-color: var(--c1); }
-    .mini-av[data-cost="2"] { border-color: var(--c2); }
-    .mini-av[data-cost="3"] { border-color: var(--c3); }
-    .mini-av[data-cost="4"] { border-color: var(--c4); }
-    .mini-av[data-cost="5"] { border-color: var(--c5); }
-    .mini-av[data-cost="7"] { border-color: var(--c7); }
-    .mini-av img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .match-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-    .note-line { font-size: 11px; color: var(--muted); line-height: 1.5; margin-bottom: 10px; }
-
-    .empty-tip { font-size: 12px; color: var(--muted); padding: 8px 0; }
-    .toast {
-      position: fixed;
-      top: 68px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--green);
-      color: #09130c;
-      font-size: 13px;
-      font-weight: 800;
-      padding: 8px 18px;
-      border-radius: 99px;
-      z-index: 99;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
-      display: none;
-    }
   </style>
 </head>
 <body>
@@ -726,7 +514,7 @@
         <div class="brand-row">
           <span class="brand-title">云顶 S19 冲分终端</span>
           <span class="pill" id="patchBadge">19.2</span>
-          <span class="pill pill-v" id="verBadge">v3.3</span>
+          <span class="pill pill-v" id="verBadge">v3.2</span>
         </div>
         <div class="sync-meta">
           <span class="dot"></span>
@@ -738,41 +526,23 @@
   </header>
 
   <main class="wrap">
-    <div class="mode-switch">
-      <button class="mode-btn active" data-mode="comps" onclick="switchMainTab('comps')">📋 阵容攻略</button>
-      <button class="mode-btn" data-mode="emblem" onclick="switchMainTab('emblem')">🏅 三纹章开局</button>
+    <div class="filter-row" id="tierFilters">
+      <button class="filter-btn active" data-tier="ALL">全部阵容</button>
+      <button class="filter-btn" data-tier="S">S 级</button>
+      <button class="filter-btn" data-tier="A">A 级</button>
+      <button class="filter-btn" data-tier="X">X-A 级</button>
     </div>
 
-    <!-- 视图一：阵容攻略 -->
-    <div id="compsView">
-      <div class="filter-row" id="tierFilters">
-        <button class="filter-btn active" data-tier="ALL">全部阵容</button>
-        <button class="filter-btn" data-tier="S">S 级</button>
-        <button class="filter-btn" data-tier="A">A 级</button>
-        <button class="filter-btn" data-tier="X">X-A 级</button>
-      </div>
-      <div class="comp-strip" id="compStrip"></div>
-      <div id="compDetail"></div>
-    </div>
-
-    <!-- 视图二：三纹章开局匹配打分器 -->
-    <div id="emblemView" style="display:none;"></div>
+    <div class="comp-strip" id="compStrip"></div>
+    <div id="compDetail"></div>
   </main>
 
   <div class="toast" id="toast">已复制</div>
 
   <script>
-    let DATA = { meta: {}, traits: [], comps: [] };
-    let traitMap = new Map();
-    let mainMode = 'comps';
+    let DATA = { meta: {}, comps: [] };
     let currentTier = 'ALL';
     let selectedId = null;
-
-    // 三纹章选择器状态
-    let selectedEmblems = [];
-    let emblemSearch = '';
-    let emblemOnlyMode = true;
-    let showAllMatches = false;
 
     function showToast(msg) {
       const el = document.getElementById('toast');
@@ -784,35 +554,6 @@
 
     function esc(s) {
       return String(s ?? '').replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
-    }
-
-    window.switchMainTab = function (mode) {
-      mainMode = mode;
-      document.querySelectorAll('.mode-btn').forEach((b) => {
-        b.classList.toggle('active', b.dataset.mode === mode);
-      });
-      document.getElementById('compsView').style.display = mode === 'comps' ? 'block' : 'none';
-      document.getElementById('emblemView').style.display = mode === 'emblem' ? 'block' : 'none';
-      if (mode === 'emblem') renderEmblemView();
-    };
-
-    window.jumpToComp = function (id) {
-      selectedId = id;
-      currentTier = 'ALL';
-      document.querySelectorAll('#tierFilters .filter-btn').forEach((b) => {
-        b.classList.toggle('active', b.dataset.tier === 'ALL');
-      });
-      switchMainTab('comps');
-      renderStrip();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    };
-
-    function getActiveBp(count, bps) {
-      let best = 0;
-      for (const b of bps || []) {
-        if (b <= count) best = b;
-      }
-      return best;
     }
 
     function renderUnitCard(u) {
@@ -982,27 +723,6 @@
       renderStrip();
     };
 
-    function renderCompTraitsStrip(traitCounts) {
-      const entries = Object.entries(traitCounts || {});
-      if (!entries.length) return '';
-      const mapped = entries
-        .map(([k, cnt]) => {
-          const t = traitMap.get(k);
-          const bps = t?.breakpoints || [];
-          const activeBp = getActiveBp(cnt, bps);
-          return {
-            name: t?.name || k,
-            cnt,
-            active: activeBp > 0,
-          };
-        })
-        .sort((a, b) => (Number(b.active) - Number(a.active)) || (b.cnt - a.cnt));
-
-      return `<div class="trait-strip">${mapped.map((m) => `
-        <span class="trait-pill ${m.active ? '' : 'inactive'}">${esc(m.name)} ${m.cnt}</span>
-      `).join('')}</div>`;
-    }
-
     function renderDetail(c) {
       if (!c) return;
       const tierLabel = c.tier === 'X' ? 'X-A 级' : `${c.tier} 级`;
@@ -1036,6 +756,7 @@
         : '<div class="empty-tip">暂无抢装顺序</div>';
 
       document.getElementById('compDetail').innerHTML = `
+        <!-- 1. 阵容概览 + 成型全员 -->
         <section class="card">
           <div class="hero-top">
             <div>
@@ -1054,10 +775,10 @@
               ${c.sourceUrl ? `<a class="btn" href="${esc(c.sourceUrl)}" target="_blank" rel="noopener">原站详情 ↗</a>` : ''}
             </div>
           </div>
-          ${renderCompTraitsStrip(c.traitCounts)}
           <div class="unit-row">${(c.units || []).map(renderUnitCard).join('')}</div>
         </section>
 
+        <!-- 2. 4×7 实战站位图 -->
         <section class="card">
           <div class="card-hd">
             <div class="card-title">♟ 4×7 实战站位 (Positioning Example)</div>
@@ -1066,6 +787,7 @@
           ${renderBoard(c.positioning || [])}
         </section>
 
+        <!-- 3. 推荐海克斯 -->
         <section class="card">
           <div class="card-hd">
             <div class="card-title">✦ 推荐海克斯 (Augments)</div>
@@ -1074,6 +796,7 @@
           ${augHtml}
         </section>
 
+        <!-- 4. Flex 替换卡 & 备选出装 -->
         <div class="grid-2">
           <section class="card">
             <div class="card-hd">
@@ -1092,6 +815,7 @@
           </section>
         </div>
 
+        <!-- 5. 前期过渡 & 抢装顺序 -->
         <div class="grid-2">
           <section class="card">
             <div class="card-hd">
@@ -1110,6 +834,7 @@
           </section>
         </div>
 
+        <!-- 6. 运营思路 -->
         <section class="card">
           <div class="card-hd">
             <div class="card-title">📖 运营与阶段节奏 (Tips & Stage 2–4)</div>
@@ -1130,266 +855,6 @@
       `;
     }
 
-    /* ============== 三纹章开局匹配打分器 ============== */
-    function scoreCompForEmblems(comp, keys) {
-      const addMap = new Map();
-      keys.forEach((k) => addMap.set(k, (addMap.get(k) || 0) + 1));
-
-      const baseTier = comp.tier === 'S' ? 14 : comp.tier === 'A' ? 9 : 5;
-      let score = baseTier;
-      let strongHits = 0;
-      let hitSlots = 0;
-      const evals = [];
-      const droppedNames = [];
-
-      for (const [k, addCnt] of addMap.entries()) {
-        const t = traitMap.get(k);
-        const tName = t?.name || k;
-        const bps = (t?.breakpoints && t.breakpoints.length) ? t.breakpoints : [2, 4, 6];
-        const cur = comp.traitCounts?.[k] || 0;
-        const after = cur + addCnt;
-        const curBp = getActiveBp(cur, bps);
-        const afterBp = getActiveBp(after, bps);
-        const maxBp = bps[bps.length - 1];
-        const nextAfter = bps.find((b) => b > after) ?? null;
-        const flexList = comp.flexTraitUnits?.[k] || [];
-        const tagPrefix = addCnt > 1 ? `${tName}×${addCnt}` : tName;
-
-        if (cur >= maxBp) {
-          evals.push({ cls: 'eval-drop', text: `${tagPrefix} 已满${maxBp}(溢出)` });
-          droppedNames.push(tName);
-          continue;
-        }
-
-        if (afterBp > curBp) {
-          const needed = Math.max(1, afterBp - cur);
-          const extra = Math.max(0, addCnt - needed);
-          const tierBonus = afterBp >= 6 ? 18 : afterBp >= 4 ? 12 : afterBp === 3 ? 8 : afterBp === 2 ? 4 : 1;
-          let pts = 24 + tierBonus;
-          let label = curBp === 0 ? `${tagPrefix} 新开${afterBp}` : `${tagPrefix} ${cur}→${afterBp}(破节点)`;
-
-          if (extra > 0 && nextAfter && nextAfter - after === 1) {
-            pts += 7;
-            label += ` · 差1到${nextAfter}`;
-          } else if (extra > 0) {
-            droppedNames.push(`${tName}(多余)`);
-          }
-          score += pts;
-          strongHits += 1;
-          hitSlots += Math.min(addCnt, needed);
-          evals.push({ cls: 'eval-hit', text: label });
-          continue;
-        }
-
-        // 未直接破节点：检查是否可搭配 Flex 补位卡或差 1 人上节点
-        if (nextAfter && nextAfter - after === 1) {
-          if (flexList.length > 0) {
-            score += 15;
-            hitSlots += 1;
-            evals.push({ cls: 'eval-flex', text: `${tagPrefix} 配[${flexList[0]}]开${nextAfter}` });
-          } else if (cur > 0) {
-            score += 9;
-            evals.push({ cls: 'eval-near', text: `${tagPrefix} ${cur}→${after}(差1到${nextAfter})` });
-          } else {
-            evals.push({ cls: 'eval-drop', text: `${tagPrefix} 未贴合(放掉)` });
-            droppedNames.push(tName);
-          }
-          continue;
-        }
-
-        evals.push({ cls: 'eval-drop', text: `${tagPrefix} 未贴合(放掉)` });
-        droppedNames.push(tName);
-      }
-
-      if (strongHits >= 3) score += 8;
-      else if (strongHits === 2) score += 4;
-
-      return { comp, score, hitSlots, strongHits, evals, droppedNames };
-    }
-
-    window.addEmblem = function (key) {
-      if (selectedEmblems.length >= 3) {
-        showToast('最多选择 3 个纹章，可点上方槽位移除后再选');
-        return;
-      }
-      selectedEmblems.push(key);
-      showAllMatches = false;
-      renderEmblemView();
-    };
-
-    window.removeEmblemSlot = function (idx) {
-      selectedEmblems.splice(idx, 1);
-      renderEmblemView();
-    };
-
-    window.clearEmblems = function () {
-      selectedEmblems = [];
-      showAllMatches = false;
-      renderEmblemView();
-    };
-
-    window.toggleEmblemFilterMode = function () {
-      emblemOnlyMode = !emblemOnlyMode;
-      renderEmblemView();
-    };
-
-    window.toggleShowAllMatches = function () {
-      showAllMatches = !showAllMatches;
-      renderEmblemView();
-    };
-
-    window.onEmblemSearchInput = function (val) {
-      emblemSearch = val || '';
-      renderEmblemGridOnly();
-    };
-
-    function getPickableTraits() {
-      const all = Array.isArray(DATA.traits) ? DATA.traits : [];
-      const base = emblemOnlyMode ? all.filter((t) => t.hasEmblem) : all;
-      const q = emblemSearch.trim().toLowerCase();
-      if (!q) return base;
-      return base.filter((t) =>
-        (t.name || '').toLowerCase().includes(q) ||
-        (t.en || '').toLowerCase().includes(q) ||
-        (t.key || '').toLowerCase().includes(q)
-      );
-    }
-
-    function renderEmblemGridOnly() {
-      const grid = document.getElementById('traitPickGrid');
-      if (!grid) return;
-      const list = getPickableTraits();
-      const countMap = new Map();
-      selectedEmblems.forEach((k) => countMap.set(k, (countMap.get(k) || 0) + 1));
-
-      if (!list.length) {
-        grid.innerHTML = '<div class="empty-tip" style="grid-column:1/-1;">没有匹配的羁绊，可清空搜索或切换为「全部羁绊」</div>';
-        return;
-      }
-      grid.innerHTML = list.map((t) => {
-        const cnt = countMap.get(t.key) || 0;
-        const bpStr = (t.breakpoints || []).length ? t.breakpoints.join('/') : '-';
-        return `
-          <div class="trait-chip ${cnt > 0 ? 'selected' : ''}" onclick="addEmblem('${esc(t.key)}')">
-            ${cnt > 0 ? `<span class="trait-chip-cnt">×${cnt}</span>` : ''}
-            <div class="trait-chip-zh">${esc(t.name)}</div>
-            <div class="trait-chip-sub">${esc(t.en)}</div>
-            <div class="trait-chip-bp">节点 ${esc(bpStr)}</div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function renderEmblemView() {
-      const container = document.getElementById('emblemView');
-      const allTraits = Array.isArray(DATA.traits) ? DATA.traits : [];
-
-      if (!allTraits.length) {
-        container.innerHTML = `
-          <section class="card">
-            <div class="card-title" style="margin-bottom:8px;">🏅 三纹章开局匹配打分器</div>
-            <div class="empty-tip">尚未读取到羁绊数据，请先确认已提交最新版 scripts/sync-meta.mjs，并在 GitHub Actions 中手动运行一次同步任务，完成后点右上角「刷新」。</div>
-          </section>
-        `;
-        return;
-      }
-
-      const slotsHtml = [0, 1, 2].map((i) => {
-        const key = selectedEmblems[i];
-        if (!key) {
-          return `<div class="e-slot"><span class="e-slot-empty">槽位 ${i + 1} · 点击下方添加</span></div>`;
-        }
-        const t = traitMap.get(key);
-        return `
-          <div class="e-slot filled" onclick="removeEmblemSlot(${i})" title="点击移除">
-            <span class="e-slot-zh">${esc(t?.name || key)} ✕</span>
-            <span class="e-slot-en">${esc(t?.en || '')}</span>
-          </div>
-        `;
-      }).join('');
-
-      const emblemTraitCnt = allTraits.filter((t) => t.hasEmblem).length;
-      const toggleLabel = emblemOnlyMode
-        ? `仅看纹章 (${emblemTraitCnt}) · 切到全部`
-        : `全部羁绊 (${allTraits.length}) · 切到仅纹章`;
-
-      let resultsHtml = '';
-      if (selectedEmblems.length === 0) {
-        resultsHtml = '<div class="empty-tip">先点击上方/下方选 1～3 个初始纹章（例如漫游训练师给的 3 个转职），下面会立刻排出最适配的 S/A/X-A 阵容。</div>';
-      } else {
-        const scored = (DATA.comps || [])
-          .map((c) => scoreCompForEmblems(c, selectedEmblems))
-          .sort((a, b) => (b.score - a.score) || (b.strongHits - a.strongHits));
-        const shown = showAllMatches ? scored : scored.slice(0, 6);
-        const total = selectedEmblems.length;
-
-        resultsHtml = `
-          <div class="note-line">已按「破羁绊节点 + Flex 补位 + S/A 强度」启发式排序；部分高阶棱彩层级需配合对应海克斯任务开启，且结果仅涵盖当前 S/A/X-A 阵容。</div>
-          ${shown.map((r, idx) => {
-            const c = r.comp;
-            const tierLabel = c.tier === 'X' ? 'X-A' : c.tier;
-            const dropStr = r.droppedNames.length ? ` · 可放掉 ${r.droppedNames.join('/')}` : '';
-            const hitLine = r.hitSlots > 0
-              ? `吃中 ${Math.min(r.hitSlots, total)}/${total}${dropStr}`
-              : `吃中 0/${total}（无强贴合，按基础强度参考）`;
-            return `
-              <div class="match-card ${idx < 2 ? 'top-rank' : ''}">
-                <div class="match-hd">
-                  <div class="match-title-row">
-                    <span class="rank-num">#${idx + 1}</span>
-                    <span class="tier-badge tier-${esc(c.tier)}">${tierLabel}</span>
-                    <span class="match-name">${esc(c.name)}</span>
-                  </div>
-                  <span class="score-pill">匹配分 ${r.score}</span>
-                </div>
-                <div class="hit-summary">${esc(hitLine)}</div>
-                <div class="eval-row">
-                  ${r.evals.map((ev) => `<span class="eval-chip ${ev.cls}">${esc(ev.text)}</span>`).join('')}
-                </div>
-                <div class="mini-avatars">
-                  ${(c.units || []).map((u) => `
-                    <div class="mini-av" data-cost="${u.cost || 3}" title="${esc(u.name)}">
-                      ${u.icon ? `<img referrerpolicy="no-referrer" src="${esc(u.icon)}" alt="${esc(u.name)}" onerror="this.style.display='none'" />` : ''}
-                    </div>
-                  `).join('')}
-                </div>
-                <div class="match-actions">
-                  <button class="btn btn-gold btn-sm" onclick="jumpToComp('${esc(c.id)}')">查看站位与攻略 →</button>
-                  ${c.teamCode ? `<button class="btn btn-sm" onclick="copyTeamCode('${esc(c.teamCode)}')">📋 复制云顶代码</button>` : ''}
-                </div>
-              </div>
-            `;
-          }).join('')}
-          ${scored.length > 6 ? `<button class="btn" style="width:100%;justify-content:center;" onclick="toggleShowAllMatches()">${showAllMatches ? '收起至前 6 套' : `展开全部 ${scored.length} 套阵容`}</button>` : ''}
-        `;
-      }
-
-      container.innerHTML = `
-        <section class="card">
-          <div class="card-hd">
-            <div class="card-title">🏅 选择初始纹章（最多 3 个）</div>
-            <button class="btn btn-sm" onclick="clearEmblems()">清空重选</button>
-          </div>
-          <div class="emblem-slots">${slotsHtml}</div>
-          <div class="emblem-toolbar">
-            <input class="search-input" type="text" placeholder="搜索羁绊中文或英文名..." value="${esc(emblemSearch)}" oninput="onEmblemSearchInput(this.value)" />
-            ${emblemTraitCnt >= 4 ? `<button class="btn btn-sm" onclick="toggleEmblemFilterMode()">${esc(toggleLabel)}</button>` : ''}
-          </div>
-          <div class="trait-pick-grid" id="traitPickGrid"></div>
-        </section>
-
-        <section class="card">
-          <div class="card-hd">
-            <div class="card-title">📊 推荐阵容排序</div>
-            <div class="card-sub">按贴合度与梯队权重实时计算</div>
-          </div>
-          ${resultsHtml}
-        </section>
-      `;
-
-      renderEmblemGridOnly();
-    }
-
     async function loadData(isManual = false) {
       const btn = document.getElementById('refreshBtn');
       btn.textContent = '同步中...';
@@ -1397,16 +862,10 @@
         const r = await fetch(`./data/meta_live.json?t=${Date.now()}`, { cache: 'no-store' });
         if (!r.ok) throw new Error('HTTP ' + r.status);
         DATA = await r.json();
-        traitMap = new Map();
-        (DATA.traits || []).forEach((t) => traitMap.set(t.key, t));
-        const emblemCnt = (DATA.traits || []).filter((t) => t.hasEmblem).length;
-        if (!isManual) emblemOnlyMode = emblemCnt >= 6;
-
         document.getElementById('patchBadge').textContent = DATA.meta?.patch || '19.2';
-        document.getElementById('verBadge').textContent = DATA.meta?.appVersion || 'v3.3';
+        document.getElementById('verBadge').textContent = DATA.meta?.appVersion || 'v3.2';
         document.getElementById('syncTime').textContent = `${DATA.meta?.updatedAt || ''} · TFTAcademy 直采 (${(DATA.comps || []).length} 套)`;
         renderStrip();
-        if (mainMode === 'emblem') renderEmblemView();
         if (isManual) showToast('已刷新至最新数据');
       } catch (e) {
         document.getElementById('syncTime').textContent = '读取数据失败，请稍后重试';
