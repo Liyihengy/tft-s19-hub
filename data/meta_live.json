@@ -1,9 +1,9 @@
 {
   "source": "tftacademy_direct_v3_2",
-  "syncedAt": "2026-12-18T05:46:11.852Z",
+  "syncedAt": "2026-12-18T17:48:41.162Z",
   "meta": {
     "patch": "19.2",
-    "updatedAt": "2026-12-18 13:46",
+    "updatedAt": "2026-12-19 01:48",
     "appVersion": "v3.2",
     "totalComps": 9
   },
@@ -857,7 +857,7 @@
       "gameplan": [
         {
           "stage": "2阶段",
-          "text": "以任何连胜 AP 开门红打开。你需要大量的黄金和节奏，因为这是一个伪快速 9 组合。猛击凯尔物品。"
+          "text": "以任何连胜 AP 开门红打开。你需要大量的黄金和节奏，因为这是一个伪快速的 9 组合。猛击凯尔物品。"
         },
         {
           "stage": "3阶段",
@@ -3027,7 +3027,7 @@
         },
         {
           "stage": "4阶段",
-          "text": "完成你的 3* 单位，然后推动更多的主宰。进行物品增强，这样你就可以在阶段结束时拥有 3x 艾什、3x 安妮、3x 露露物品。"
+          "text": "完成你的 3* 单位，然后推动更多的主宰。进行物品增强，以便在阶段结束时您可以拥有 3x 艾什、3x 安妮、3x 露露物品。"
         }
       ]
     },
@@ -3156,19 +3156,19 @@
           "items": []
         },
         {
-          "name": "塔里克",
-          "en": "Taric",
-          "cost": 1,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Taric19.webp",
-          "items": []
-        },
-        {
           "name": "奥拉夫",
           "en": "Olaf",
           "cost": 1,
           "stars": 2,
           "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Olaf19.webp",
+          "items": []
+        },
+        {
+          "name": "塔里克",
+          "en": "Taric",
+          "cost": 1,
+          "stars": 2,
+          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Taric19.webp",
           "items": []
         },
         {
@@ -3272,6 +3272,10 @@
             {
               "name": "投机者之刃",
               "icon": "https://assets.tftacademy.com/items/DA_Artifact_GamblersBlade.webp"
+            },
+            {
+              "name": "恶拍转",
+              "icon": "https://assets.tftacademy.com/items/DA_IllBeats19_Emblem.webp"
             }
           ]
         }
