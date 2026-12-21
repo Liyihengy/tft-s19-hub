@@ -1,9 +1,9 @@
 {
   "source": "tftacademy_direct_v3_2",
-  "syncedAt": "2026-12-21T06:04:01.368Z",
+  "syncedAt": "2026-12-21T21:17:37.727Z",
   "meta": {
     "patch": "19.2b",
-    "updatedAt": "2026-12-21 14:04",
+    "updatedAt": "2026-12-22 05:17",
     "appVersion": "v3.2",
     "totalComps": 10
   },
@@ -16,7 +16,7 @@
       "subTier": "S",
       "playstyle": "2费赌狗",
       "difficulty": "中等",
-      "teamCode": "0240F4034213FC4113FE3F3449000000TFTSet19",
+      "teamCode": "0240F4034213FC3FE4123F3449000000TFTSet19",
       "sourceUrl": "https://tftacademy.com/tierlist/comps/set-19-samira-qiyana",
       "units": [
         {
@@ -78,14 +78,6 @@
           "items": []
         },
         {
-          "name": "奎桑提",
-          "en": "K'Sante",
-          "cost": 3,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_KSante19.webp",
-          "items": []
-        },
-        {
           "name": "伊芙琳",
           "en": "Evelynn",
           "cost": 3,
@@ -105,6 +97,14 @@
               "icon": "https://assets.tftacademy.com/items/DA_HandOfJustice.webp"
             }
           ]
+        },
+        {
+          "name": "蕾欧娜",
+          "en": "Leona",
+          "cost": 4,
+          "stars": 2,
+          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Leona19.webp",
+          "items": []
         },
         {
           "name": "阿萝拉",
@@ -204,6 +204,22 @@
       ],
       "flexUnits": [
         {
+          "name": "奎桑提",
+          "en": "K'Sante",
+          "cost": 3,
+          "stars": 2,
+          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_KSante19.webp",
+          "items": [],
+          "replaces": [
+            {
+              "name": "蕾欧娜",
+              "en": "Leona",
+              "cost": 4,
+              "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Leona19.webp"
+            }
+          ]
+        },
+        {
           "name": "Akali",
           "en": "Akali",
           "cost": 5,
@@ -225,15 +241,7 @@
           "cost": 5,
           "stars": 2,
           "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Pyke19.webp",
-          "items": [],
-          "replaces": [
-            {
-              "name": "奎桑提",
-              "en": "K'Sante",
-              "cost": 3,
-              "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_KSante19.webp"
-            }
-          ]
+          "items": []
         }
       ],
       "altBuilds": [
@@ -245,16 +253,16 @@
           "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Qiyana19.webp",
           "items": [
             {
-              "name": "Infinity Force",
-              "icon": "https://assets.tftacademy.com/items/DA_Artifact_InfinityForce.webp"
-            },
-            {
-              "name": "Mittens",
-              "icon": "https://assets.tftacademy.com/items/DA_Artifact_Mittens.webp"
-            },
-            {
               "name": "收集者",
               "icon": "https://assets.tftacademy.com/items/DA_Artifact_GoldCollector.webp"
+            },
+            {
+              "name": "Fishbones",
+              "icon": "https://assets.tftacademy.com/items/DA_Artifact_Fishbones.webp"
+            },
+            {
+              "name": "秘银黎明",
+              "icon": "https://assets.tftacademy.com/items/DA_Artifact_SilvermereDawn.webp"
             }
           ]
         }
@@ -266,12 +274,6 @@
           "en": "High Rolling",
           "tier": 2,
           "icon": "https://assets.tftacademy.com/augments/DA_Renegade19_HighRolling.webp"
-        },
-        {
-          "name": "Marksman Apprentice",
-          "en": "Marksman Apprentice",
-          "tier": 1,
-          "icon": "https://assets.tftacademy.com/augments/DA_MarksmanApprentice.webp"
         },
         {
           "name": "DD街区",
@@ -308,6 +310,12 @@
           "en": "Radiant Relics",
           "tier": 3,
           "icon": "https://assets.tftacademy.com/augments/DA_RadiantRelic.webp"
+        },
+        {
+          "name": "英勇福袋",
+          "en": "Heroic Grab Bag",
+          "tier": 2,
+          "icon": "https://assets.tftacademy.com/augments/DA_HeroicGrabBag.webp"
         }
       ],
       "positioning": [
@@ -358,10 +366,10 @@
         {
           "row": 1,
           "col": 7,
-          "name": "奎桑提",
+          "name": "艾克",
           "cost": 3,
           "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_KSante19.webp",
+          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Ekko19.webp",
           "items": []
         },
         {
@@ -426,10 +434,10 @@
         {
           "row": 4,
           "col": 7,
-          "name": "艾克",
-          "cost": 3,
+          "name": "蕾欧娜",
+          "cost": 4,
           "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Ekko19.webp",
+          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Leona19.webp",
           "items": []
         }
       ],
