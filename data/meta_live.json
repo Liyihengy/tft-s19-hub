@@ -1,9 +1,9 @@
 {
   "source": "tftacademy_direct_v3_2",
-  "syncedAt": "2026-12-22T06:57:22.010Z",
+  "syncedAt": "2026-12-22T19:34:02.757Z",
   "meta": {
     "patch": "19.2b",
-    "updatedAt": "2026-12-22 14:57",
+    "updatedAt": "2026-12-23 03:34",
     "appVersion": "v3.2",
     "totalComps": 10
   },
@@ -1774,6 +1774,466 @@
       ]
     },
     {
+      "id": "set_19_vayne_graves",
+      "name": "男枪 · 薇恩 (4费速8)",
+      "englishName": "Vayne Graves",
+      "tier": "A",
+      "subTier": "A",
+      "playstyle": "4费速8",
+      "difficulty": "中等",
+      "teamCode": "0240243743044243F449420447000000TFTSet19",
+      "sourceUrl": "https://tftacademy.com/tierlist/comps/set-19-vayne-graves",
+      "units": [
+        {
+          "name": "纳尔",
+          "en": "Gnar",
+          "cost": 1,
+          "stars": 2,
+          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Gnar19.webp",
+          "items": []
+        },
+        {
+          "name": "奥拉夫",
+          "en": "Olaf",
+          "cost": 1,
+          "stars": 2,
+          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Olaf19.webp",
+          "items": []
+        },
+        {
+          "name": "塔里克",
+          "en": "Taric",
+          "cost": 1,
+          "stars": 2,
+          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Taric19.webp",
+          "items": []
+        },
+        {
+          "name": "约里克",
+          "en": "Yorick",
+          "cost": 4,
+          "stars": 2,
+          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Yorick19.webp",
+          "items": []
+        },
+        {
+          "name": "男枪",
+          "en": "Graves",
+          "cost": 4,
+          "stars": 2,
+          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Graves19.webp",
+          "items": [
+            {
+              "name": "血手",
+              "icon": "https://assets.tftacademy.com/items/DA_SteraksGage.webp"
+            },
+            {
+              "name": "正义",
+              "icon": "https://assets.tftacademy.com/items/DA_HandOfJustice.webp"
+            },
+            {
+              "name": "破防者",
+              "icon": "https://assets.tftacademy.com/items/DA_StrikersFlail.webp"
+            }
+          ]
+        },
+        {
+          "name": "薇恩",
+          "en": "Vayne",
+          "cost": 4,
+          "stars": 2,
+          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Vayne19.webp",
+          "items": [
+            {
+              "name": "羊刀",
+              "icon": "https://assets.tftacademy.com/items/DA_GuinsoosRageblade.webp"
+            },
+            {
+              "name": "海妖",
+              "icon": "https://assets.tftacademy.com/items/DA_KrakensFury.webp"
+            },
+            {
+              "name": "轻语",
+              "icon": "https://assets.tftacademy.com/items/DA_LastWhisper.webp"
+            }
+          ]
+        },
+        {
+          "name": "扎克",
+          "en": "Zac",
+          "cost": 4,
+          "stars": 2,
+          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Zac19.webp",
+          "items": [
+            {
+              "name": "冰甲",
+              "icon": "https://assets.tftacademy.com/items/DA_ProtectorsVow.webp"
+            },
+            {
+              "name": "石像鬼",
+              "icon": "https://assets.tftacademy.com/items/DA_GargoyleStoneplate.webp"
+            },
+            {
+              "name": "日炎",
+              "icon": "https://assets.tftacademy.com/items/DA_SunfireCape.webp"
+            }
+          ]
+        },
+        {
+          "name": "派克",
+          "en": "Pyke",
+          "cost": 5,
+          "stars": 2,
+          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Pyke19.webp",
+          "items": []
+        },
+        {
+          "name": "卡牌",
+          "en": "Twisted Fate",
+          "cost": 5,
+          "stars": 2,
+          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_TwistedFate19.webp",
+          "items": []
+        }
+      ],
+      "earlyUnits": [
+        {
+          "name": "奥拉夫",
+          "en": "Olaf",
+          "cost": 1,
+          "stars": 2,
+          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Olaf19.webp",
+          "items": []
+        },
+        {
+          "name": "塔里克",
+          "en": "Taric",
+          "cost": 1,
+          "stars": 2,
+          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Taric19.webp",
+          "items": []
+        },
+        {
+          "name": "纳尔",
+          "en": "Gnar",
+          "cost": 1,
+          "stars": 2,
+          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Gnar19.webp",
+          "items": [
+            {
+              "name": "羊刀",
+              "icon": "https://assets.tftacademy.com/items/DA_GuinsoosRageblade.webp"
+            },
+            {
+              "name": "海妖",
+              "icon": "https://assets.tftacademy.com/items/DA_KrakensFury.webp"
+            }
+          ]
+        },
+        {
+          "name": "卡尔萨斯",
+          "en": "Karthus",
+          "cost": 2,
+          "stars": 2,
+          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Karthus19.webp",
+          "items": []
+        }
+      ],
+      "itemPriority": [
+        {
+          "name": "羊刀",
+          "icon": "https://assets.tftacademy.com/items/DA_GuinsoosRageblade.webp"
+        },
+        {
+          "name": "海妖",
+          "icon": "https://assets.tftacademy.com/items/DA_KrakensFury.webp"
+        },
+        {
+          "name": "B.F.剑",
+          "icon": "https://assets.tftacademy.com/items/DA_Component_BFSword.webp"
+        },
+        {
+          "name": "拳击手套",
+          "icon": "https://assets.tftacademy.com/items/DA_Component_SparringGloves.webp"
+        }
+      ],
+      "flexUnits": [
+        {
+          "name": "布隆",
+          "en": "Braum",
+          "cost": 3,
+          "stars": 2,
+          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Braum19.webp",
+          "items": [],
+          "replaces": [
+            {
+              "name": "约里克",
+              "en": "Yorick",
+              "cost": 4,
+              "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Yorick19.webp"
+            }
+          ]
+        },
+        {
+          "name": "德莱文",
+          "en": "Draven",
+          "cost": 3,
+          "stars": 2,
+          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Draven19.webp",
+          "items": [],
+          "replaces": [
+            {
+              "name": "纳尔",
+              "en": "Gnar",
+              "cost": 1,
+              "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Gnar19.webp"
+            }
+          ]
+        }
+      ],
+      "altBuilds": [
+        {
+          "name": "薇恩",
+          "en": "Vayne",
+          "cost": 4,
+          "stars": 2,
+          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Vayne19.webp",
+          "items": [
+            {
+              "name": "收集者",
+              "icon": "https://assets.tftacademy.com/items/DA_Artifact_GoldCollector.webp"
+            },
+            {
+              "name": "投机者之刃",
+              "icon": "https://assets.tftacademy.com/items/DA_Artifact_GamblersBlade.webp"
+            },
+            {
+              "name": "非主流转",
+              "icon": "https://assets.tftacademy.com/items/DA_Renegade19_Emblem.webp"
+            }
+          ]
+        },
+        {
+          "name": "男枪",
+          "en": "Graves",
+          "cost": 4,
+          "stars": 2,
+          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Graves19.webp",
+          "items": [
+            {
+              "name": "地狱火战斧",
+              "icon": "https://assets.tftacademy.com/items/DA_Artifact_HellfireHatchet.webp"
+            },
+            {
+              "name": "巨型九头蛇",
+              "icon": "https://assets.tftacademy.com/items/DA_Artifact_TitanicHydra.webp"
+            },
+            {
+              "name": "智慧末刃",
+              "icon": "https://assets.tftacademy.com/items/DA_Artifact_WitsEnd.webp"
+            }
+          ]
+        }
+      ],
+      "augmentPriority": "经济 > 装备 > 战力",
+      "augmentList": [
+        {
+          "name": "镀金钢",
+          "en": "Gilded Steel",
+          "tier": 2,
+          "icon": "https://assets.tftacademy.com/augments/DA_GildedSteel.webp"
+        },
+        {
+          "name": "保镖培训",
+          "en": "Bodyguard Training",
+          "tier": 2,
+          "icon": "https://assets.tftacademy.com/augments/DA_BodyguardTraining.webp"
+        },
+        {
+          "name": "飞升",
+          "en": "Ascension",
+          "tier": 2,
+          "icon": "https://assets.tftacademy.com/augments/DA_Ascension.webp"
+        },
+        {
+          "name": "集中火力",
+          "en": "Focused Fire",
+          "tier": 1,
+          "icon": "https://assets.tftacademy.com/augments/DA_FocusedFire.webp"
+        },
+        {
+          "name": "控制论植入物",
+          "en": "Cybernetic Implants",
+          "tier": 2,
+          "icon": "https://assets.tftacademy.com/augments/DA_CyberneticImplants_Gold.webp"
+        },
+        {
+          "name": "浓缩咖啡",
+          "en": "Espresso",
+          "tier": 2,
+          "icon": "https://assets.tftacademy.com/augments/DA_ThatsThatEspresso.webp"
+        },
+        {
+          "name": "埋藏的宝藏 III",
+          "en": "Buried Treasures III",
+          "tier": 3,
+          "icon": "https://assets.tftacademy.com/augments/DA_BuriedTreasuresIII.webp"
+        },
+        {
+          "name": "作弊码",
+          "en": "Cheat Code",
+          "tier": 1,
+          "icon": "https://assets.tftacademy.com/augments/DA_CheatCode.webp"
+        }
+      ],
+      "positioning": [
+        {
+          "row": 1,
+          "col": 5,
+          "name": "约里克",
+          "cost": 4,
+          "stars": 2,
+          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Yorick19.webp",
+          "items": []
+        },
+        {
+          "row": 1,
+          "col": 6,
+          "name": "扎克",
+          "cost": 4,
+          "stars": 2,
+          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Zac19.webp",
+          "items": [
+            {
+              "name": "冰甲",
+              "icon": "https://assets.tftacademy.com/items/DA_ProtectorsVow.webp"
+            },
+            {
+              "name": "石像鬼",
+              "icon": "https://assets.tftacademy.com/items/DA_GargoyleStoneplate.webp"
+            },
+            {
+              "name": "日炎",
+              "icon": "https://assets.tftacademy.com/items/DA_SunfireCape.webp"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "col": 4,
+          "name": "奥拉夫",
+          "cost": 1,
+          "stars": 2,
+          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Olaf19.webp",
+          "items": []
+        },
+        {
+          "row": 2,
+          "col": 5,
+          "name": "Maracas",
+          "cost": 3,
+          "stars": 2,
+          "icon": "https://assets.tftacademy.com/champions/champion_icons/TFT19_Maracas.webp",
+          "items": []
+        },
+        {
+          "row": 2,
+          "col": 6,
+          "name": "塔里克",
+          "cost": 1,
+          "stars": 2,
+          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Taric19.webp",
+          "items": []
+        },
+        {
+          "row": 3,
+          "col": 5,
+          "name": "派克",
+          "cost": 5,
+          "stars": 2,
+          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Pyke19.webp",
+          "items": []
+        },
+        {
+          "row": 3,
+          "col": 6,
+          "name": "男枪",
+          "cost": 4,
+          "stars": 2,
+          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Graves19.webp",
+          "items": [
+            {
+              "name": "血手",
+              "icon": "https://assets.tftacademy.com/items/DA_SteraksGage.webp"
+            },
+            {
+              "name": "正义",
+              "icon": "https://assets.tftacademy.com/items/DA_HandOfJustice.webp"
+            },
+            {
+              "name": "破防者",
+              "icon": "https://assets.tftacademy.com/items/DA_StrikersFlail.webp"
+            }
+          ]
+        },
+        {
+          "row": 4,
+          "col": 1,
+          "name": "纳尔",
+          "cost": 1,
+          "stars": 2,
+          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Gnar19.webp",
+          "items": []
+        },
+        {
+          "row": 4,
+          "col": 2,
+          "name": "Infernal Idol",
+          "cost": 3,
+          "stars": 2,
+          "icon": "https://assets.tftacademy.com/champions/champion_icons/TFT19_Demonvision_InfernalIdol.webp",
+          "items": []
+        },
+        {
+          "row": 4,
+          "col": 7,
+          "name": "薇恩",
+          "cost": 4,
+          "stars": 2,
+          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Vayne19.webp",
+          "items": [
+            {
+              "name": "羊刀",
+              "icon": "https://assets.tftacademy.com/items/DA_GuinsoosRageblade.webp"
+            },
+            {
+              "name": "海妖",
+              "icon": "https://assets.tftacademy.com/items/DA_KrakensFury.webp"
+            },
+            {
+              "name": "轻语",
+              "icon": "https://assets.tftacademy.com/items/DA_LastWhisper.webp"
+            }
+          ]
+        }
+      ],
+      "tips": "物品非常灵活，因此请猛烈抨击任何有意义的东西。该组合的上限并不高，因此请确保在第 3 + 4 阶段发挥强劲，以保证良好的排名。如果你很穷，请考虑稍后进行经济增强来解锁派克。",
+      "gameplan": [
+        {
+          "stage": "2阶段",
+          "text": "以强大的AD开局，最好围绕纳尔主宰。猛击通用 AD 物品和坦克物品以获得连胜。"
+        },
+        {
+          "stage": "3阶段",
+          "text": "理想情况下，开始持有更多剑圣来与任一五杀开局配对。如果领先，请提前解锁至 7 级以解锁 Vayne。"
+        },
+        {
+          "stage": "4阶段",
+          "text": "Vayne 2 和 4 Trickshot 的水平和滚动。当你击中升级的物品架时，你可以推9。 Pyke / Draven 上剩余的 AD 物品。"
+        }
+      ]
+    },
+    {
       "id": "set_19_backstage_access",
       "name": "牛头 · 阿萝拉 (4费速8)",
       "englishName": "Backstage Access",
@@ -3031,466 +3491,6 @@
         {
           "stage": "4阶段",
           "text": "完成你的 3* 单位，然后推动更多的主宰。进行物品增强，这样你就可以在阶段结束时拥有 3x 艾什、3x 安妮、3x 露露物品。"
-        }
-      ]
-    },
-    {
-      "id": "set_19_vayne_graves",
-      "name": "男枪 · 薇恩 (4费速8)",
-      "englishName": "Vayne Graves",
-      "tier": "A",
-      "subTier": "A",
-      "playstyle": "4费速8",
-      "difficulty": "中等",
-      "teamCode": "0240243743044243F449420447000000TFTSet19",
-      "sourceUrl": "https://tftacademy.com/tierlist/comps/set-19-vayne-graves",
-      "units": [
-        {
-          "name": "纳尔",
-          "en": "Gnar",
-          "cost": 1,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Gnar19.webp",
-          "items": []
-        },
-        {
-          "name": "奥拉夫",
-          "en": "Olaf",
-          "cost": 1,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Olaf19.webp",
-          "items": []
-        },
-        {
-          "name": "塔里克",
-          "en": "Taric",
-          "cost": 1,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Taric19.webp",
-          "items": []
-        },
-        {
-          "name": "约里克",
-          "en": "Yorick",
-          "cost": 4,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Yorick19.webp",
-          "items": []
-        },
-        {
-          "name": "男枪",
-          "en": "Graves",
-          "cost": 4,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Graves19.webp",
-          "items": [
-            {
-              "name": "血手",
-              "icon": "https://assets.tftacademy.com/items/DA_SteraksGage.webp"
-            },
-            {
-              "name": "正义",
-              "icon": "https://assets.tftacademy.com/items/DA_HandOfJustice.webp"
-            },
-            {
-              "name": "破防者",
-              "icon": "https://assets.tftacademy.com/items/DA_StrikersFlail.webp"
-            }
-          ]
-        },
-        {
-          "name": "薇恩",
-          "en": "Vayne",
-          "cost": 4,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Vayne19.webp",
-          "items": [
-            {
-              "name": "羊刀",
-              "icon": "https://assets.tftacademy.com/items/DA_GuinsoosRageblade.webp"
-            },
-            {
-              "name": "海妖",
-              "icon": "https://assets.tftacademy.com/items/DA_KrakensFury.webp"
-            },
-            {
-              "name": "轻语",
-              "icon": "https://assets.tftacademy.com/items/DA_LastWhisper.webp"
-            }
-          ]
-        },
-        {
-          "name": "扎克",
-          "en": "Zac",
-          "cost": 4,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Zac19.webp",
-          "items": [
-            {
-              "name": "冰甲",
-              "icon": "https://assets.tftacademy.com/items/DA_ProtectorsVow.webp"
-            },
-            {
-              "name": "石像鬼",
-              "icon": "https://assets.tftacademy.com/items/DA_GargoyleStoneplate.webp"
-            },
-            {
-              "name": "日炎",
-              "icon": "https://assets.tftacademy.com/items/DA_SunfireCape.webp"
-            }
-          ]
-        },
-        {
-          "name": "派克",
-          "en": "Pyke",
-          "cost": 5,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Pyke19.webp",
-          "items": []
-        },
-        {
-          "name": "卡牌",
-          "en": "Twisted Fate",
-          "cost": 5,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_TwistedFate19.webp",
-          "items": []
-        }
-      ],
-      "earlyUnits": [
-        {
-          "name": "奥拉夫",
-          "en": "Olaf",
-          "cost": 1,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Olaf19.webp",
-          "items": []
-        },
-        {
-          "name": "塔里克",
-          "en": "Taric",
-          "cost": 1,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Taric19.webp",
-          "items": []
-        },
-        {
-          "name": "纳尔",
-          "en": "Gnar",
-          "cost": 1,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Gnar19.webp",
-          "items": [
-            {
-              "name": "羊刀",
-              "icon": "https://assets.tftacademy.com/items/DA_GuinsoosRageblade.webp"
-            },
-            {
-              "name": "海妖",
-              "icon": "https://assets.tftacademy.com/items/DA_KrakensFury.webp"
-            }
-          ]
-        },
-        {
-          "name": "卡尔萨斯",
-          "en": "Karthus",
-          "cost": 2,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Karthus19.webp",
-          "items": []
-        }
-      ],
-      "itemPriority": [
-        {
-          "name": "羊刀",
-          "icon": "https://assets.tftacademy.com/items/DA_GuinsoosRageblade.webp"
-        },
-        {
-          "name": "海妖",
-          "icon": "https://assets.tftacademy.com/items/DA_KrakensFury.webp"
-        },
-        {
-          "name": "B.F.剑",
-          "icon": "https://assets.tftacademy.com/items/DA_Component_BFSword.webp"
-        },
-        {
-          "name": "拳击手套",
-          "icon": "https://assets.tftacademy.com/items/DA_Component_SparringGloves.webp"
-        }
-      ],
-      "flexUnits": [
-        {
-          "name": "布隆",
-          "en": "Braum",
-          "cost": 3,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Braum19.webp",
-          "items": [],
-          "replaces": [
-            {
-              "name": "约里克",
-              "en": "Yorick",
-              "cost": 4,
-              "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Yorick19.webp"
-            }
-          ]
-        },
-        {
-          "name": "德莱文",
-          "en": "Draven",
-          "cost": 3,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Draven19.webp",
-          "items": [],
-          "replaces": [
-            {
-              "name": "纳尔",
-              "en": "Gnar",
-              "cost": 1,
-              "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Gnar19.webp"
-            }
-          ]
-        }
-      ],
-      "altBuilds": [
-        {
-          "name": "薇恩",
-          "en": "Vayne",
-          "cost": 4,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Vayne19.webp",
-          "items": [
-            {
-              "name": "收集者",
-              "icon": "https://assets.tftacademy.com/items/DA_Artifact_GoldCollector.webp"
-            },
-            {
-              "name": "投机者之刃",
-              "icon": "https://assets.tftacademy.com/items/DA_Artifact_GamblersBlade.webp"
-            },
-            {
-              "name": "非主流转",
-              "icon": "https://assets.tftacademy.com/items/DA_Renegade19_Emblem.webp"
-            }
-          ]
-        },
-        {
-          "name": "男枪",
-          "en": "Graves",
-          "cost": 4,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Graves19.webp",
-          "items": [
-            {
-              "name": "地狱火战斧",
-              "icon": "https://assets.tftacademy.com/items/DA_Artifact_HellfireHatchet.webp"
-            },
-            {
-              "name": "巨型九头蛇",
-              "icon": "https://assets.tftacademy.com/items/DA_Artifact_TitanicHydra.webp"
-            },
-            {
-              "name": "智慧末刃",
-              "icon": "https://assets.tftacademy.com/items/DA_Artifact_WitsEnd.webp"
-            }
-          ]
-        }
-      ],
-      "augmentPriority": "经济 > 装备 > 战力",
-      "augmentList": [
-        {
-          "name": "镀金钢",
-          "en": "Gilded Steel",
-          "tier": 2,
-          "icon": "https://assets.tftacademy.com/augments/DA_GildedSteel.webp"
-        },
-        {
-          "name": "保镖培训",
-          "en": "Bodyguard Training",
-          "tier": 2,
-          "icon": "https://assets.tftacademy.com/augments/DA_BodyguardTraining.webp"
-        },
-        {
-          "name": "飞升",
-          "en": "Ascension",
-          "tier": 2,
-          "icon": "https://assets.tftacademy.com/augments/DA_Ascension.webp"
-        },
-        {
-          "name": "集中火力",
-          "en": "Focused Fire",
-          "tier": 1,
-          "icon": "https://assets.tftacademy.com/augments/DA_FocusedFire.webp"
-        },
-        {
-          "name": "控制论植入物",
-          "en": "Cybernetic Implants",
-          "tier": 2,
-          "icon": "https://assets.tftacademy.com/augments/DA_CyberneticImplants_Gold.webp"
-        },
-        {
-          "name": "浓缩咖啡",
-          "en": "Espresso",
-          "tier": 2,
-          "icon": "https://assets.tftacademy.com/augments/DA_ThatsThatEspresso.webp"
-        },
-        {
-          "name": "埋藏的宝藏 III",
-          "en": "Buried Treasures III",
-          "tier": 3,
-          "icon": "https://assets.tftacademy.com/augments/DA_BuriedTreasuresIII.webp"
-        },
-        {
-          "name": "作弊码",
-          "en": "Cheat Code",
-          "tier": 1,
-          "icon": "https://assets.tftacademy.com/augments/DA_CheatCode.webp"
-        }
-      ],
-      "positioning": [
-        {
-          "row": 1,
-          "col": 5,
-          "name": "约里克",
-          "cost": 4,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Yorick19.webp",
-          "items": []
-        },
-        {
-          "row": 1,
-          "col": 6,
-          "name": "扎克",
-          "cost": 4,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Zac19.webp",
-          "items": [
-            {
-              "name": "冰甲",
-              "icon": "https://assets.tftacademy.com/items/DA_ProtectorsVow.webp"
-            },
-            {
-              "name": "石像鬼",
-              "icon": "https://assets.tftacademy.com/items/DA_GargoyleStoneplate.webp"
-            },
-            {
-              "name": "日炎",
-              "icon": "https://assets.tftacademy.com/items/DA_SunfireCape.webp"
-            }
-          ]
-        },
-        {
-          "row": 2,
-          "col": 4,
-          "name": "奥拉夫",
-          "cost": 1,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Olaf19.webp",
-          "items": []
-        },
-        {
-          "row": 2,
-          "col": 5,
-          "name": "Maracas",
-          "cost": 3,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/TFT19_Maracas.webp",
-          "items": []
-        },
-        {
-          "row": 2,
-          "col": 6,
-          "name": "塔里克",
-          "cost": 1,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Taric19.webp",
-          "items": []
-        },
-        {
-          "row": 3,
-          "col": 5,
-          "name": "派克",
-          "cost": 5,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Pyke19.webp",
-          "items": []
-        },
-        {
-          "row": 3,
-          "col": 6,
-          "name": "男枪",
-          "cost": 4,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Graves19.webp",
-          "items": [
-            {
-              "name": "血手",
-              "icon": "https://assets.tftacademy.com/items/DA_SteraksGage.webp"
-            },
-            {
-              "name": "正义",
-              "icon": "https://assets.tftacademy.com/items/DA_HandOfJustice.webp"
-            },
-            {
-              "name": "破防者",
-              "icon": "https://assets.tftacademy.com/items/DA_StrikersFlail.webp"
-            }
-          ]
-        },
-        {
-          "row": 4,
-          "col": 1,
-          "name": "纳尔",
-          "cost": 1,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Gnar19.webp",
-          "items": []
-        },
-        {
-          "row": 4,
-          "col": 2,
-          "name": "Infernal Idol",
-          "cost": 3,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/TFT19_Demonvision_InfernalIdol.webp",
-          "items": []
-        },
-        {
-          "row": 4,
-          "col": 7,
-          "name": "薇恩",
-          "cost": 4,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Vayne19.webp",
-          "items": [
-            {
-              "name": "羊刀",
-              "icon": "https://assets.tftacademy.com/items/DA_GuinsoosRageblade.webp"
-            },
-            {
-              "name": "海妖",
-              "icon": "https://assets.tftacademy.com/items/DA_KrakensFury.webp"
-            },
-            {
-              "name": "轻语",
-              "icon": "https://assets.tftacademy.com/items/DA_LastWhisper.webp"
-            }
-          ]
-        }
-      ],
-      "tips": "物品非常灵活，因此请猛烈抨击任何有意义的东西。该组合的上限并不高，因此请确保在第 3 + 4 阶段发挥强劲，以保证良好的排名。如果你很穷，请考虑稍后进行经济增强来解锁派克。",
-      "gameplan": [
-        {
-          "stage": "2阶段",
-          "text": "以强大的AD开局，最好围绕纳尔主宰。猛击通用 AD 物品和坦克物品以获得连胜。"
-        },
-        {
-          "stage": "3阶段",
-          "text": "理想情况下，开始持有更多剑圣来与任一五杀开局配对。如果领先，请提前解锁至 7 级以解锁 Vayne。"
-        },
-        {
-          "stage": "4阶段",
-          "text": "Vayne 2 和 4 Trickshot 的水平和滚动。当你击中升级的物品架时，你可以推9。 Pyke / Draven 上剩余的 AD 物品。"
         }
       ]
     },
