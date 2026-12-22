@@ -1,9 +1,9 @@
 {
   "source": "tftacademy_direct_v3_2",
-  "syncedAt": "2026-12-21T21:17:37.727Z",
+  "syncedAt": "2026-12-22T06:57:22.010Z",
   "meta": {
     "patch": "19.2b",
-    "updatedAt": "2026-12-22 05:17",
+    "updatedAt": "2026-12-22 14:57",
     "appVersion": "v3.2",
     "totalComps": 10
   },
@@ -190,15 +190,15 @@
           "icon": "https://assets.tftacademy.com/items/DA_HandOfJustice.webp"
         },
         {
-          "name": "Sparring Gloves",
+          "name": "拳击手套",
           "icon": "https://assets.tftacademy.com/items/DA_Component_SparringGloves.webp"
         },
         {
-          "name": "B.F. Sword",
+          "name": "B.F.剑",
           "icon": "https://assets.tftacademy.com/items/DA_Component_BFSword.webp"
         },
         {
-          "name": "Chain Vest",
+          "name": "链甲背心",
           "icon": "https://assets.tftacademy.com/items/DA_Component_ChainVest.webp"
         }
       ],
@@ -257,7 +257,7 @@
               "icon": "https://assets.tftacademy.com/items/DA_Artifact_GoldCollector.webp"
             },
             {
-              "name": "Fishbones",
+              "name": "鱼刺",
               "icon": "https://assets.tftacademy.com/items/DA_Artifact_Fishbones.webp"
             },
             {
@@ -270,7 +270,7 @@
       "augmentPriority": "装备 > 经济 > 战力",
       "augmentList": [
         {
-          "name": "High Rolling",
+          "name": "高滚动",
           "en": "High Rolling",
           "tier": 2,
           "icon": "https://assets.tftacademy.com/augments/DA_Renegade19_HighRolling.webp"
@@ -282,31 +282,31 @@
           "icon": "https://assets.tftacademy.com/augments/DA_TradeSector.webp"
         },
         {
-          "name": "Solo Plate",
+          "name": "独奏板",
           "en": "Solo Plate",
           "tier": 2,
           "icon": "https://assets.tftacademy.com/augments/DA_SoloPlate.webp"
         },
         {
-          "name": "Renegade Circlet",
+          "name": "叛徒头环",
           "en": "Renegade Circlet",
           "tier": 3,
           "icon": "https://assets.tftacademy.com/augments/DA_19_RenegadeCirclet.webp"
         },
         {
-          "name": "Renegade Crown",
+          "name": "叛逆皇冠",
           "en": "Renegade Crown",
           "tier": 3,
           "icon": "https://assets.tftacademy.com/augments/DA_19_RenegadeCrown.webp"
         },
         {
-          "name": "All That Shimmers",
+          "name": "一切闪闪发光",
           "en": "All That Shimmers",
           "tier": 2,
           "icon": "https://assets.tftacademy.com/augments/DA_AllThatShimmers.webp"
         },
         {
-          "name": "Radiant Relics",
+          "name": "光芒四射的遗物",
           "en": "Radiant Relics",
           "tier": 3,
           "icon": "https://assets.tftacademy.com/augments/DA_RadiantRelic.webp"
@@ -441,19 +441,19 @@
           "items": []
         }
       ],
-      "tips": "Ideally play win streak True Damage and flip to B-side lose streak when the lobby spikes. But you can also start lose streak if needed. Can also primary tank Illaoi 3.",
+      "tips": "理想情况下，打出连胜真实伤害，并在大厅高峰时转向 B 面连败。但如果需要的话，你也可以开始连败。也可以主坦克俄洛伊 3。",
       "gameplan": [
         {
           "stage": "2阶段",
-          "text": "You can unlock Evelynn in Stage 1 PvE. If you have early slams and upgrades, play A-side win streak. Otherwise, lose streak on B-side."
+          "text": "您可以在第 1 阶段 PvE 中解锁伊芙琳。如果你有早期的大满贯和升级，那就打A方连胜。否则，B面连败。"
         },
         {
           "stage": "3阶段",
-          "text": "Level to 6 and roll for your 2* upgrades to stabilize and win streak Stage 3. Econ up and slow roll above 50g for 3*."
+          "text": "等级达到 6 并滚动进行 2* 升级，以稳定并赢得连胜第 3 阶段。经济上升并缓慢滚动至 50g 以上，进行 3*。"
         },
         {
           "stage": "4阶段",
-          "text": "Cash out a big True Damage reward (400+) and finish your 3*. Push levels for more frontline / Renegades. Akali caps your board."
+          "text": "兑现丰厚的真实伤害奖励（400+）并完成你的 3*。推动更多前线/叛徒的等级。阿卡丽限制了你的董事会。"
         }
       ]
     },
@@ -621,15 +621,15 @@
           "icon": "https://assets.tftacademy.com/items/DA_InfinityEdge.webp"
         },
         {
-          "name": "B.F. Sword",
+          "name": "B.F.剑",
           "icon": "https://assets.tftacademy.com/items/DA_Component_BFSword.webp"
         },
         {
-          "name": "Tear Of The Goddess",
+          "name": "女神之泪",
           "icon": "https://assets.tftacademy.com/items/DA_Component_TearOfTheGoddess.webp"
         },
         {
-          "name": "Recurve Bow",
+          "name": "反曲弓",
           "icon": "https://assets.tftacademy.com/items/DA_Component_RecurveBow.webp"
         }
       ],
@@ -704,18 +704,29 @@
               "icon": "https://assets.tftacademy.com/items/DA_IllBeats19_Emblem.webp"
             }
           ]
+        },
+        {
+          "name": "德莱文",
+          "en": "Draven",
+          "cost": 3,
+          "stars": 2,
+          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Draven19.webp",
+          "items": [
+            {
+              "name": "收集者",
+              "icon": "https://assets.tftacademy.com/items/DA_Artifact_GoldCollector.webp"
+            },
+            {
+              "name": "秘银黎明",
+              "icon": "https://assets.tftacademy.com/items/DA_Artifact_SilvermereDawn.webp"
+            }
+          ]
         }
       ],
       "augmentPriority": "装备 > 经济 > 战力",
       "augmentList": [
         {
-          "name": "Swordsmith II",
-          "en": "Swordsmith II",
-          "tier": 2,
-          "icon": "https://assets.tftacademy.com/augments/DA_Swordsmith.webp"
-        },
-        {
-          "name": "Swordsmith",
+          "name": "剑匠",
           "en": "Swordsmith",
           "tier": 1,
           "icon": "https://assets.tftacademy.com/augments/DA_SwordSmith1.webp"
@@ -727,34 +738,40 @@
           "icon": "https://assets.tftacademy.com/augments/DA_SwordOverflow.webp"
         },
         {
-          "name": "Champ Delivery+",
+          "name": "冠军交付+",
           "en": "Champ Delivery+",
           "tier": 1,
           "icon": "https://assets.tftacademy.com/augments/DA_ChampDeliveryPlus.webp"
         },
         {
-          "name": "Focused Fire",
+          "name": "集中火力",
           "en": "Focused Fire",
           "tier": 1,
           "icon": "https://assets.tftacademy.com/augments/DA_FocusedFire.webp"
         },
         {
-          "name": "Solo Plate",
+          "name": "独奏板",
           "en": "Solo Plate",
           "tier": 2,
           "icon": "https://assets.tftacademy.com/augments/DA_SoloPlate.webp"
         },
         {
-          "name": "All That Shimmers",
+          "name": "一切闪闪发光",
           "en": "All That Shimmers",
           "tier": 2,
           "icon": "https://assets.tftacademy.com/augments/DA_AllThatShimmers.webp"
         },
         {
-          "name": "Legion Of Threes",
+          "name": "三人军团",
           "en": "Legion Of Threes",
           "tier": 2,
           "icon": "https://assets.tftacademy.com/augments/DA_LegionOfThrees.webp"
+        },
+        {
+          "name": "微光鳞片精华",
+          "en": "Shimmerscale Essence",
+          "tier": 3,
+          "icon": "https://assets.tftacademy.com/augments/DA_ShimmerscaleEssence.webp"
         }
       ],
       "positioning": [
@@ -879,19 +896,19 @@
           "items": []
         }
       ],
-      "tips": "Keep the Decibel levels balanced between AD / HP because there are diminishing returns maxing either stat. Outside of Braum, the frontline is flexible. Twisted Fate gives free anti-heal but if you can't reach him, build your own anti-heal item.",
+      "tips": "保持 AD/HP 之间的分贝水平平衡，因为最大化任一统计数据都会带来收益递减。在布劳姆之外，前线是灵活的。扭曲的命运提供免费的反治疗，但如果你无法联系到他，那就建造你自己的反治疗物品。",
       "gameplan": [
         {
           "stage": "2阶段",
-          "text": "Play for win streak. Slam every item for Draven / Kai'Sa. Generally, gold chance drop % is bait but if you're guaranteed to win, you can greed."
+          "text": "争取连胜。猛击德莱文/卡莎的所有物品。一般来说，金币几率下降%是诱饵，但如果你保证获胜，你就可以贪婪。"
         },
         {
           "stage": "3阶段",
-          "text": "Add more Trickshot and Juggernaut frontline as you go. Try to focus on itemizing 1 of Draven / Viego first + tank before working on the other carry."
+          "text": "随时添加更多 Trickshot 和 Juggernaut 前线。尝试先专注于逐项列出 Draven / Viego 中的 1 个 + 坦克，然后再处理另一个进位。"
         },
         {
           "stage": "4阶段",
-          "text": "Aim to have Kai'Sa 2 and Draven 2 with upgraded frontline tank 2* by 4-1. Then econ up and slow roll for 3*. Once you finish, push levels for 4 Trickshot."
+          "text": "目标是让卡莎 2 和德莱文 2 升级前线坦克 2*，以 4-1 获胜。然后经济起来并缓慢滚动 3*。完成后，将等级提升到 4 Trickshot。"
         }
       ]
     },
@@ -1076,7 +1093,7 @@
           "icon": "https://assets.tftacademy.com/items/DA_Bloodthirster.webp"
         },
         {
-          "name": "Giant's Belt",
+          "name": "巨人腰带",
           "icon": "https://assets.tftacademy.com/items/DA_Component_GiantsBelt.webp"
         }
       ],
@@ -1149,7 +1166,7 @@
           "icon": "https://assets.tftacademy.com/augments/DA_LivingForge.webp"
         },
         {
-          "name": "Forged In Strength",
+          "name": "锻造力量",
           "en": "Forged In Strength",
           "tier": 3,
           "icon": "https://assets.tftacademy.com/augments/DA_ForgedInStrength.webp"
@@ -1161,25 +1178,25 @@
           "icon": "https://assets.tftacademy.com/augments/DA_HeroicGrabBag.webp"
         },
         {
-          "name": "Submit to the Pit",
+          "name": "提交入坑",
           "en": "Submit to the Pit",
           "tier": 2,
           "icon": "https://assets.tftacademy.com/augments/DA_SubmitToThePit.webp"
         },
         {
-          "name": "Stats On Stats",
+          "name": "统计上的统计",
           "en": "Stats On Stats",
           "tier": 1,
           "icon": "https://assets.tftacademy.com/augments/DA_StatsOnStats.webp"
         },
         {
-          "name": "Stats On Stats II",
+          "name": "统计数据 II",
           "en": "Stats On Stats II",
           "tier": 2,
           "icon": "https://assets.tftacademy.com/augments/DA_StatsOnStatsII.webp"
         },
         {
-          "name": "Boxing Lessons",
+          "name": "拳击课",
           "en": "Boxing Lessons",
           "tier": 1,
           "icon": "https://assets.tftacademy.com/augments/DA_BoxingLessons.webp"
@@ -1303,19 +1320,19 @@
           ]
         }
       ],
-      "tips": "Play when you have good items for Jax or good econ augment. Also good with Star Attraction Vi guarantee on 4-6 for 2 EDM spike. Swiftstriker is not important. You only need one of Kennen or Lillia 3star for Superstar Seraphine.",
+      "tips": "当你有适合 Jax 的好物品或好的经济增强时就可以玩。与 Star Attraction Vi 保证 4-6 的 2 EDM 尖峰也很好。迅捷射手并不重要。您只需要凯南或莉莉亚三星级之一即可获得超级巨星塞拉芬娜。",
       "gameplan": [
         {
           "stage": "2阶段",
-          "text": "Roll 4 times before carousel to unlock Seraphine. Prioritize BIS on Jax items. You can also play around early Annie to unlock Tibbers."
+          "text": "在旋转木马前滚动 4 次即可解锁塞拉芬妮。优先考虑 Jax 项目上的 BIS。您还可以玩早期的安妮来解锁提伯斯。"
         },
         {
           "stage": "3阶段",
-          "text": "Level to 6 and roll for your 2* upgrades to stabilize and win streak Stage 3. Econ up and slow roll above 50g for 3*."
+          "text": "等级达到 6 并滚动进行 2* 升级，以稳定并赢得连胜第 3 阶段。经济上升并缓慢滚动至 50g 以上，进行 3*。"
         },
         {
           "stage": "4阶段",
-          "text": "If Lillia or Kennen 3 is too hard to get, abandon Seraphine's 4th 3* and get to 6 Bodyguard ASAP. Look for Vi for 2 EDM. Cap with Zeri."
+          "text": "如果 Lillia 或 Kennen 3 太难获得，请放弃 Seraphine 的第 4 个 3* 并尽快获得 6 保镖。寻找 Vi for 2 EDM。带泽里的帽子。"
         }
       ]
     },
@@ -1525,11 +1542,11 @@
           "icon": "https://assets.tftacademy.com/items/DA_JeweledGauntlet.webp"
         },
         {
-          "name": "Needlessly Large Rod",
+          "name": "不必要的大杆",
           "icon": "https://assets.tftacademy.com/items/DA_Component_NeedlesslyLargeRod.webp"
         },
         {
-          "name": "Chain Vest",
+          "name": "链甲背心",
           "icon": "https://assets.tftacademy.com/items/DA_Component_ChainVest.webp"
         }
       ],
@@ -1581,7 +1598,7 @@
           "icon": "https://assets.tftacademy.com/augments/DA_BandOfThievesIIPlus.webp"
         },
         {
-          "name": "Staffsmith II",
+          "name": "斯塔夫史密斯二世",
           "en": "Staffsmith II",
           "tier": 2,
           "icon": "https://assets.tftacademy.com/augments/DA_Staffsmith.webp"
@@ -1599,13 +1616,13 @@
           "icon": "https://assets.tftacademy.com/augments/DA_Ascension.webp"
         },
         {
-          "name": "Speedy Double Kill",
+          "name": "极速双杀",
           "en": "Speedy Double Kill",
           "tier": 2,
           "icon": "https://assets.tftacademy.com/augments/DA_SpeedyDoubleKill.webp"
         },
         {
-          "name": "Shimmerscale Essence",
+          "name": "微光鳞片精华",
           "en": "Shimmerscale Essence",
           "tier": 3,
           "icon": "https://assets.tftacademy.com/augments/DA_ShimmerscaleEssence.webp"
@@ -1740,19 +1757,19 @@
           "items": []
         }
       ],
-      "tips": "Play any Heartsteel to unlock Smeech. Can go Guinsoo or Red-Buff on Kayle. End game you can drop Mel for ZIggs + Zeri for full 5 Swiftstriker.",
+      "tips": "玩任何 Heartsteel 即可解锁 Smeech。可以用 Guinsoo 或 Red-Buff 对付凯尔。游戏结束时，你可以用 Mel 换取 ZIggs + Zeri 换取 5 个 Swiftstriker。",
       "gameplan": [
         {
           "stage": "2阶段",
-          "text": "Open with any win streak AP opener. You will need lots of gold and tempo because this is a pseudo fast 9 comp. Slam Kayle items."
+          "text": "以任何连胜 AP 开门红打开。你需要大量的黄金和节奏，因为这是一个伪快速的 9 组合。猛击凯尔物品。"
         },
         {
           "stage": "3阶段",
-          "text": "Keep prioritizing win streak and fielding strongest board. Unlock Kayle early if you are ahead. Hold Jazz units on the bench as you push levels."
+          "text": "继续优先考虑连胜并派出最强的阵容。如果您领先，请尽早解锁凯尔。当你提升水平时，将 Jazz 单位放在板凳上。"
         },
         {
           "stage": "4阶段",
-          "text": "Fast 8 and look for Kayle 2 with upgraded frontline. Once stable enough, start pushing 9 to get to Smeech or more Swiftstrikers."
+          "text": "速度与激情 8 并寻找升级前线的凯尔 2。一旦足够稳定，开始推动 9 以获得 Smeech 或更多 Swiftstrikes。"
         }
       ]
     },
@@ -2006,7 +2023,7 @@
           "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Alistar19.webp",
           "items": [
             {
-              "name": "Horizon Focus",
+              "name": "地平线聚焦",
               "icon": "https://assets.tftacademy.com/items/DA_Artifact_HorizonFocus.webp"
             }
           ]
@@ -2028,7 +2045,7 @@
       "augmentPriority": "装备 > 经济 > 战力",
       "augmentList": [
         {
-          "name": "Promised Protection",
+          "name": "承诺的保护",
           "en": "Promised Protection",
           "tier": 2,
           "icon": "https://assets.tftacademy.com/augments/DA_PromisedProtection.webp"
@@ -2058,13 +2075,13 @@
           "icon": "https://assets.tftacademy.com/augments/DA_BuriedTreasuresIII.webp"
         },
         {
-          "name": "Commerce Core",
+          "name": "商务核心",
           "en": "Commerce Core",
           "tier": 3,
           "icon": "https://assets.tftacademy.com/augments/DA_CommerceCore.webp"
         },
         {
-          "name": "Wand Overflow",
+          "name": "魔杖溢出",
           "en": "Wand Overflow",
           "tier": 3,
           "icon": "https://assets.tftacademy.com/augments/DA_WandOverflow.webp"
@@ -2204,19 +2221,19 @@
           ]
         }
       ],
-      "tips": "Positioning shown is to jump on top left enemy carry and combo with Aurora's line ability + Pyke execute. Invert this position for the top right. Prioritize Aurora -> Tank -> Utility on Mel -> Locke takes leftover items. 3x Protector Vow is BIS on Alistar, but it's hard to get.",
+      "tips": "显示的走位是跳到左上敌人的carry上，并与奥罗拉（Aurora）的线路能力+派克（Pyke）执行连击。反转此位置为右上角。优先选择奥罗拉->坦克->梅尔的实用工具->洛克拿走剩余的物品。 3x 保护者誓言是 Alistar 上的 BIS，但很难获得。",
       "gameplan": [
         {
           "stage": "2阶段",
-          "text": "Slam all relevant AP items and play for win streak. Since no one or two cost units are relevant for end game, you can start from any upgraded opener."
+          "text": "猛击所有相关的 AP 物品并争取连胜。由于没有一两个成本单位与最终游戏相关，因此您可以从任何升级的开局游戏开始。"
         },
         {
           "stage": "3阶段",
-          "text": "Save up gold to unlock Pyke. You can also unlock Alistar on PvE rounds if you can't get an easy vest unlock during player combat."
+          "text": "攒够金币来解锁派克。如果您在玩家战斗中无法轻松解锁背心，您还可以在 PvE 回合中解锁阿利斯塔。"
         },
         {
           "stage": "4阶段",
-          "text": "Unlock Pyke as the main priority before your Level 8 roll down. You should be stable on upgraded tank + Locke 2 + Aurora 2. Then go 9 for 5 costs."
+          "text": "在 8 级降级之前，首要任务是解锁派克。你应该稳定升级坦克+洛克2+极光2。然后花5点钱去9。"
         }
       ]
     },
@@ -2416,11 +2433,11 @@
           "icon": "https://assets.tftacademy.com/items/DA_GargoyleStoneplate.webp"
         },
         {
-          "name": "Tear Of The Goddess",
+          "name": "女神之泪",
           "icon": "https://assets.tftacademy.com/items/DA_Component_TearOfTheGoddess.webp"
         },
         {
-          "name": "Recurve Bow",
+          "name": "反曲弓",
           "icon": "https://assets.tftacademy.com/items/DA_Component_RecurveBow.webp"
         }
       ],
@@ -2452,13 +2469,13 @@
           "icon": "https://assets.tftacademy.com/augments/DA_GlassCannon_Gold.webp"
         },
         {
-          "name": "Staffsmith II",
+          "name": "斯塔夫史密斯二世",
           "en": "Staffsmith II",
           "tier": 2,
           "icon": "https://assets.tftacademy.com/augments/DA_Staffsmith.webp"
         },
         {
-          "name": "Caster Apprentice",
+          "name": "施法学徒",
           "en": "Caster Apprentice",
           "tier": 1,
           "icon": "https://assets.tftacademy.com/augments/DA_CasterApprentice.webp"
@@ -2470,25 +2487,25 @@
           "icon": "https://assets.tftacademy.com/augments/DA_CyberneticUplink_Gold.webp"
         },
         {
-          "name": "Commerce Core",
+          "name": "商务核心",
           "en": "Commerce Core",
           "tier": 3,
           "icon": "https://assets.tftacademy.com/augments/DA_CommerceCore.webp"
         },
         {
-          "name": "Wand Overflow",
+          "name": "魔杖溢出",
           "en": "Wand Overflow",
           "tier": 3,
           "icon": "https://assets.tftacademy.com/augments/DA_WandOverflow.webp"
         },
         {
-          "name": "Cry Me A River",
+          "name": "为我泪流成河",
           "en": "Cry Me A River",
           "tier": 2,
           "icon": "https://assets.tftacademy.com/augments/DA_CryMeARiver.webp"
         },
         {
-          "name": "Hold the Line",
+          "name": "坚守阵线",
           "en": "Hold the Line",
           "tier": 3,
           "icon": "https://assets.tftacademy.com/augments/DA_HoldTheLine.webp"
@@ -2612,19 +2629,19 @@
           ]
         }
       ],
-      "tips": "Play this board if you hit yuumi copies instead of Mel. Make sure to hold 1star Illaoi and Lucian. You can drop Smeech on 9 if you don't have good items for him after he farms his first emblem for Mundo or Nidalee/Rakan.",
+      "tips": "如果您击中的是 yuumi 副本而不是 Mel，请玩此棋盘。确保持有一星俄洛伊和卢锡安。如果您在 Smeech 为 Mundo 或 Nidalee/Rakan 种植第一个徽章后没有好物品给他，您可以将 Smeech 放在 9 上。",
       "gameplan": [
         {
           "stage": "2阶段",
-          "text": "Open with any upgraded AP opener and slam items for Ahri / Mel. If good Ahri or Mel collab, it may be worth fielding for Sona later."
+          "text": "使用任何升级的 AP 开启器和 Ahri / Mel 的大满贯物品打开。如果阿狸或梅尔配合得好，以后可能值得为索娜上场。"
         },
         {
           "stage": "3阶段",
-          "text": "Add more Arcanists and frontline as you level up. This comp doesn't need any 1 or 2 costs end game so you can slam flexibly and sell them later."
+          "text": "当你升级时添加更多的奥术师和前线。该组合不需要任何 1 或 2 成本的最终游戏，因此您可以灵活地猛击并稍后出售它们。"
         },
         {
           "stage": "4阶段",
-          "text": "Level to 8 and roll for Ahri 2, A 2 star frontliner and Yuumi 2. Once stable, push 9 for Smeech."
+          "text": "等级达到 8 并为 Ahri 2、A 2 星前线和 Yuumi 2 滚动。一旦稳定，为 Smeech 推 9。"
         }
       ]
     },
@@ -2805,11 +2822,11 @@
           "icon": "https://assets.tftacademy.com/items/DA_SpearOfShojin.webp"
         },
         {
-          "name": "Tear Of The Goddess",
+          "name": "女神之泪",
           "icon": "https://assets.tftacademy.com/items/DA_Component_TearOfTheGoddess.webp"
         },
         {
-          "name": "B.F. Sword",
+          "name": "B.F.剑",
           "icon": "https://assets.tftacademy.com/items/DA_Component_BFSword.webp"
         }
       ],
@@ -2849,7 +2866,7 @@
       "augmentPriority": "装备 > 经济 > 战力",
       "augmentList": [
         {
-          "name": "Death by a Thousand Cuts",
+          "name": "千刀万剐之死",
           "en": "Death by a Thousand Cuts",
           "tier": 2,
           "icon": "https://assets.tftacademy.com/augments/DA_Swiftstriker19_DeathByAThousandCuts.webp"
@@ -2867,13 +2884,7 @@
           "icon": "https://assets.tftacademy.com/augments/DA_CyberneticUplink_Gold.webp"
         },
         {
-          "name": "Seraphim's Staff",
-          "en": "Seraphim's Staff",
-          "tier": 2,
-          "icon": "https://assets.tftacademy.com/augments/DA_SeraphimsStaff.webp"
-        },
-        {
-          "name": "All That Shimmers",
+          "name": "一切闪闪发光",
           "en": "All That Shimmers",
           "tier": 2,
           "icon": "https://assets.tftacademy.com/augments/DA_AllThatShimmers.webp"
@@ -2885,16 +2896,22 @@
           "icon": "https://assets.tftacademy.com/augments/DA_PrismaticTicket.webp"
         },
         {
-          "name": "Solo Plate",
+          "name": "独奏板",
           "en": "Solo Plate",
           "tier": 2,
           "icon": "https://assets.tftacademy.com/augments/DA_SoloPlate.webp"
         },
         {
-          "name": "Carve a Path",
+          "name": "开辟道路",
           "en": "Carve a Path",
           "tier": 1,
           "icon": "https://assets.tftacademy.com/augments/DA_CarveAPath.webp"
+        },
+        {
+          "name": "流泪",
+          "en": "Flowing Tears",
+          "tier": 1,
+          "icon": "https://assets.tftacademy.com/augments/DA_FlowingTears.webp"
         }
       ],
       "positioning": [
@@ -3001,19 +3018,19 @@
           "items": []
         }
       ],
-      "tips": "Play when you have Ziggs 2 opener with tank items because you want to prioritize Annie items. Ashe items are best with Crit and AD -- NOT rageblade / attack speed. Lulu takes all mana gain items because her buff = more Ashe DPS.",
+      "tips": "当您拥有带有坦克物品的 Ziggs 2 开场游戏时进行游戏，因为您想要优先考虑 Annie 物品。艾什物品最适合暴击和AD——而不是狂暴之刃/攻击速度。露露拿走所有法力增益物品，因为她的增益 = 更多艾什 DPS。",
       "gameplan": [
         {
           "stage": "2阶段",
-          "text": "You can unlock Kobuko / Ashe in Stage 1 PvE. Prioritize Tank items + Lulu items because Lulu items = more Annie tank + Ashe DPS."
+          "text": "您可以在第 1 阶段 PvE 中解锁 Kobuko / Ashe。优先考虑坦克物品+露露物品，因为露露物品=更多安妮坦克+艾什DPS。"
         },
         {
           "stage": "3阶段",
-          "text": "Level to 6 and roll for your 2* upgrades to stabilize and win streak Stage 3. Econ up and slow roll above 50g for 3*."
+          "text": "等级达到 6 并滚动进行 2* 升级，以稳定并赢得连胜第 3 阶段。经济上升并缓慢滚动至 50g 以上，进行 3*。"
         },
         {
           "stage": "4阶段",
-          "text": "Finish your 3* units then push for more Juggernauts. Take an item augment so you can have 3x Ashe, 3x Annie, 3x Lulu items by end of stage."
+          "text": "完成你的 3* 单位，然后推动更多的主宰。进行物品增强，这样你就可以在阶段结束时拥有 3x 艾什、3x 安妮、3x 露露物品。"
         }
       ]
     },
@@ -3193,11 +3210,11 @@
           "icon": "https://assets.tftacademy.com/items/DA_KrakensFury.webp"
         },
         {
-          "name": "B.F. Sword",
+          "name": "B.F.剑",
           "icon": "https://assets.tftacademy.com/items/DA_Component_BFSword.webp"
         },
         {
-          "name": "Sparring Gloves",
+          "name": "拳击手套",
           "icon": "https://assets.tftacademy.com/items/DA_Component_SparringGloves.webp"
         }
       ],
@@ -3282,13 +3299,13 @@
       "augmentPriority": "经济 > 装备 > 战力",
       "augmentList": [
         {
-          "name": "Gilded Steel",
+          "name": "镀金钢",
           "en": "Gilded Steel",
           "tier": 2,
           "icon": "https://assets.tftacademy.com/augments/DA_GildedSteel.webp"
         },
         {
-          "name": "Bodyguard Training",
+          "name": "保镖培训",
           "en": "Bodyguard Training",
           "tier": 2,
           "icon": "https://assets.tftacademy.com/augments/DA_BodyguardTraining.webp"
@@ -3300,19 +3317,19 @@
           "icon": "https://assets.tftacademy.com/augments/DA_Ascension.webp"
         },
         {
-          "name": "Focused Fire",
+          "name": "集中火力",
           "en": "Focused Fire",
           "tier": 1,
           "icon": "https://assets.tftacademy.com/augments/DA_FocusedFire.webp"
         },
         {
-          "name": "Cybernetic Implants",
+          "name": "控制论植入物",
           "en": "Cybernetic Implants",
           "tier": 2,
           "icon": "https://assets.tftacademy.com/augments/DA_CyberneticImplants_Gold.webp"
         },
         {
-          "name": "Espresso",
+          "name": "浓缩咖啡",
           "en": "Espresso",
           "tier": 2,
           "icon": "https://assets.tftacademy.com/augments/DA_ThatsThatEspresso.webp"
@@ -3324,7 +3341,7 @@
           "icon": "https://assets.tftacademy.com/augments/DA_BuriedTreasuresIII.webp"
         },
         {
-          "name": "Cheat Code",
+          "name": "作弊码",
           "en": "Cheat Code",
           "tier": 1,
           "icon": "https://assets.tftacademy.com/augments/DA_CheatCode.webp"
@@ -3461,19 +3478,19 @@
           ]
         }
       ],
-      "tips": "Items are very flexible so slam anything that make sense. The composition isn't high cap so make sure to play for a strong Stage 3 + 4 to guarantee good placements. If you are poor, consider an econ augment late to unlock Pyke.",
+      "tips": "物品非常灵活，因此请猛烈抨击任何有意义的东西。该组合的上限并不高，因此请确保在第 3 + 4 阶段发挥强劲，以保证良好的排名。如果你很穷，请考虑稍后进行经济增强来解锁派克。",
       "gameplan": [
         {
           "stage": "2阶段",
-          "text": "Open with a strong AD opener, preferably around Gnar Juggernauts. Slam generic AD items and Tank items for a win streak."
+          "text": "以强大的AD开局，最好围绕纳尔主宰。猛击通用 AD 物品和坦克物品以获得连胜。"
         },
         {
           "stage": "3阶段",
-          "text": "Ideally start holding more Juggernauts to pair with the either Pentakill opener. If ahead, unlock level to 7 early to unlock Vayne."
+          "text": "理想情况下，开始持有更多剑圣来与任一五杀开局配对。如果领先，请提前解锁至 7 级以解锁 Vayne。"
         },
         {
           "stage": "4阶段",
-          "text": "Level and roll for Vayne 2 and 4 Trickshot. You can push 9 when you hit upgraded item holders. Leftover AD items on Pyke / Draven."
+          "text": "Vayne 2 和 4 Trickshot 的水平和滚动。当你击中升级的物品架时，你可以推9。 Pyke / Draven 上剩余的 AD 物品。"
         }
       ]
     },
@@ -3603,7 +3620,7 @@
               "icon": "https://assets.tftacademy.com/items/DA_EdgeOfNight.webp"
             },
             {
-              "name": "Scroll of The Beast",
+              "name": "野兽卷轴",
               "icon": "https://assets.tftacademy.com/items/DA_Heavenscale19_DangerousItem.webp"
             }
           ]
@@ -3662,11 +3679,11 @@
           "icon": "https://assets.tftacademy.com/items/DA_InfinityEdge.webp"
         },
         {
-          "name": "Giant's Belt",
+          "name": "巨人腰带",
           "icon": "https://assets.tftacademy.com/items/DA_Component_GiantsBelt.webp"
         },
         {
-          "name": "Chain Vest",
+          "name": "链甲背心",
           "icon": "https://assets.tftacademy.com/items/DA_Component_ChainVest.webp"
         }
       ],
@@ -3716,19 +3733,19 @@
       "augmentPriority": "装备 > 经济 > 战力",
       "augmentList": [
         {
-          "name": "The Immortal Journey",
+          "name": "不朽之旅",
           "en": "The Immortal Journey",
           "tier": 3,
           "icon": "https://assets.tftacademy.com/augments/DA_Heavenscale19_TheImmortalJourney.webp"
         },
         {
-          "name": "All That Shimmers",
+          "name": "一切闪闪发光",
           "en": "All That Shimmers",
           "tier": 2,
           "icon": "https://assets.tftacademy.com/augments/DA_AllThatShimmers.webp"
         },
         {
-          "name": "Bodyguard Training",
+          "name": "保镖培训",
           "en": "Bodyguard Training",
           "tier": 2,
           "icon": "https://assets.tftacademy.com/augments/DA_BodyguardTraining.webp"
@@ -3740,19 +3757,19 @@
           "icon": "https://assets.tftacademy.com/augments/DA_EpicRolldown.webp"
         },
         {
-          "name": "Advanced Loan+",
+          "name": "预支贷款+",
           "en": "Advanced Loan+",
           "tier": 2,
           "icon": "https://assets.tftacademy.com/augments/DA_AdvancedLoanPlus.webp"
         },
         {
-          "name": "Augmented Power",
+          "name": "增强力量",
           "en": "Augmented Power",
           "tier": 1,
           "icon": "https://assets.tftacademy.com/augments/DA_AugmentedPower.webp"
         },
         {
-          "name": "Booster Pack++",
+          "name": "补充包++",
           "en": "Booster Pack++",
           "tier": 2,
           "icon": "https://assets.tftacademy.com/augments/DA_BoosterPackPlusPlus.webp"
@@ -3809,7 +3826,7 @@
               "icon": "https://assets.tftacademy.com/items/DA_EdgeOfNight.webp"
             },
             {
-              "name": "Scroll of The Beast",
+              "name": "野兽卷轴",
               "icon": "https://assets.tftacademy.com/items/DA_Heavenscale19_DangerousItem.webp"
             }
           ]
@@ -3895,19 +3912,19 @@
           ]
         }
       ],
-      "tips": "Only play with early Xayah (before Stage 3 carousel) with reasonable AD items + can make interest gold to unlock Janna too. Only take Beast Scroll for Level 11 if very confident 1 or fewer people can out cap you on 9. Position Janna to tornado enemy carry on other side.",
+      "tips": "仅与早期的 Xayah（第 3 阶段轮播之前）一起玩，并具有合理的 AD 物品+也可以赚取利息金来解锁 Janna。只有在非常有信心 1 人或更少的人可以超过 9 人的情况下才需要 11 级的野兽卷轴。将迦娜定位到另一侧的龙卷风敌人。",
       "gameplan": [
         {
           "stage": "2阶段",
-          "text": "Do not angle for this composition unless you hit an early Xayah and are ahead / win streaking. If lose streaking, avoid this line."
+          "text": "除非您早早击中 Xayah 并且领先/连胜，否则不要选择此构图。如果裸奔失败，请避开这条线。"
         },
         {
           "stage": "3阶段",
-          "text": "Field Xayah ASAP to start stacking damage for Wukong / interest for Janna. If very rich, you can unlock Alune early on 7."
+          "text": "尽快让霞开始为悟空叠加伤害/为迦娜带来兴趣。如果很有钱的话，你可以在7月初解锁Alune。"
         },
         {
           "stage": "4阶段",
-          "text": "Level to 8 and roll until you have Xayah 2 + Wukong 2 then push 9. If the lobby is very high cap, take Scroll of Prayer to be safe."
+          "text": "等级到8并滚动直到你有Xayah 2 + Wukong 2然后推9。如果大厅的上限非常高，请采取祈祷卷轴以确保安全。"
         }
       ]
     },
@@ -4080,11 +4097,11 @@
           "icon": "https://assets.tftacademy.com/items/DA_GargoyleStoneplate.webp"
         },
         {
-          "name": "B.F. Sword",
+          "name": "B.F.剑",
           "icon": "https://assets.tftacademy.com/items/DA_Component_BFSword.webp"
         },
         {
-          "name": "Needlessly Large Rod",
+          "name": "不必要的大杆",
           "icon": "https://assets.tftacademy.com/items/DA_Component_NeedlesslyLargeRod.webp"
         }
       ],
@@ -4124,7 +4141,7 @@
       "augmentPriority": "战力 > 经济 > 装备",
       "augmentList": [
         {
-          "name": "Dig on This",
+          "name": "挖掘这个",
           "en": "Dig on This",
           "tier": 2,
           "icon": "https://assets.tftacademy.com/augments/DA_Jazz19_DigOnThis.webp"
@@ -4136,37 +4153,37 @@
           "icon": "https://assets.tftacademy.com/augments/DA_HeroicGrabBagPlusPlus.webp"
         },
         {
-          "name": "Jazz Circlet",
+          "name": "爵士圆环",
           "en": "Jazz Circlet",
           "tier": 3,
           "icon": "https://assets.tftacademy.com/augments/DA_19_JazzCirclet.webp"
         },
         {
-          "name": "Swordsmith II",
+          "name": "剑匠II",
           "en": "Swordsmith II",
           "tier": 2,
           "icon": "https://assets.tftacademy.com/augments/DA_Swordsmith.webp"
         },
         {
-          "name": "Staffsmith II",
+          "name": "斯塔夫史密斯二世",
           "en": "Staffsmith II",
           "tier": 2,
           "icon": "https://assets.tftacademy.com/augments/DA_Staffsmith.webp"
         },
         {
-          "name": "Small Grab Bag",
+          "name": "小抓斗袋",
           "en": "Small Grab Bag",
           "tier": 1,
           "icon": "https://assets.tftacademy.com/augments/DA_SmallGrabBag.webp"
         },
         {
-          "name": "Radiant Relics",
+          "name": "光芒四射的遗物",
           "en": "Radiant Relics",
           "tier": 3,
           "icon": "https://assets.tftacademy.com/augments/DA_RadiantRelic.webp"
         },
         {
-          "name": "Commerce Core",
+          "name": "商务核心",
           "en": "Commerce Core",
           "tier": 3,
           "icon": "https://assets.tftacademy.com/augments/DA_CommerceCore.webp"
@@ -4276,19 +4293,19 @@
           "items": []
         }
       ],
-      "tips": "Play with Dig on This augment only. Do NOT equip Bard's horn because he will do no damage with his ability. Any R&B can unlock Smeech on 9. Miss Fortune can cap the board over Tristana end game.",
+      "tips": "仅在该增强上使用 Dig 进行游戏。不要装备吟游诗人的号角，因为他的能力不会造成任何伤害。任何 R&B 都可以在 9 上解锁 Smeech。财富小姐可以在 Tristana 结束游戏时限制棋盘。",
       "gameplan": [
         {
           "stage": "2阶段",
-          "text": "Ideally play around a Ziggs 2 + Bard opener that can win streak. Unlock Kobuko + Tristana to farm early Hyperpop rewards."
+          "text": "理想情况下，围绕可以连胜的 Ziggs 2 + Bard 开局进行比赛。解锁 Kobuko + Tristana 来获取早期 Hyperpop 奖励。"
         },
         {
           "stage": "3阶段",
-          "text": "Add Jazz and frontline as you go. You often need econ or item augment by now. If you are very rich, you can level to 7 early on 3-5 and roll for upgrades."
+          "text": "随心添加爵士乐和前线音乐。现在你经常需要经济或物品增强。如果你非常富有，你可以在 3-5 早期升级到 7 级并进行升级。"
         },
         {
           "stage": "4阶段",
-          "text": "Level to 7 and roll until you have Bard, Galio, and Lucian all 2*. Then econ up and slow roll for 3*. Once you finish, push levels for Smeech."
+          "text": "等级达到 7 级并滚动，直到巴德、加里奥和卢锡安都获得 2*。然后经济起来并缓慢滚动 3*。完成后，提升 Smeech 的等级。"
         }
       ]
     }
