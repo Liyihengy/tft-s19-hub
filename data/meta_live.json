@@ -1,9 +1,9 @@
 {
   "source": "tftacademy_direct_v3_2",
-  "syncedAt": "2026-12-23T06:27:09.679Z",
+  "syncedAt": "2026-12-23T19:17:15.475Z",
   "meta": {
     "patch": "19.2b",
-    "updatedAt": "2026-12-23 14:27",
+    "updatedAt": "2026-12-24 03:17",
     "appVersion": "v3.2",
     "totalComps": 10
   },
@@ -685,6 +685,23 @@
       ],
       "altBuilds": [
         {
+          "name": "德莱文",
+          "en": "Draven",
+          "cost": 3,
+          "stars": 2,
+          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Draven19.webp",
+          "items": [
+            {
+              "name": "收集者",
+              "icon": "https://assets.tftacademy.com/items/DA_Artifact_GoldCollector.webp"
+            },
+            {
+              "name": "秘银黎明",
+              "icon": "https://assets.tftacademy.com/items/DA_Artifact_SilvermereDawn.webp"
+            }
+          ]
+        },
+        {
           "name": "卡莎",
           "en": "Kai'Sa",
           "cost": 3,
@@ -704,32 +721,21 @@
               "icon": "https://assets.tftacademy.com/items/DA_IllBeats19_Emblem.webp"
             }
           ]
-        },
-        {
-          "name": "德莱文",
-          "en": "Draven",
-          "cost": 3,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Draven19.webp",
-          "items": [
-            {
-              "name": "收集者",
-              "icon": "https://assets.tftacademy.com/items/DA_Artifact_GoldCollector.webp"
-            },
-            {
-              "name": "秘银黎明",
-              "icon": "https://assets.tftacademy.com/items/DA_Artifact_SilvermereDawn.webp"
-            }
-          ]
         }
       ],
       "augmentPriority": "装备 > 经济 > 战力",
       "augmentList": [
         {
-          "name": "Swordsmith",
-          "en": "Swordsmith",
-          "tier": 1,
-          "icon": "https://assets.tftacademy.com/augments/DA_SwordSmith1.webp"
+          "name": "All That Shimmers",
+          "en": "All That Shimmers",
+          "tier": 2,
+          "icon": "https://assets.tftacademy.com/augments/DA_AllThatShimmers.webp"
+        },
+        {
+          "name": "Shimmerscale Essence",
+          "en": "Shimmerscale Essence",
+          "tier": 3,
+          "icon": "https://assets.tftacademy.com/augments/DA_ShimmerscaleEssence.webp"
         },
         {
           "name": "大剑溢流",
@@ -756,22 +762,16 @@
           "icon": "https://assets.tftacademy.com/augments/DA_SoloPlate.webp"
         },
         {
-          "name": "All That Shimmers",
-          "en": "All That Shimmers",
-          "tier": 2,
-          "icon": "https://assets.tftacademy.com/augments/DA_AllThatShimmers.webp"
-        },
-        {
           "name": "Legion Of Threes",
           "en": "Legion Of Threes",
           "tier": 2,
           "icon": "https://assets.tftacademy.com/augments/DA_LegionOfThrees.webp"
         },
         {
-          "name": "Shimmerscale Essence",
-          "en": "Shimmerscale Essence",
+          "name": "活体锻炉",
+          "en": "Living Forge",
           "tier": 3,
-          "icon": "https://assets.tftacademy.com/augments/DA_ShimmerscaleEssence.webp"
+          "icon": "https://assets.tftacademy.com/augments/DA_LivingForge.webp"
         }
       ],
       "positioning": [
@@ -1099,6 +1099,22 @@
       ],
       "flexUnits": [
         {
+          "name": "提伯斯",
+          "en": "Tibbers",
+          "cost": 3,
+          "stars": 2,
+          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Tibbers19.webp",
+          "items": [],
+          "replaces": [
+            {
+              "name": "凯南",
+              "en": "Kennen",
+              "cost": 1,
+              "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Kennen19.webp"
+            }
+          ]
+        },
+        {
           "name": "泽丽",
           "en": "Zeri",
           "cost": 5,
@@ -1112,22 +1128,6 @@
             {
               "name": "青龙刀",
               "icon": "https://assets.tftacademy.com/items/DA_SpearOfShojin.webp"
-            }
-          ]
-        },
-        {
-          "name": "提伯斯",
-          "en": "Tibbers",
-          "cost": 3,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Tibbers19.webp",
-          "items": [],
-          "replaces": [
-            {
-              "name": "凯南",
-              "en": "Kennen",
-              "cost": 1,
-              "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Kennen19.webp"
             }
           ]
         }
@@ -1184,22 +1184,22 @@
           "icon": "https://assets.tftacademy.com/augments/DA_SubmitToThePit.webp"
         },
         {
-          "name": "Stats On Stats",
-          "en": "Stats On Stats",
-          "tier": 1,
-          "icon": "https://assets.tftacademy.com/augments/DA_StatsOnStats.webp"
-        },
-        {
-          "name": "Stats On Stats II",
-          "en": "Stats On Stats II",
-          "tier": 2,
-          "icon": "https://assets.tftacademy.com/augments/DA_StatsOnStatsII.webp"
-        },
-        {
           "name": "Boxing Lessons",
           "en": "Boxing Lessons",
           "tier": 1,
           "icon": "https://assets.tftacademy.com/augments/DA_BoxingLessons.webp"
+        },
+        {
+          "name": "3/4 Time",
+          "en": "3/4 Time",
+          "tier": 1,
+          "icon": "https://assets.tftacademy.com/augments/DA_ThreeFourTime.webp"
+        },
+        {
+          "name": "Cooking Pot",
+          "en": "Cooking Pot",
+          "tier": 2,
+          "icon": "https://assets.tftacademy.com/augments/DA_CookingPot.webp"
         }
       ],
       "positioning": [
