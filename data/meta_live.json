@@ -1,9 +1,9 @@
 {
   "source": "tftacademy_direct_v3_2",
-  "syncedAt": "2026-12-24T06:37:19.864Z",
+  "syncedAt": "2026-12-24T19:08:22.730Z",
   "meta": {
     "patch": "19.2b",
-    "updatedAt": "2026-12-24 14:37",
+    "updatedAt": "2026-12-25 03:08",
     "appVersion": "v3.2",
     "totalComps": 10
   },
@@ -461,8 +461,8 @@
       "id": "set_19_draven_kaisa",
       "name": "布隆 · 德莱文 (3费赌狗)",
       "englishName": "Draven Kai'Sa",
-      "tier": "A",
-      "subTier": "A",
+      "tier": "S",
+      "subTier": "S",
       "playstyle": "3费赌狗",
       "difficulty": "中等",
       "teamCode": "0244740542D3F63FA40A437435000000TFTSet19",
