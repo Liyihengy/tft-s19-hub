@@ -1,11 +1,11 @@
 {
   "source": "tftacademy_direct_v3_2",
-  "syncedAt": "2026-12-24T19:08:22.730Z",
+  "syncedAt": "2026-12-25T06:45:32.718Z",
   "meta": {
     "patch": "19.2b",
-    "updatedAt": "2026-12-25 03:08",
+    "updatedAt": "2026-12-25 14:45",
     "appVersion": "v3.2",
-    "totalComps": 10
+    "totalComps": 8
   },
   "comps": [
     {
@@ -1774,6 +1774,470 @@
       ]
     },
     {
+      "id": "set_19_backstage_access",
+      "name": "牛头 · 阿萝拉 (4费速8)",
+      "englishName": "Backstage Access",
+      "tier": "A",
+      "subTier": "A",
+      "playstyle": "4费速8",
+      "difficulty": "中等",
+      "teamCode": "0240042D4143ED3F33F4419420000000TFTSet19",
+      "sourceUrl": "https://tftacademy.com/tierlist/comps/set-19-backstage-access",
+      "units": [
+        {
+          "name": "加里奥",
+          "en": "Galio",
+          "cost": 3,
+          "stars": 2,
+          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Galio19.webp",
+          "items": []
+        },
+        {
+          "name": "斯维因",
+          "en": "Swain",
+          "cost": 3,
+          "stars": 2,
+          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Swain19.webp",
+          "items": []
+        },
+        {
+          "name": "巴德",
+          "en": "Bard",
+          "cost": 3,
+          "stars": 2,
+          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Bard19.webp",
+          "items": [
+            {
+              "name": "虚空杖",
+              "icon": "https://assets.tftacademy.com/items/DA_VoidStaff.webp"
+            },
+            {
+              "name": "鬼书",
+              "icon": "https://assets.tftacademy.com/items/DA_Morellonomicon.webp"
+            }
+          ]
+        },
+        {
+          "name": "梅尔",
+          "en": "Mel",
+          "cost": 4,
+          "stars": 2,
+          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Mel19.webp",
+          "items": []
+        },
+        {
+          "name": "洛克",
+          "en": "Locke",
+          "cost": 4,
+          "stars": 2,
+          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Locke19.webp",
+          "items": [
+            {
+              "name": "窃贼手套",
+              "icon": "https://assets.tftacademy.com/items/DA_ThiefsGloves.webp"
+            }
+          ]
+        },
+        {
+          "name": "牛头",
+          "en": "Alistar",
+          "cost": 4,
+          "stars": 3,
+          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Alistar19.webp",
+          "items": [
+            {
+              "name": "冰甲",
+              "icon": "https://assets.tftacademy.com/items/DA_ProtectorsVow.webp"
+            },
+            {
+              "name": "冰甲",
+              "icon": "https://assets.tftacademy.com/items/DA_ProtectorsVow.webp"
+            },
+            {
+              "name": "振奋",
+              "icon": "https://assets.tftacademy.com/items/DA_SpiritVisage.webp"
+            }
+          ]
+        },
+        {
+          "name": "阿萝拉",
+          "en": "Aurora",
+          "cost": 4,
+          "stars": 2,
+          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Aurora19.webp",
+          "items": [
+            {
+              "name": "法爆",
+              "icon": "https://assets.tftacademy.com/items/DA_JeweledGauntlet.webp"
+            },
+            {
+              "name": "破防者",
+              "icon": "https://assets.tftacademy.com/items/DA_StrikersFlail.webp"
+            },
+            {
+              "name": "青龙刀",
+              "icon": "https://assets.tftacademy.com/items/DA_SpearOfShojin.webp"
+            }
+          ]
+        },
+        {
+          "name": "派克",
+          "en": "Pyke",
+          "cost": 5,
+          "stars": 2,
+          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Pyke19.webp",
+          "items": [
+            {
+              "name": "夜刃",
+              "icon": "https://assets.tftacademy.com/items/DA_EdgeOfNight.webp"
+            }
+          ]
+        },
+        {
+          "name": "芮尔",
+          "en": "Rell",
+          "cost": 5,
+          "stars": 2,
+          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Rell19.webp",
+          "items": []
+        }
+      ],
+      "earlyUnits": [
+        {
+          "name": "塔里克",
+          "en": "Taric",
+          "cost": 1,
+          "stars": 2,
+          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Taric19.webp",
+          "items": [
+            {
+              "name": "冰甲",
+              "icon": "https://assets.tftacademy.com/items/DA_ProtectorsVow.webp"
+            }
+          ]
+        },
+        {
+          "name": "佐伊",
+          "en": "Zoe",
+          "cost": 1,
+          "stars": 2,
+          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Zoe19.webp",
+          "items": [
+            {
+              "name": "法爆",
+              "icon": "https://assets.tftacademy.com/items/DA_JeweledGauntlet.webp"
+            },
+            {
+              "name": "青龙刀",
+              "icon": "https://assets.tftacademy.com/items/DA_SpearOfShojin.webp"
+            },
+            {
+              "name": "虚空杖",
+              "icon": "https://assets.tftacademy.com/items/DA_VoidStaff.webp"
+            }
+          ]
+        },
+        {
+          "name": "安妮",
+          "en": "Annie",
+          "cost": 2,
+          "stars": 2,
+          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Annie19.webp",
+          "items": []
+        },
+        {
+          "name": "雷克顿",
+          "en": "Renekton",
+          "cost": 2,
+          "stars": 2,
+          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Renekton19.webp",
+          "items": []
+        }
+      ],
+      "itemPriority": [
+        {
+          "name": "法爆",
+          "icon": "https://assets.tftacademy.com/items/DA_JeweledGauntlet.webp"
+        },
+        {
+          "name": "青龙刀",
+          "icon": "https://assets.tftacademy.com/items/DA_SpearOfShojin.webp"
+        },
+        {
+          "name": "冰甲",
+          "icon": "https://assets.tftacademy.com/items/DA_ProtectorsVow.webp"
+        },
+        {
+          "name": "虚空杖",
+          "icon": "https://assets.tftacademy.com/items/DA_VoidStaff.webp"
+        }
+      ],
+      "flexUnits": [
+        {
+          "name": "伊莉丝",
+          "en": "Elise",
+          "cost": 1,
+          "stars": 2,
+          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Elise19.webp",
+          "items": [],
+          "replaces": [
+            {
+              "name": "梅尔",
+              "en": "Mel",
+              "cost": 4,
+              "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Mel19.webp"
+            }
+          ]
+        },
+        {
+          "name": "阿萝拉",
+          "en": "Aurora",
+          "cost": 4,
+          "stars": 2,
+          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Aurora19.webp",
+          "items": []
+        },
+        {
+          "name": "希瓦娜",
+          "en": "Shyvana",
+          "cost": 4,
+          "stars": 3,
+          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Shyvana19.webp",
+          "items": [],
+          "replaces": [
+            {
+              "name": "牛头",
+              "en": "Alistar",
+              "cost": 4,
+              "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Alistar19.webp"
+            }
+          ]
+        }
+      ],
+      "altBuilds": [
+        {
+          "name": "牛头",
+          "en": "Alistar",
+          "cost": 4,
+          "stars": 3,
+          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Alistar19.webp",
+          "items": [
+            {
+              "name": "Horizon Focus",
+              "icon": "https://assets.tftacademy.com/items/DA_Artifact_HorizonFocus.webp"
+            }
+          ]
+        },
+        {
+          "name": "阿萝拉",
+          "en": "Aurora",
+          "cost": 4,
+          "stars": 2,
+          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Aurora19.webp",
+          "items": [
+            {
+              "name": "魔蕴",
+              "icon": "https://assets.tftacademy.com/items/DA_Artifact_Manazane.webp"
+            }
+          ]
+        }
+      ],
+      "augmentPriority": "装备 > 经济 > 战力",
+      "augmentList": [
+        {
+          "name": "Promised Protection",
+          "en": "Promised Protection",
+          "tier": 2,
+          "icon": "https://assets.tftacademy.com/augments/DA_PromisedProtection.webp"
+        },
+        {
+          "name": "源计划链路",
+          "en": "Cybernetic Uplink",
+          "tier": 2,
+          "icon": "https://assets.tftacademy.com/augments/DA_CyberneticUplink_Gold.webp"
+        },
+        {
+          "name": "玻璃大炮",
+          "en": "Glass Cannon",
+          "tier": 1,
+          "icon": "https://assets.tftacademy.com/augments/DA_GlassCannon_Silver.webp"
+        },
+        {
+          "name": "玻璃大炮 II",
+          "en": "Glass Cannon II",
+          "tier": 2,
+          "icon": "https://assets.tftacademy.com/augments/DA_GlassCannon_Gold.webp"
+        },
+        {
+          "name": "埋藏的宝藏 III",
+          "en": "Buried Treasures III",
+          "tier": 3,
+          "icon": "https://assets.tftacademy.com/augments/DA_BuriedTreasuresIII.webp"
+        },
+        {
+          "name": "Commerce Core",
+          "en": "Commerce Core",
+          "tier": 3,
+          "icon": "https://assets.tftacademy.com/augments/DA_CommerceCore.webp"
+        },
+        {
+          "name": "Wand Overflow",
+          "en": "Wand Overflow",
+          "tier": 3,
+          "icon": "https://assets.tftacademy.com/augments/DA_WandOverflow.webp"
+        },
+        {
+          "name": "潘朵拉的装备 II+",
+          "en": "Pandora's Items II+",
+          "tier": 2,
+          "icon": "https://assets.tftacademy.com/augments/DA_PandorasItemsIIPlus.webp"
+        }
+      ],
+      "positioning": [
+        {
+          "row": 1,
+          "col": 2,
+          "name": "牛头",
+          "cost": 4,
+          "stars": 3,
+          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Alistar19.webp",
+          "items": [
+            {
+              "name": "冰甲",
+              "icon": "https://assets.tftacademy.com/items/DA_ProtectorsVow.webp"
+            },
+            {
+              "name": "冰甲",
+              "icon": "https://assets.tftacademy.com/items/DA_ProtectorsVow.webp"
+            },
+            {
+              "name": "振奋",
+              "icon": "https://assets.tftacademy.com/items/DA_SpiritVisage.webp"
+            }
+          ]
+        },
+        {
+          "row": 1,
+          "col": 3,
+          "name": "洛克",
+          "cost": 4,
+          "stars": 2,
+          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Locke19.webp",
+          "items": [
+            {
+              "name": "窃贼手套",
+              "icon": "https://assets.tftacademy.com/items/DA_ThiefsGloves.webp"
+            }
+          ]
+        },
+        {
+          "row": 1,
+          "col": 4,
+          "name": "加里奥",
+          "cost": 3,
+          "stars": 2,
+          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Galio19.webp",
+          "items": []
+        },
+        {
+          "row": 1,
+          "col": 5,
+          "name": "斯维因",
+          "cost": 3,
+          "stars": 2,
+          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Swain19.webp",
+          "items": []
+        },
+        {
+          "row": 4,
+          "col": 2,
+          "name": "梅尔",
+          "cost": 4,
+          "stars": 2,
+          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Mel19.webp",
+          "items": []
+        },
+        {
+          "row": 4,
+          "col": 3,
+          "name": "Infernal Idol",
+          "cost": 3,
+          "stars": 2,
+          "icon": "https://assets.tftacademy.com/champions/champion_icons/TFT19_Demonvision_InfernalIdol.webp",
+          "items": []
+        },
+        {
+          "row": 4,
+          "col": 4,
+          "name": "阿萝拉",
+          "cost": 4,
+          "stars": 2,
+          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Aurora19.webp",
+          "items": [
+            {
+              "name": "法爆",
+              "icon": "https://assets.tftacademy.com/items/DA_JeweledGauntlet.webp"
+            },
+            {
+              "name": "破防者",
+              "icon": "https://assets.tftacademy.com/items/DA_StrikersFlail.webp"
+            },
+            {
+              "name": "青龙刀",
+              "icon": "https://assets.tftacademy.com/items/DA_SpearOfShojin.webp"
+            }
+          ]
+        },
+        {
+          "row": 4,
+          "col": 5,
+          "name": "派克",
+          "cost": 5,
+          "stars": 2,
+          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Pyke19.webp",
+          "items": [
+            {
+              "name": "夜刃",
+              "icon": "https://assets.tftacademy.com/items/DA_EdgeOfNight.webp"
+            }
+          ]
+        },
+        {
+          "row": 4,
+          "col": 6,
+          "name": "巴德",
+          "cost": 3,
+          "stars": 2,
+          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Bard19.webp",
+          "items": [
+            {
+              "name": "虚空杖",
+              "icon": "https://assets.tftacademy.com/items/DA_VoidStaff.webp"
+            },
+            {
+              "name": "鬼书",
+              "icon": "https://assets.tftacademy.com/items/DA_Morellonomicon.webp"
+            }
+          ]
+        }
+      ],
+      "tips": "Positioning shown is to jump on top left enemy carry and combo with Aurora's line ability + Pyke execute. Invert this position for the top right. Prioritize Aurora -> Tank -> Utility on Mel -> Locke takes leftover items. 3x Protector Vow is BIS on Alistar, but it's hard to get.",
+      "gameplan": [
+        {
+          "stage": "2阶段",
+          "text": "Slam all relevant AP items and play for win streak. Since no one or two cost units are relevant for end game, you can start from any upgraded opener."
+        },
+        {
+          "stage": "3阶段",
+          "text": "Save up gold to unlock Pyke. You can also unlock Alistar on PvE rounds if you can't get an easy vest unlock during player combat."
+        },
+        {
+          "stage": "4阶段",
+          "text": "Unlock Pyke as the main priority before your Level 8 roll down. You should be stable on upgraded tank + Locke 2 + Aurora 2. Then go 9 for 5 costs."
+        }
+      ]
+    },
+    {
       "id": "set_19_vayne_graves",
       "name": "男枪 · 薇恩 (4费速8)",
       "englishName": "Vayne Graves",
@@ -2234,470 +2698,6 @@
       ]
     },
     {
-      "id": "set_19_backstage_access",
-      "name": "牛头 · 阿萝拉 (4费速8)",
-      "englishName": "Backstage Access",
-      "tier": "A",
-      "subTier": "A",
-      "playstyle": "4费速8",
-      "difficulty": "中等",
-      "teamCode": "0240042D3F44194143ED3F3420000000TFTSet19",
-      "sourceUrl": "https://tftacademy.com/tierlist/comps/set-19-backstage-access",
-      "units": [
-        {
-          "name": "加里奥",
-          "en": "Galio",
-          "cost": 3,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Galio19.webp",
-          "items": []
-        },
-        {
-          "name": "斯维因",
-          "en": "Swain",
-          "cost": 3,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Swain19.webp",
-          "items": []
-        },
-        {
-          "name": "巴德",
-          "en": "Bard",
-          "cost": 3,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Bard19.webp",
-          "items": [
-            {
-              "name": "虚空杖",
-              "icon": "https://assets.tftacademy.com/items/DA_VoidStaff.webp"
-            },
-            {
-              "name": "鬼书",
-              "icon": "https://assets.tftacademy.com/items/DA_Morellonomicon.webp"
-            }
-          ]
-        },
-        {
-          "name": "梅尔",
-          "en": "Mel",
-          "cost": 4,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Mel19.webp",
-          "items": []
-        },
-        {
-          "name": "洛克",
-          "en": "Locke",
-          "cost": 4,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Locke19.webp",
-          "items": [
-            {
-              "name": "窃贼手套",
-              "icon": "https://assets.tftacademy.com/items/DA_ThiefsGloves.webp"
-            }
-          ]
-        },
-        {
-          "name": "牛头",
-          "en": "Alistar",
-          "cost": 4,
-          "stars": 3,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Alistar19.webp",
-          "items": [
-            {
-              "name": "冰甲",
-              "icon": "https://assets.tftacademy.com/items/DA_ProtectorsVow.webp"
-            },
-            {
-              "name": "冰甲",
-              "icon": "https://assets.tftacademy.com/items/DA_ProtectorsVow.webp"
-            },
-            {
-              "name": "振奋",
-              "icon": "https://assets.tftacademy.com/items/DA_SpiritVisage.webp"
-            }
-          ]
-        },
-        {
-          "name": "阿萝拉",
-          "en": "Aurora",
-          "cost": 4,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Aurora19.webp",
-          "items": [
-            {
-              "name": "法爆",
-              "icon": "https://assets.tftacademy.com/items/DA_JeweledGauntlet.webp"
-            },
-            {
-              "name": "破防者",
-              "icon": "https://assets.tftacademy.com/items/DA_StrikersFlail.webp"
-            },
-            {
-              "name": "青龙刀",
-              "icon": "https://assets.tftacademy.com/items/DA_SpearOfShojin.webp"
-            }
-          ]
-        },
-        {
-          "name": "派克",
-          "en": "Pyke",
-          "cost": 5,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Pyke19.webp",
-          "items": [
-            {
-              "name": "夜刃",
-              "icon": "https://assets.tftacademy.com/items/DA_EdgeOfNight.webp"
-            }
-          ]
-        },
-        {
-          "name": "芮尔",
-          "en": "Rell",
-          "cost": 5,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Rell19.webp",
-          "items": []
-        }
-      ],
-      "earlyUnits": [
-        {
-          "name": "塔里克",
-          "en": "Taric",
-          "cost": 1,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Taric19.webp",
-          "items": [
-            {
-              "name": "冰甲",
-              "icon": "https://assets.tftacademy.com/items/DA_ProtectorsVow.webp"
-            }
-          ]
-        },
-        {
-          "name": "佐伊",
-          "en": "Zoe",
-          "cost": 1,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Zoe19.webp",
-          "items": [
-            {
-              "name": "法爆",
-              "icon": "https://assets.tftacademy.com/items/DA_JeweledGauntlet.webp"
-            },
-            {
-              "name": "青龙刀",
-              "icon": "https://assets.tftacademy.com/items/DA_SpearOfShojin.webp"
-            },
-            {
-              "name": "虚空杖",
-              "icon": "https://assets.tftacademy.com/items/DA_VoidStaff.webp"
-            }
-          ]
-        },
-        {
-          "name": "安妮",
-          "en": "Annie",
-          "cost": 2,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Annie19.webp",
-          "items": []
-        },
-        {
-          "name": "雷克顿",
-          "en": "Renekton",
-          "cost": 2,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Renekton19.webp",
-          "items": []
-        }
-      ],
-      "itemPriority": [
-        {
-          "name": "法爆",
-          "icon": "https://assets.tftacademy.com/items/DA_JeweledGauntlet.webp"
-        },
-        {
-          "name": "青龙刀",
-          "icon": "https://assets.tftacademy.com/items/DA_SpearOfShojin.webp"
-        },
-        {
-          "name": "冰甲",
-          "icon": "https://assets.tftacademy.com/items/DA_ProtectorsVow.webp"
-        },
-        {
-          "name": "虚空杖",
-          "icon": "https://assets.tftacademy.com/items/DA_VoidStaff.webp"
-        }
-      ],
-      "flexUnits": [
-        {
-          "name": "伊莉丝",
-          "en": "Elise",
-          "cost": 1,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Elise19.webp",
-          "items": [],
-          "replaces": [
-            {
-              "name": "梅尔",
-              "en": "Mel",
-              "cost": 4,
-              "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Mel19.webp"
-            }
-          ]
-        },
-        {
-          "name": "阿萝拉",
-          "en": "Aurora",
-          "cost": 4,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Aurora19.webp",
-          "items": []
-        },
-        {
-          "name": "希瓦娜",
-          "en": "Shyvana",
-          "cost": 4,
-          "stars": 3,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Shyvana19.webp",
-          "items": [],
-          "replaces": [
-            {
-              "name": "牛头",
-              "en": "Alistar",
-              "cost": 4,
-              "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Alistar19.webp"
-            }
-          ]
-        }
-      ],
-      "altBuilds": [
-        {
-          "name": "牛头",
-          "en": "Alistar",
-          "cost": 4,
-          "stars": 3,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Alistar19.webp",
-          "items": [
-            {
-              "name": "Horizon Focus",
-              "icon": "https://assets.tftacademy.com/items/DA_Artifact_HorizonFocus.webp"
-            }
-          ]
-        },
-        {
-          "name": "阿萝拉",
-          "en": "Aurora",
-          "cost": 4,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Aurora19.webp",
-          "items": [
-            {
-              "name": "魔蕴",
-              "icon": "https://assets.tftacademy.com/items/DA_Artifact_Manazane.webp"
-            }
-          ]
-        }
-      ],
-      "augmentPriority": "装备 > 经济 > 战力",
-      "augmentList": [
-        {
-          "name": "Promised Protection",
-          "en": "Promised Protection",
-          "tier": 2,
-          "icon": "https://assets.tftacademy.com/augments/DA_PromisedProtection.webp"
-        },
-        {
-          "name": "源计划链路",
-          "en": "Cybernetic Uplink",
-          "tier": 2,
-          "icon": "https://assets.tftacademy.com/augments/DA_CyberneticUplink_Gold.webp"
-        },
-        {
-          "name": "玻璃大炮",
-          "en": "Glass Cannon",
-          "tier": 1,
-          "icon": "https://assets.tftacademy.com/augments/DA_GlassCannon_Silver.webp"
-        },
-        {
-          "name": "玻璃大炮 II",
-          "en": "Glass Cannon II",
-          "tier": 2,
-          "icon": "https://assets.tftacademy.com/augments/DA_GlassCannon_Gold.webp"
-        },
-        {
-          "name": "埋藏的宝藏 III",
-          "en": "Buried Treasures III",
-          "tier": 3,
-          "icon": "https://assets.tftacademy.com/augments/DA_BuriedTreasuresIII.webp"
-        },
-        {
-          "name": "Commerce Core",
-          "en": "Commerce Core",
-          "tier": 3,
-          "icon": "https://assets.tftacademy.com/augments/DA_CommerceCore.webp"
-        },
-        {
-          "name": "Wand Overflow",
-          "en": "Wand Overflow",
-          "tier": 3,
-          "icon": "https://assets.tftacademy.com/augments/DA_WandOverflow.webp"
-        },
-        {
-          "name": "潘朵拉的装备 II+",
-          "en": "Pandora's Items II+",
-          "tier": 2,
-          "icon": "https://assets.tftacademy.com/augments/DA_PandorasItemsIIPlus.webp"
-        }
-      ],
-      "positioning": [
-        {
-          "row": 1,
-          "col": 2,
-          "name": "牛头",
-          "cost": 4,
-          "stars": 3,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Alistar19.webp",
-          "items": [
-            {
-              "name": "冰甲",
-              "icon": "https://assets.tftacademy.com/items/DA_ProtectorsVow.webp"
-            },
-            {
-              "name": "冰甲",
-              "icon": "https://assets.tftacademy.com/items/DA_ProtectorsVow.webp"
-            },
-            {
-              "name": "振奋",
-              "icon": "https://assets.tftacademy.com/items/DA_SpiritVisage.webp"
-            }
-          ]
-        },
-        {
-          "row": 1,
-          "col": 3,
-          "name": "洛克",
-          "cost": 4,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Locke19.webp",
-          "items": [
-            {
-              "name": "窃贼手套",
-              "icon": "https://assets.tftacademy.com/items/DA_ThiefsGloves.webp"
-            }
-          ]
-        },
-        {
-          "row": 1,
-          "col": 4,
-          "name": "加里奥",
-          "cost": 3,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Galio19.webp",
-          "items": []
-        },
-        {
-          "row": 1,
-          "col": 5,
-          "name": "斯维因",
-          "cost": 3,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Swain19.webp",
-          "items": []
-        },
-        {
-          "row": 4,
-          "col": 1,
-          "name": "巴德",
-          "cost": 3,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Bard19.webp",
-          "items": [
-            {
-              "name": "虚空杖",
-              "icon": "https://assets.tftacademy.com/items/DA_VoidStaff.webp"
-            },
-            {
-              "name": "鬼书",
-              "icon": "https://assets.tftacademy.com/items/DA_Morellonomicon.webp"
-            }
-          ]
-        },
-        {
-          "row": 4,
-          "col": 3,
-          "name": "Infernal Idol",
-          "cost": 3,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/TFT19_Demonvision_InfernalIdol.webp",
-          "items": []
-        },
-        {
-          "row": 4,
-          "col": 5,
-          "name": "梅尔",
-          "cost": 4,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Mel19.webp",
-          "items": []
-        },
-        {
-          "row": 4,
-          "col": 6,
-          "name": "阿萝拉",
-          "cost": 4,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Aurora19.webp",
-          "items": [
-            {
-              "name": "法爆",
-              "icon": "https://assets.tftacademy.com/items/DA_JeweledGauntlet.webp"
-            },
-            {
-              "name": "破防者",
-              "icon": "https://assets.tftacademy.com/items/DA_StrikersFlail.webp"
-            },
-            {
-              "name": "青龙刀",
-              "icon": "https://assets.tftacademy.com/items/DA_SpearOfShojin.webp"
-            }
-          ]
-        },
-        {
-          "row": 4,
-          "col": 7,
-          "name": "派克",
-          "cost": 5,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Pyke19.webp",
-          "items": [
-            {
-              "name": "夜刃",
-              "icon": "https://assets.tftacademy.com/items/DA_EdgeOfNight.webp"
-            }
-          ]
-        }
-      ],
-      "tips": "Positioning shown is to jump on top left enemy carry and combo with Aurora's line ability + Pyke execute. Invert this position for the top right. Prioritize Aurora -> Tank -> Utility on Mel -> Locke takes leftover items. 3x Protector Vow is BIS on Alistar, but it's hard to get.",
-      "gameplan": [
-        {
-          "stage": "2阶段",
-          "text": "Slam all relevant AP items and play for win streak. Since no one or two cost units are relevant for end game, you can start from any upgraded opener."
-        },
-        {
-          "stage": "3阶段",
-          "text": "Save up gold to unlock Pyke. You can also unlock Alistar on PvE rounds if you can't get an easy vest unlock during player combat."
-        },
-        {
-          "stage": "4阶段",
-          "text": "Unlock Pyke as the main priority before your Level 8 roll down. You should be stable on upgraded tank + Locke 2 + Aurora 2. Then go 9 for 5 costs."
-        }
-      ]
-    },
-    {
       "id": "set_19_ahri_yuumi",
       "name": "阿狸 · 盖伦 (4费速8)",
       "englishName": "Ahri Yuumi",
@@ -3102,395 +3102,6 @@
         {
           "stage": "4阶段",
           "text": "Level to 8 and roll for Ahri 2, A 2 star frontliner and Yuumi 2. Once stable, push 9 for Smeech."
-        }
-      ]
-    },
-    {
-      "id": "set_19_ashe_lulu",
-      "name": "安妮 · 艾希 (2费赌狗)",
-      "englishName": "Ashe Lulu",
-      "tier": "A",
-      "subTier": "A",
-      "playstyle": "2费赌狗",
-      "difficulty": "中等",
-      "teamCode": "024304443F03F241642E000000000000TFTSet19",
-      "sourceUrl": "https://tftacademy.com/tierlist/comps/set-19-ashe-lulu",
-      "units": [
-        {
-          "name": "塔里克",
-          "en": "Taric",
-          "cost": 1,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Taric19.webp",
-          "items": []
-        },
-        {
-          "name": "吉格斯",
-          "en": "Ziggs",
-          "cost": 1,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Ziggs19.webp",
-          "items": []
-        },
-        {
-          "name": "安妮",
-          "en": "Annie",
-          "cost": 2,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Annie19.webp",
-          "items": [
-            {
-              "name": "石像鬼",
-              "icon": "https://assets.tftacademy.com/items/DA_GargoyleStoneplate.webp"
-            },
-            {
-              "name": "冕卫",
-              "icon": "https://assets.tftacademy.com/items/DA_Crownguard.webp"
-            },
-            {
-              "name": "石像鬼",
-              "icon": "https://assets.tftacademy.com/items/DA_GargoyleStoneplate.webp"
-            }
-          ]
-        },
-        {
-          "name": "艾希",
-          "en": "Ashe",
-          "cost": 2,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Ashe19.webp",
-          "items": [
-            {
-              "name": "杀人剑",
-              "icon": "https://assets.tftacademy.com/items/DA_Deathblade.webp"
-            },
-            {
-              "name": "轻语",
-              "icon": "https://assets.tftacademy.com/items/DA_LastWhisper.webp"
-            },
-            {
-              "name": "无尽",
-              "icon": "https://assets.tftacademy.com/items/DA_InfinityEdge.webp"
-            }
-          ]
-        },
-        {
-          "name": "璐璐",
-          "en": "Lulu",
-          "cost": 2,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Lulu19.webp",
-          "items": [
-            {
-              "name": "青龙刀",
-              "icon": "https://assets.tftacademy.com/items/DA_SpearOfShojin.webp"
-            },
-            {
-              "name": "大天使",
-              "icon": "https://assets.tftacademy.com/items/DA_ArchangelsStaff.webp"
-            },
-            {
-              "name": "蓝霸符",
-              "icon": "https://assets.tftacademy.com/items/DA_BlueBuff.webp"
-            }
-          ]
-        },
-        {
-          "name": "辛德拉",
-          "en": "Syndra",
-          "cost": 3,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Syndra19.webp",
-          "items": []
-        },
-        {
-          "name": "约里克",
-          "en": "Yorick",
-          "cost": 4,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Yorick19.webp",
-          "items": []
-        },
-        {
-          "name": "扎克",
-          "en": "Zac",
-          "cost": 4,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Zac19.webp",
-          "items": []
-        },
-        {
-          "name": "塔莉垭",
-          "en": "Taliyah",
-          "cost": 5,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Taliyah19.webp",
-          "items": []
-        }
-      ],
-      "earlyUnits": [
-        {
-          "name": "吉格斯",
-          "en": "Ziggs",
-          "cost": 1,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Ziggs19.webp",
-          "items": []
-        },
-        {
-          "name": "璐璐",
-          "en": "Lulu",
-          "cost": 2,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Lulu19.webp",
-          "items": []
-        },
-        {
-          "name": "安妮",
-          "en": "Annie",
-          "cost": 2,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Annie19.webp",
-          "items": [
-            {
-              "name": "石像鬼",
-              "icon": "https://assets.tftacademy.com/items/DA_GargoyleStoneplate.webp"
-            }
-          ]
-        },
-        {
-          "name": "艾希",
-          "en": "Ashe",
-          "cost": 2,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Ashe19.webp",
-          "items": [
-            {
-              "name": "轻语",
-              "icon": "https://assets.tftacademy.com/items/DA_LastWhisper.webp"
-            }
-          ]
-        }
-      ],
-      "itemPriority": [
-        {
-          "name": "石像鬼",
-          "icon": "https://assets.tftacademy.com/items/DA_GargoyleStoneplate.webp"
-        },
-        {
-          "name": "青龙刀",
-          "icon": "https://assets.tftacademy.com/items/DA_SpearOfShojin.webp"
-        },
-        {
-          "name": "Tear Of The Goddess",
-          "icon": "https://assets.tftacademy.com/items/DA_Component_TearOfTheGoddess.webp"
-        },
-        {
-          "name": "B.F. Sword",
-          "icon": "https://assets.tftacademy.com/items/DA_Component_BFSword.webp"
-        }
-      ],
-      "flexUnits": [
-        {
-          "name": "布隆",
-          "en": "Braum",
-          "cost": 3,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Braum19.webp",
-          "items": []
-        }
-      ],
-      "altBuilds": [
-        {
-          "name": "艾希",
-          "en": "Ashe",
-          "cost": 2,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Ashe19.webp",
-          "items": [
-            {
-              "name": "收集者",
-              "icon": "https://assets.tftacademy.com/items/DA_Artifact_GoldCollector.webp"
-            },
-            {
-              "name": "投机者之刃",
-              "icon": "https://assets.tftacademy.com/items/DA_Artifact_GamblersBlade.webp"
-            },
-            {
-              "name": "烁刃",
-              "icon": "https://assets.tftacademy.com/items/DA_Artifact_NavoriFlickerblade.webp"
-            }
-          ]
-        }
-      ],
-      "augmentPriority": "装备 > 经济 > 战力",
-      "augmentList": [
-        {
-          "name": "Death by a Thousand Cuts",
-          "en": "Death by a Thousand Cuts",
-          "tier": 2,
-          "icon": "https://assets.tftacademy.com/augments/DA_Swiftstriker19_DeathByAThousandCuts.webp"
-        },
-        {
-          "name": "DD街区",
-          "en": "Trade Sector",
-          "tier": 2,
-          "icon": "https://assets.tftacademy.com/augments/DA_TradeSector.webp"
-        },
-        {
-          "name": "源计划链路",
-          "en": "Cybernetic Uplink",
-          "tier": 2,
-          "icon": "https://assets.tftacademy.com/augments/DA_CyberneticUplink_Gold.webp"
-        },
-        {
-          "name": "All That Shimmers",
-          "en": "All That Shimmers",
-          "tier": 2,
-          "icon": "https://assets.tftacademy.com/augments/DA_AllThatShimmers.webp"
-        },
-        {
-          "name": "棱彩门票",
-          "en": "Prismatic Ticket",
-          "tier": 3,
-          "icon": "https://assets.tftacademy.com/augments/DA_PrismaticTicket.webp"
-        },
-        {
-          "name": "Solo Plate",
-          "en": "Solo Plate",
-          "tier": 2,
-          "icon": "https://assets.tftacademy.com/augments/DA_SoloPlate.webp"
-        },
-        {
-          "name": "Carve a Path",
-          "en": "Carve a Path",
-          "tier": 1,
-          "icon": "https://assets.tftacademy.com/augments/DA_CarveAPath.webp"
-        },
-        {
-          "name": "Flowing Tears",
-          "en": "Flowing Tears",
-          "tier": 1,
-          "icon": "https://assets.tftacademy.com/augments/DA_FlowingTears.webp"
-        }
-      ],
-      "positioning": [
-        {
-          "row": 1,
-          "col": 4,
-          "name": "安妮",
-          "cost": 2,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Annie19.webp",
-          "items": [
-            {
-              "name": "石像鬼",
-              "icon": "https://assets.tftacademy.com/items/DA_GargoyleStoneplate.webp"
-            },
-            {
-              "name": "冕卫",
-              "icon": "https://assets.tftacademy.com/items/DA_Crownguard.webp"
-            },
-            {
-              "name": "石像鬼",
-              "icon": "https://assets.tftacademy.com/items/DA_GargoyleStoneplate.webp"
-            }
-          ]
-        },
-        {
-          "row": 2,
-          "col": 2,
-          "name": "塔里克",
-          "cost": 1,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Taric19.webp",
-          "items": []
-        },
-        {
-          "row": 3,
-          "col": 1,
-          "name": "辛德拉",
-          "cost": 3,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Syndra19.webp",
-          "items": []
-        },
-        {
-          "row": 3,
-          "col": 2,
-          "name": "Maracas",
-          "cost": 3,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/TFT19_Maracas.webp",
-          "items": []
-        },
-        {
-          "row": 4,
-          "col": 1,
-          "name": "艾希",
-          "cost": 2,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Ashe19.webp",
-          "items": [
-            {
-              "name": "杀人剑",
-              "icon": "https://assets.tftacademy.com/items/DA_Deathblade.webp"
-            },
-            {
-              "name": "轻语",
-              "icon": "https://assets.tftacademy.com/items/DA_LastWhisper.webp"
-            },
-            {
-              "name": "无尽",
-              "icon": "https://assets.tftacademy.com/items/DA_InfinityEdge.webp"
-            }
-          ]
-        },
-        {
-          "row": 4,
-          "col": 2,
-          "name": "璐璐",
-          "cost": 2,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Lulu19.webp",
-          "items": [
-            {
-              "name": "青龙刀",
-              "icon": "https://assets.tftacademy.com/items/DA_SpearOfShojin.webp"
-            },
-            {
-              "name": "大天使",
-              "icon": "https://assets.tftacademy.com/items/DA_ArchangelsStaff.webp"
-            },
-            {
-              "name": "蓝霸符",
-              "icon": "https://assets.tftacademy.com/items/DA_BlueBuff.webp"
-            }
-          ]
-        },
-        {
-          "row": 4,
-          "col": 7,
-          "name": "吉格斯",
-          "cost": 1,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Ziggs19.webp",
-          "items": []
-        }
-      ],
-      "tips": "Play when you have Ziggs 2 opener with tank items because you want to prioritize Annie items. Ashe items are best with Crit and AD -- NOT rageblade / attack speed. Lulu takes all mana gain items because her buff = more Ashe DPS.",
-      "gameplan": [
-        {
-          "stage": "2阶段",
-          "text": "You can unlock Kobuko / Ashe in Stage 1 PvE. Prioritize Tank items + Lulu items because Lulu items = more Annie tank + Ashe DPS."
-        },
-        {
-          "stage": "3阶段",
-          "text": "Level to 6 and roll for your 2* upgrades to stabilize and win streak Stage 3. Econ up and slow roll above 50g for 3*."
-        },
-        {
-          "stage": "4阶段",
-          "text": "Finish your 3* units then push for more Juggernauts. Take an item augment so you can have 3x Ashe, 3x Annie, 3x Lulu items by end of stage."
         }
       ]
     },
@@ -3925,387 +3536,6 @@
         {
           "stage": "4阶段",
           "text": "Level to 8 and roll until you have Xayah 2 + Wukong 2 then push 9. If the lobby is very high cap, take Scroll of Prayer to be safe."
-        }
-      ]
-    },
-    {
-      "id": "set_19_dig_on_this_jazz",
-      "name": "巴德 · 加里奥 (3费赌狗)",
-      "englishName": "Dig On This Jazz",
-      "tier": "X",
-      "subTier": "A",
-      "playstyle": "3费赌狗",
-      "difficulty": "中等",
-      "teamCode": "024443FF43441542D3F4400000000000TFTSet19",
-      "sourceUrl": "https://tftacademy.com/tierlist/comps/set-19-dig-on-this-jazz",
-      "units": [
-        {
-          "name": "吉格斯",
-          "en": "Ziggs",
-          "cost": 1,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Ziggs19.webp",
-          "items": []
-        },
-        {
-          "name": "伊泽瑞尔",
-          "en": "Ezreal",
-          "cost": 2,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Ezreal19.webp",
-          "items": []
-        },
-        {
-          "name": "小炮",
-          "en": "Tristana",
-          "cost": 2,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Tristana19.webp",
-          "items": []
-        },
-        {
-          "name": "卢锡安",
-          "en": "Lucian",
-          "cost": 2,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Lucian19.webp",
-          "items": [
-            {
-              "name": "青龙刀",
-              "icon": "https://assets.tftacademy.com/items/DA_SpearOfShojin.webp"
-            },
-            {
-              "name": "轻语",
-              "icon": "https://assets.tftacademy.com/items/DA_LastWhisper.webp"
-            },
-            {
-              "name": "无尽",
-              "icon": "https://assets.tftacademy.com/items/DA_InfinityEdge.webp"
-            }
-          ]
-        },
-        {
-          "name": "斯维因",
-          "en": "Swain",
-          "cost": 3,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Swain19.webp",
-          "items": []
-        },
-        {
-          "name": "巴德",
-          "en": "Bard",
-          "cost": 3,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Bard19.webp",
-          "items": [
-            {
-              "name": "法爆",
-              "icon": "https://assets.tftacademy.com/items/DA_JeweledGauntlet.webp"
-            },
-            {
-              "name": "青龙刀",
-              "icon": "https://assets.tftacademy.com/items/DA_SpearOfShojin.webp"
-            },
-            {
-              "name": "鬼书",
-              "icon": "https://assets.tftacademy.com/items/DA_Morellonomicon.webp"
-            }
-          ]
-        },
-        {
-          "name": "加里奥",
-          "en": "Galio",
-          "cost": 3,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Galio19.webp",
-          "items": [
-            {
-              "name": "石像鬼",
-              "icon": "https://assets.tftacademy.com/items/DA_GargoyleStoneplate.webp"
-            },
-            {
-              "name": "振奋",
-              "icon": "https://assets.tftacademy.com/items/DA_SpiritVisage.webp"
-            },
-            {
-              "name": "狂徒",
-              "icon": "https://assets.tftacademy.com/items/DA_WarmogsArmor.webp"
-            }
-          ]
-        },
-        {
-          "name": "史密奇",
-          "en": "Smeech",
-          "cost": 7,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Smeech19.webp",
-          "items": []
-        }
-      ],
-      "earlyUnits": [
-        {
-          "name": "吉格斯",
-          "en": "Ziggs",
-          "cost": 1,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Ziggs19.webp",
-          "items": []
-        },
-        {
-          "name": "可酷伯",
-          "en": "Kobuko",
-          "cost": 1,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Kobuko19.webp",
-          "items": [
-            {
-              "name": "石像鬼",
-              "icon": "https://assets.tftacademy.com/items/DA_GargoyleStoneplate.webp"
-            }
-          ]
-        },
-        {
-          "name": "卢锡安",
-          "en": "Lucian",
-          "cost": 2,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Lucian19.webp",
-          "items": [
-            {
-              "name": "青龙刀",
-              "icon": "https://assets.tftacademy.com/items/DA_SpearOfShojin.webp"
-            }
-          ]
-        },
-        {
-          "name": "加里奥",
-          "en": "Galio",
-          "cost": 3,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Galio19.webp",
-          "items": []
-        }
-      ],
-      "itemPriority": [
-        {
-          "name": "青龙刀",
-          "icon": "https://assets.tftacademy.com/items/DA_SpearOfShojin.webp"
-        },
-        {
-          "name": "石像鬼",
-          "icon": "https://assets.tftacademy.com/items/DA_GargoyleStoneplate.webp"
-        },
-        {
-          "name": "B.F. Sword",
-          "icon": "https://assets.tftacademy.com/items/DA_Component_BFSword.webp"
-        },
-        {
-          "name": "Needlessly Large Rod",
-          "icon": "https://assets.tftacademy.com/items/DA_Component_NeedlesslyLargeRod.webp"
-        }
-      ],
-      "flexUnits": [
-        {
-          "name": "女枪",
-          "en": "Miss Fortune",
-          "cost": 5,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_MissFortune19.webp",
-          "items": [],
-          "replaces": [
-            {
-              "name": "小炮",
-              "en": "Tristana",
-              "cost": 2,
-              "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Tristana19.webp"
-            }
-          ]
-        }
-      ],
-      "altBuilds": [
-        {
-          "name": "卢锡安",
-          "en": "Lucian",
-          "cost": 2,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Lucian19.webp",
-          "items": [
-            {
-              "name": "收集者",
-              "icon": "https://assets.tftacademy.com/items/DA_Artifact_GoldCollector.webp"
-            }
-          ]
-        }
-      ],
-      "augmentPriority": "战力 > 经济 > 装备",
-      "augmentList": [
-        {
-          "name": "Dig on This",
-          "en": "Dig on This",
-          "tier": 2,
-          "icon": "https://assets.tftacademy.com/augments/DA_Jazz19_DigOnThis.webp"
-        },
-        {
-          "name": "英勇福袋+",
-          "en": "Heroic Grab Bag++",
-          "tier": 2,
-          "icon": "https://assets.tftacademy.com/augments/DA_HeroicGrabBagPlusPlus.webp"
-        },
-        {
-          "name": "Jazz Circlet",
-          "en": "Jazz Circlet",
-          "tier": 3,
-          "icon": "https://assets.tftacademy.com/augments/DA_19_JazzCirclet.webp"
-        },
-        {
-          "name": "Swordsmith II",
-          "en": "Swordsmith II",
-          "tier": 2,
-          "icon": "https://assets.tftacademy.com/augments/DA_Swordsmith.webp"
-        },
-        {
-          "name": "Staffsmith II",
-          "en": "Staffsmith II",
-          "tier": 2,
-          "icon": "https://assets.tftacademy.com/augments/DA_Staffsmith.webp"
-        },
-        {
-          "name": "Small Grab Bag",
-          "en": "Small Grab Bag",
-          "tier": 1,
-          "icon": "https://assets.tftacademy.com/augments/DA_SmallGrabBag.webp"
-        },
-        {
-          "name": "Radiant Relics",
-          "en": "Radiant Relics",
-          "tier": 3,
-          "icon": "https://assets.tftacademy.com/augments/DA_RadiantRelic.webp"
-        },
-        {
-          "name": "Commerce Core",
-          "en": "Commerce Core",
-          "tier": 3,
-          "icon": "https://assets.tftacademy.com/augments/DA_CommerceCore.webp"
-        }
-      ],
-      "positioning": [
-        {
-          "row": 1,
-          "col": 4,
-          "name": "加里奥",
-          "cost": 3,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Galio19.webp",
-          "items": [
-            {
-              "name": "石像鬼",
-              "icon": "https://assets.tftacademy.com/items/DA_GargoyleStoneplate.webp"
-            },
-            {
-              "name": "振奋",
-              "icon": "https://assets.tftacademy.com/items/DA_SpiritVisage.webp"
-            },
-            {
-              "name": "狂徒",
-              "icon": "https://assets.tftacademy.com/items/DA_WarmogsArmor.webp"
-            }
-          ]
-        },
-        {
-          "row": 2,
-          "col": 3,
-          "name": "斯维因",
-          "cost": 3,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Swain19.webp",
-          "items": []
-        },
-        {
-          "row": 4,
-          "col": 1,
-          "name": "卢锡安",
-          "cost": 2,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Lucian19.webp",
-          "items": [
-            {
-              "name": "青龙刀",
-              "icon": "https://assets.tftacademy.com/items/DA_SpearOfShojin.webp"
-            },
-            {
-              "name": "轻语",
-              "icon": "https://assets.tftacademy.com/items/DA_LastWhisper.webp"
-            },
-            {
-              "name": "无尽",
-              "icon": "https://assets.tftacademy.com/items/DA_InfinityEdge.webp"
-            }
-          ]
-        },
-        {
-          "row": 4,
-          "col": 2,
-          "name": "巴德",
-          "cost": 3,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Bard19.webp",
-          "items": [
-            {
-              "name": "法爆",
-              "icon": "https://assets.tftacademy.com/items/DA_JeweledGauntlet.webp"
-            },
-            {
-              "name": "青龙刀",
-              "icon": "https://assets.tftacademy.com/items/DA_SpearOfShojin.webp"
-            },
-            {
-              "name": "鬼书",
-              "icon": "https://assets.tftacademy.com/items/DA_Morellonomicon.webp"
-            }
-          ]
-        },
-        {
-          "row": 4,
-          "col": 3,
-          "name": "伊泽瑞尔",
-          "cost": 2,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Ezreal19.webp",
-          "items": []
-        },
-        {
-          "row": 4,
-          "col": 4,
-          "name": "小炮",
-          "cost": 2,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Tristana19.webp",
-          "items": []
-        },
-        {
-          "row": 4,
-          "col": 5,
-          "name": "吉格斯",
-          "cost": 1,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Ziggs19.webp",
-          "items": []
-        }
-      ],
-      "tips": "Play with Dig on This augment only. Do NOT equip Bard's horn because he will do no damage with his ability. Any R&B can unlock Smeech on 9. Miss Fortune can cap the board over Tristana end game.",
-      "gameplan": [
-        {
-          "stage": "2阶段",
-          "text": "Ideally play around a Ziggs 2 + Bard opener that can win streak. Unlock Kobuko + Tristana to farm early Hyperpop rewards."
-        },
-        {
-          "stage": "3阶段",
-          "text": "Add Jazz and frontline as you go. You often need econ or item augment by now. If you are very rich, you can level to 7 early on 3-5 and roll for upgrades."
-        },
-        {
-          "stage": "4阶段",
-          "text": "Level to 7 and roll until you have Bard, Galio, and Lucian all 2*. Then econ up and slow roll for 3*. Once you finish, push levels for Smeech."
         }
       ]
     }
