@@ -1,9 +1,9 @@
 {
   "source": "tftacademy_direct_v3_2",
-  "syncedAt": "2026-12-25T18:56:08.401Z",
+  "syncedAt": "2026-12-26T06:27:20.425Z",
   "meta": {
     "patch": "19.2b",
-    "updatedAt": "2026-12-26 02:56",
+    "updatedAt": "2026-12-26 14:27",
     "appVersion": "v3.2",
     "totalComps": 8
   },
@@ -2225,7 +2225,7 @@
       "gameplan": [
         {
           "stage": "2阶段",
-          "text": "猛击所有相关的 AP 物品并争取连胜。由于没有一两个成本单位与最终游戏相关，因此您可以从任何升级的开局开始。"
+          "text": "猛击所有相关的 AP 物品并争取连胜。由于没有一两个成本单位与最终游戏相关，因此您可以从任何升级的开局游戏开始。"
         },
         {
           "stage": "3阶段",
@@ -3089,7 +3089,7 @@
           ]
         }
       ],
-      "tips": "如果您击中的是 yuumi 副本而不是 Mel，请玩此棋盘。确保持有一星俄洛伊和卢锡安。如果您在 Smeech 为 Mundo 或 Nidalee/Rakan 种植第一个徽章后没有好物品给他，您可以将 Smeech 放在 9 上。",
+      "tips": "如果你击中了 yuumi 副本而不是 Mel，就可以玩这个棋盘。确保持有一星俄洛伊和卢锡安。如果您在 Smeech 为 Mundo 或 Nidalee/Rakan 种植第一个徽章后没有好物品给他，您可以将 Smeech 放在 9 上。",
       "gameplan": [
         {
           "stage": "2阶段",
