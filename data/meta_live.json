@@ -1,9 +1,9 @@
 {
   "source": "tftacademy_direct_v3_2",
-  "syncedAt": "2026-12-26T17:50:50.992Z",
+  "syncedAt": "2026-12-27T06:19:36.299Z",
   "meta": {
     "patch": "19.2b",
-    "updatedAt": "2026-12-27 01:50",
+    "updatedAt": "2026-12-27 14:19",
     "appVersion": "v3.2",
     "totalComps": 8
   },
@@ -257,12 +257,33 @@
               "icon": "https://assets.tftacademy.com/items/DA_Artifact_GoldCollector.webp"
             },
             {
-              "name": "Fishbones",
-              "icon": "https://assets.tftacademy.com/items/DA_Artifact_Fishbones.webp"
-            },
-            {
               "name": "秘银黎明",
               "icon": "https://assets.tftacademy.com/items/DA_Artifact_SilvermereDawn.webp"
+            },
+            {
+              "name": "K/DA转",
+              "icon": "https://assets.tftacademy.com/items/DA_KDA19_Emblem.webp"
+            }
+          ]
+        },
+        {
+          "name": "伊芙琳",
+          "en": "Evelynn",
+          "cost": 3,
+          "stars": 2,
+          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Evelynn19.webp",
+          "items": [
+            {
+              "name": "黎明核心",
+              "icon": "https://assets.tftacademy.com/items/DA_Artifact_Dawncore.webp"
+            },
+            {
+              "name": "魔蕴",
+              "icon": "https://assets.tftacademy.com/items/DA_Artifact_Manazane.webp"
+            },
+            {
+              "name": "巫妖之祸",
+              "icon": "https://assets.tftacademy.com/items/DA_Artifact_LichBane.webp"
             }
           ]
         }
@@ -1579,6 +1600,31 @@
             {
               "name": "电刃",
               "icon": "https://assets.tftacademy.com/items/DA_Artifact_StatikkShiv.webp"
+            },
+            {
+              "name": "烁刃",
+              "icon": "https://assets.tftacademy.com/items/DA_Artifact_NavoriFlickerblade.webp"
+            }
+          ]
+        },
+        {
+          "name": "洛克",
+          "en": "Locke",
+          "cost": 4,
+          "stars": 2,
+          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Locke19.webp",
+          "items": [
+            {
+              "name": "巫妖之祸",
+              "icon": "https://assets.tftacademy.com/items/DA_Artifact_LichBane.webp"
+            },
+            {
+              "name": "探索者护臂",
+              "icon": "https://assets.tftacademy.com/items/DA_Artifact_SeekersArmguard.webp"
+            },
+            {
+              "name": "Zhonya's Paradox",
+              "icon": "https://assets.tftacademy.com/items/DA_Artifact_ZhonyasParadox.webp"
             }
           ]
         }
