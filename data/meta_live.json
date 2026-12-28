@@ -1,9 +1,9 @@
 {
   "source": "tftacademy_direct_v3_2",
-  "syncedAt": "2026-12-28T07:13:42.653Z",
+  "syncedAt": "2026-12-28T22:53:40.960Z",
   "meta": {
     "patch": "19.2b",
-    "updatedAt": "2026-12-28 15:13",
+    "updatedAt": "2026-12-29 06:53",
     "appVersion": "v3.2",
     "totalComps": 8
   },
@@ -2795,23 +2795,6 @@
           "items": []
         },
         {
-          "name": "悠米",
-          "en": "Yuumi",
-          "cost": 4,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Yuumi19.webp",
-          "items": [
-            {
-              "name": "虚空杖",
-              "icon": "https://assets.tftacademy.com/items/DA_VoidStaff.webp"
-            },
-            {
-              "name": "鬼书",
-              "icon": "https://assets.tftacademy.com/items/DA_Morellonomicon.webp"
-            }
-          ]
-        },
-        {
           "name": "阿狸",
           "en": "Ahri",
           "cost": 4,
@@ -2850,6 +2833,27 @@
             {
               "name": "血手",
               "icon": "https://assets.tftacademy.com/items/DA_SteraksGage.webp"
+            }
+          ]
+        },
+        {
+          "name": "悠米",
+          "en": "Yuumi",
+          "cost": 4,
+          "stars": 2,
+          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Yuumi19.webp",
+          "items": [
+            {
+              "name": "虚空杖",
+              "icon": "https://assets.tftacademy.com/items/DA_VoidStaff.webp"
+            },
+            {
+              "name": "鬼书",
+              "icon": "https://assets.tftacademy.com/items/DA_Morellonomicon.webp"
+            },
+            {
+              "name": "青龙刀",
+              "icon": "https://assets.tftacademy.com/items/DA_SpearOfShojin.webp"
             }
           ]
         },
@@ -2913,19 +2917,19 @@
           ]
         },
         {
-          "name": "雷克顿",
-          "en": "Renekton",
-          "cost": 2,
-          "stars": 2,
-          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Renekton19.webp",
-          "items": []
-        },
-        {
           "name": "安妮",
           "en": "Annie",
           "cost": 2,
           "stars": 2,
           "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Annie19.webp",
+          "items": []
+        },
+        {
+          "name": "雷克顿",
+          "en": "Renekton",
+          "cost": 2,
+          "stars": 2,
+          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Renekton19.webp",
           "items": []
         }
       ],
@@ -2965,7 +2969,42 @@
           ]
         }
       ],
-      "altBuilds": [],
+      "altBuilds": [
+        {
+          "name": "阿狸",
+          "en": "Ahri",
+          "cost": 4,
+          "stars": 2,
+          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_19_Ahri.webp",
+          "items": [
+            {
+              "name": "黎明核心",
+              "icon": "https://assets.tftacademy.com/items/DA_Artifact_Dawncore.webp"
+            },
+            {
+              "name": "永恒契约",
+              "icon": "https://assets.tftacademy.com/items/DA_Artifact_EternalPact.webp"
+            },
+            {
+              "name": "魔蕴",
+              "icon": "https://assets.tftacademy.com/items/DA_Artifact_Manazane.webp"
+            }
+          ]
+        },
+        {
+          "name": "悠米",
+          "en": "Yuumi",
+          "cost": 4,
+          "stars": 2,
+          "icon": "https://assets.tftacademy.com/champions/champion_icons/DA_Yuumi19.webp",
+          "items": [
+            {
+              "name": "巫妖之祸",
+              "icon": "https://assets.tftacademy.com/items/DA_Artifact_LichBane.webp"
+            }
+          ]
+        }
+      ],
       "augmentPriority": "经济 > 装备 > 转职",
       "augmentList": [
         {
@@ -3109,6 +3148,10 @@
             {
               "name": "鬼书",
               "icon": "https://assets.tftacademy.com/items/DA_Morellonomicon.webp"
+            },
+            {
+              "name": "青龙刀",
+              "icon": "https://assets.tftacademy.com/items/DA_SpearOfShojin.webp"
             }
           ]
         },
