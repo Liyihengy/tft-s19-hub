@@ -1,9 +1,9 @@
 {
   "source": "tftacademy_direct_v3_2",
-  "syncedAt": "2026-12-30T06:59:46.753Z",
+  "syncedAt": "2026-12-30T19:51:30.229Z",
   "meta": {
     "patch": "19.2b",
-    "updatedAt": "2026-12-30 14:59",
+    "updatedAt": "2026-12-31 03:51",
     "appVersion": "v3.2",
     "totalComps": 8
   },
@@ -1381,11 +1381,11 @@
           ]
         }
       ],
-      "tips": "显示的走位是跳到左上方敌人的carry上，并与奥罗拉（Aurora）的线路能力+派克（Pyke）执行连击。反转此位置为右上角。优先选择奥罗拉->坦克->梅尔的实用工具->洛克拿走剩余的物品。 3x 保护者誓言是 Alistar 上的 BIS，但很难获得。",
+      "tips": "显示的走位是跳到左上敌人的carry上，并与奥罗拉（Aurora）的线路能力+派克（Pyke）执行连击。反转此位置为右上角。优先选择奥罗拉->坦克->梅尔的实用工具->洛克拿走剩余的物品。 3x 保护者誓言是 Alistar 上的 BIS，但很难获得。",
       "gameplan": [
         {
           "stage": "2阶段",
-          "text": "猛击所有相关的 AP 物品并争取连胜。由于没有一两个成本单位与最终游戏相关，因此您可以从任何升级的开局游戏开始。"
+          "text": "猛击所有相关的 AP 物品并争取连胜。由于没有一两个成本单位与最终游戏相关，因此您可以从任何升级的开局开始。"
         },
         {
           "stage": "3阶段",
@@ -2590,7 +2590,7 @@
           "icon": "https://assets.tftacademy.com/cdn-cgi/image/width=128,fit=scale-down,format=webp,onerror=redirect/augments/DA_CryMeARiver.webp"
         },
         {
-          "name": "保持线路",
+          "name": "坚守阵线",
           "en": "Hold the Line",
           "tier": 3,
           "icon": "https://assets.tftacademy.com/cdn-cgi/image/width=128,fit=scale-down,format=webp,onerror=redirect/augments/DA_HoldTheLine.webp"
@@ -3612,7 +3612,7 @@
           ]
         }
       ],
-      "tips": "仅使用早期的 Xayah（第 3 阶段轮播之前）和合理的 AD 物品一起玩 + 也可以赚取利息金来解锁 Janna。只有在非常有信心 1 人或更少的人可以超过 9 人的情况下才需要 11 级的野兽卷轴。将迦娜定位到另一侧的龙卷风敌人。",
+      "tips": "仅使用早期的 Xayah（第 3 阶段轮播之前）和合理的 AD 物品一起玩 + 也可以赚取利息金来解锁 Janna。如果非常有信心 1 人或更少的人可以超过你的 9 人上限，则仅在 11 级时使用野兽卷轴。将迦娜放置在另一侧的龙卷风敌人身上。",
       "gameplan": [
         {
           "stage": "2阶段",
